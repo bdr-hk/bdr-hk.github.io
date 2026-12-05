@@ -1149,6 +1149,11 @@
 .note-box h3,.note-box p,.note-box li{overflow-wrap:anywhere}
 @media(max-width:880px){.cols-2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.wrap{padding:0 16px}.note-box{padding:26px 20px}.note-box h3{font-size:21px;line-height:1.35}}
+
+/* mobile overflow guard: all grids */
+.band-grid>*,.belief-list>*,.book-grid>*,.cert-list>*,.cform>*,.edu-cols>*,.exp-grid>*,.explore>*,.hero-grid>*,.illus-grid>*,.principles>*,.steps>*,.thesis-figs>*,.thesis-grid>*,.thesis-stats>*,.view-cards>*,.reflections-grid>*{min-width:0}
+.xcard,.svc,.pr,.step,.cell,.cert,.job,.tl-item,.panel,.toolkit,.fact{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:560px){.fact{grid-template-columns:minmax(0,1fr)}.job-head{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
 /* intro gate: play once per browser session; never for reduced-motion visitors */
