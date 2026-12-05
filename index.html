@@ -1141,6 +1141,14 @@
   @media (max-width:560px){.tchart .tlbl{font-size:15px}.tchart .tval{font-size:16px}.tchart .tylb{font-size:13px}}
 
 
+
+/* mobile overflow guard: contact columns and note box */
+.cols-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cols-2>*{min-width:0}
+.note-box{max-width:100%;overflow-wrap:anywhere}
+.note-box h3,.note-box p,.note-box li{overflow-wrap:anywhere}
+@media(max-width:880px){.cols-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.wrap{padding:0 16px}.note-box{padding:26px 20px}.note-box h3{font-size:21px;line-height:1.35}}
 </style>
 <script>
 /* intro gate: play once per browser session; never for reduced-motion visitors */
