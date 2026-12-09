@@ -1262,6 +1262,21 @@
 .sa-form button svg{width:19px;height:19px}
 @media(prefers-reduced-motion:reduce){#saBtn,#saBtn::after,.sa-dot,.sa-typing i{animation:none}#saPanel,.sa-msg{transition:none;animation:none}}
 </style>
+
+<style>
+#saPanel{width:min(392px,calc(100vw - 24px));height:min(600px,calc(100dvh - 176px));border-radius:24px}
+.sa-head{flex:none;padding:14px 16px}
+#saMsgs{flex:1;min-height:0;padding:18px 16px 14px;gap:12px;overscroll-behavior:contain}
+.sa-msg{flex:none;max-width:88%;font-size:14.5px;line-height:1.6;padding:12px 15px}
+.sa-chips{flex:none;flex-wrap:nowrap;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sa-chips::-webkit-scrollbar{display:none}
+.sa-chips button{flex:none;white-space:nowrap;padding:8px 13px}
+.sa-form{flex:none;padding:12px 14px 14px}
+@media(max-width:560px){
+  #saPanel{right:12px;left:12px;width:auto;bottom:150px;height:min(600px,calc(100dvh - 190px))}
+  #saBtn{right:16px;bottom:80px}
+}
+</style>
 </head>
 <body>
 
@@ -5045,7 +5060,7 @@
         a.textContent=l[0];w.appendChild(a);});
       d.appendChild(w);
     }
-    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+    msgs.appendChild(d);requestAnimationFrame(function(){msgs.scrollTo({top:msgs.scrollHeight,behavior:'smooth'});});return d;
   }
   function botReply(text,links){
     var t=document.createElement("div");t.className="sa-msg bot sa-typing";
