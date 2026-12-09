@@ -1206,6 +1206,21 @@
 @keyframes fsPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
 @media(prefers-reduced-motion:reduce){.footsearch{opacity:1;transform:none;transition:none}.footsearch .navsearch input,.footsearch .navsearch svg{animation:none}}
 </style>
+
+<style>
+.footsearch{max-width:none}
+.fs-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;width:238px;height:54px;border-radius:999px;cursor:pointer;overflow:visible;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(201,168,106,.5);box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);transition:width .55s cubic-bezier(.22,1,.36,1),box-shadow .35s,transform .35s,border-color .35s;backdrop-filter:blur(6px)}
+.fs-pill:hover{transform:translateY(-2px);border-color:#C9A86A;box-shadow:0 16px 36px rgba(0,0,0,.34),0 0 0 4px rgba(201,168,106,.12),inset 0 1px 0 rgba(255,255,255,.16)}
+.fs-pill svg{position:absolute;left:22px;width:18px;height:18px;color:#C9A86A;transition:left .55s cubic-bezier(.22,1,.36,1)}
+.fs-btn-label{color:#FCFBFB;font-size:15px;letter-spacing:.04em;padding-left:26px;transition:opacity .25s;white-space:nowrap}
+.fs-pill input{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;background:transparent;border:none;box-shadow:none;animation:none;padding:0 24px 0 52px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .3s .12s}
+.fs-pill input:focus{box-shadow:none;transform:none}
+.footsearch.open .fs-pill{width:min(560px,92vw);cursor:text;border-color:#C9A86A;box-shadow:0 16px 38px rgba(0,0,0,.36),0 0 0 4px rgba(201,168,106,.16)}
+.footsearch.open .fs-btn-label{opacity:0}
+.footsearch.open .fs-pill input{opacity:1;pointer-events:auto}
+.footsearch .sugg{left:0;right:0}
+@media(prefers-reduced-motion:reduce){.fs-pill,.fs-pill svg,.fs-pill input,.fs-btn-label{transition:none}}
+</style>
 </head>
 <body>
 
@@ -3354,7 +3369,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="footsearch" id="footSearch"><span class="fs-label">Search the site</span><span class="navsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="navSearch" type="search" placeholder="Search pages and articles..." aria-label="Search the site" autocomplete="off"><span class="sugg" id="navSugg"></span></span></div>
+    <div class="footsearch" id="footSearch"><span class="navsearch fs-pill" id="fsPill" role="button" tabindex="0" aria-label="Open search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="fs-btn-label">Search the site</span><input id="navSearch" type="search" placeholder="Search pages and articles..." aria-label="Search the site" autocomplete="off"><span class="sugg" id="navSugg"></span></span></div>
     <div class="sitemap-title" aria-hidden="true">Site Map</div>
     <nav class="sitemap" aria-label="Site map">
       <span class="sm-dot" aria-hidden="true"></span>
@@ -4930,6 +4945,25 @@
     hi = (hi + 1) % hints.length;
     input.setAttribute("placeholder", hints[hi]);
   }, 3200);
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var box = document.getElementById("footSearch");
+  var pill = document.getElementById("fsPill");
+  var input = document.getElementById("navSearch");
+  var sugg = document.getElementById("navSugg");
+  if (!box || !pill || !input) return;
+  function open(){ box.classList.add("open"); setTimeout(function(){ input.focus(); }, 60); }
+  function close(){ if (!input.value.trim()) { box.classList.remove("open"); if (sugg) sugg.classList.remove("on"); } }
+  pill.addEventListener("click", function(){ if (!box.classList.contains("open")) open(); });
+  pill.addEventListener("keydown", function(ev){
+    if ((ev.key === "Enter" || ev.key === " ") && !box.classList.contains("open")) { ev.preventDefault(); open(); }
+    if (ev.key === "Escape") { input.value = ""; close(); pill.focus(); }
+  });
+  input.addEventListener("blur", function(){ setTimeout(close, 180); });
 })();
 </script>
 </body>
