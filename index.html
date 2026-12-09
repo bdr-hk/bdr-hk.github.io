@@ -1221,6 +1221,47 @@
 .footsearch .sugg{left:0;right:0}
 @media(prefers-reduced-motion:reduce){.fs-pill,.fs-pill svg,.fs-pill input,.fs-btn-label{transition:none}}
 </style>
+
+<style>
+#saBtn{position:fixed;right:22px;bottom:22px;z-index:400;width:58px;height:58px;border-radius:50%;border:1px solid rgba(247,231,188,.65);cursor:pointer;color:#081F31;background:linear-gradient(145deg,#F7E7BC,#C9A86A);box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;animation:saFloat 3.4s ease-in-out infinite}
+#saBtn:hover{transform:translateY(-3px) scale(1.05)}
+#saBtn svg{width:26px;height:26px}
+#saBtn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(201,168,106,.55);animation:saRing 2.6s ease-out infinite;pointer-events:none}
+@keyframes saFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes saRing{0%{transform:scale(.82);opacity:.9}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+#saPanel{position:fixed;right:22px;bottom:94px;z-index:401;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 130px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,rgba(17,44,68,.97),rgba(8,31,49,.98));border:1px solid rgba(201,168,106,.5);box-shadow:0 28px 70px rgba(0,0,0,.5);backdrop-filter:blur(10px);opacity:0;transform:translateY(22px) scale(.94);transform-origin:bottom right;pointer-events:none;transition:opacity .38s ease,transform .45s cubic-bezier(.22,1.4,.36,1)}
+#saPanel.open{opacity:1;transform:none;pointer-events:auto}
+.sa-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(201,168,106,.28);background:linear-gradient(90deg,rgba(201,168,106,.16),transparent)}
+.sa-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#F7E7BC,#C9A86A);color:#081F31;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.sa-head b{color:#FCFBFB;display:block;font-size:15px}
+.sa-head small{color:rgba(252,251,251,.65);display:flex;align-items:center;gap:6px;font-size:12px}
+.sa-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:saDot 2s infinite}
+@keyframes saDot{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+#saClose{margin-left:auto;background:none;border:none;color:rgba(252,251,251,.75);font-size:22px;cursor:pointer;line-height:1;padding:4px}
+#saMsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.sa-msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.55;animation:saIn .4s cubic-bezier(.22,1,.36,1) both;white-space:pre-line}
+.sa-msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);color:#FCFBFB;border:1px solid rgba(201,168,106,.22);border-bottom-left-radius:5px}
+.sa-msg.me{align-self:flex-end;background:linear-gradient(145deg,#E9D29B,#C9A86A);color:#081F31;border-bottom-right-radius:5px;font-weight:600}
+@keyframes saIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.sa-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.sa-links a{color:#F7E7BC;border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:5px 11px;font-size:12px;text-decoration:none;transition:background .25s,transform .25s}
+.sa-links a:hover{background:rgba(201,168,106,.2);transform:translateY(-1px)}
+.sa-typing{display:inline-flex;gap:5px;padding:13px 15px}
+.sa-typing i{width:7px;height:7px;border-radius:50%;background:#C9A86A;animation:saType 1.1s infinite}
+.sa-typing i:nth-child(2){animation-delay:.15s}.sa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes saType{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+.sa-chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
+.sa-chips button{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,106,.4);color:#F7E7BC;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;transition:background .25s,transform .25s}
+.sa-chips button:hover{background:rgba(201,168,106,.2);transform:translateY(-1px)}
+.sa-form{display:flex;gap:9px;padding:13px 14px;border-top:1px solid rgba(201,168,106,.28)}
+.sa-form input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,106,.4);border-radius:999px;color:#FCFBFB;padding:11px 16px;font:inherit;font-size:14px;outline:none;min-width:0}
+.sa-form input:focus{border-color:#C9A86A}
+.sa-form input::placeholder{color:rgba(252,251,251,.45)}
+.sa-form button{width:44px;height:44px;flex:none;border-radius:50%;border:none;cursor:pointer;color:#081F31;background:linear-gradient(145deg,#F7E7BC,#C9A86A);display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.sa-form button:hover{transform:scale(1.08) rotate(-6deg)}
+.sa-form button svg{width:19px;height:19px}
+@media(prefers-reduced-motion:reduce){#saBtn,#saBtn::after,.sa-dot,.sa-typing i{animation:none}#saPanel,.sa-msg{transition:none;animation:none}}
+</style>
 </head>
 <body>
 
@@ -4964,6 +5005,141 @@
     if (ev.key === "Escape") { input.value = ""; close(); pill.focus(); }
   });
   input.addEventListener("blur", function(){ setTimeout(close, 180); });
+})();
+</script>
+
+<button id="saBtn" aria-label="Open site assistant" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+</button>
+<div id="saPanel" role="dialog" aria-label="Site assistant">
+  <div class="sa-head">
+    <span class="sa-avatar">BH</span>
+    <span><b>Site Assistant</b><small><span class="sa-dot"></span>Answers from this website</small></span>
+    <button id="saClose" aria-label="Close assistant">&times;</button>
+  </div>
+  <div id="saMsgs"></div>
+  <div class="sa-chips" id="saChips"></div>
+  <form class="sa-form" id="saForm">
+    <input id="saInput" type="text" placeholder="Ask about Badr..." autocomplete="off" aria-label="Ask about Badr">
+    <button type="submit" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </form>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var btn=document.getElementById("saBtn"),panel=document.getElementById("saPanel"),
+      close=document.getElementById("saClose"),msgs=document.getElementById("saMsgs"),
+      chips=document.getElementById("saChips"),form=document.getElementById("saForm"),
+      input=document.getElementById("saInput"),greeted=false;
+  if(!btn||!panel)return;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function add(text,who,links){
+    var d=document.createElement("div");d.className="sa-msg "+who;
+    d.innerHTML=esc(text);
+    if(links&&links.length){
+      var w=document.createElement("div");w.className="sa-links";
+      links.forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0];w.appendChild(a);});
+      d.appendChild(w);
+    }
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+  }
+  function botReply(text,links){
+    var t=document.createElement("div");t.className="sa-msg bot sa-typing";
+    t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(function(){t.remove();add(text,"bot",links);},650+Math.random()*450);
+  }
+  var CHIPS=["Who is Badr?","Experience","Summarize this page","Latest articles","Contact"];
+  CHIPS.forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.textContent=c;
+    b.addEventListener("click",function(){ask(c);});chips.appendChild(b);
+  });
+  function currentPageEl(){return document.querySelector(".page.on")||document.getElementById("page-home");}
+  function summarize(){
+    var pg=currentPageEl();if(!pg)return "Open a page first, then ask me to summarize it.";
+    var heads=[].slice.call(pg.querySelectorAll("h1,h2")).map(function(h){return h.innerText.trim();}).filter(Boolean).slice(0,4);
+    var paras=[].slice.call(pg.querySelectorAll("p")).map(function(p){return p.innerText.trim();})
+      .filter(function(t){return t.length>70;}).slice(0,2);
+    var out="Here is the short version of this page:";
+    if(heads.length)out+="\n\n"+heads.join(" \u00b7 ");
+    paras.forEach(function(p){out+="\n\n"+(p.length>260?p.slice(0,260).trim()+"...":p);});
+    return out;
+  }
+  function siteSearch(q){
+    var best=null,bestScore=0;
+    document.querySelectorAll(".page").forEach(function(pg){
+      var name=pg.id.replace("page-","");if(name==="search")return;
+      pg.querySelectorAll("h1,h2,h3,p").forEach(function(el){
+        var t=el.innerText.trim();if(t.length<25)return;
+        var low=t.toLowerCase(),s=0;
+        q.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&low.indexOf(w)>-1)s++;});
+        if(s>bestScore){bestScore=s;best={text:t,page:name};}
+      });
+    });
+    return bestScore?best:null;
+  }
+  function answer(qRaw){
+    var q=qRaw.toLowerCase();
+    function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
+    if(has("summar","summary","tl;dr","لخص","ملخص"))return{text:summarize()};
+    if(has("hello","hi ","hey","مرحبا","سلام"))return{text:"Hello, and welcome. Ask me about Badr, his experience, his articles, or tap Summarize this page."};
+    if(has("who is","about badr","about him","من هو","مين بدر"))return{
+      text:"Badr Eddin Hakim is a finance and banking professional from Latakia, Syria, with six years of experience, including about three years in the UAE. He holds an MBA, founded Insighter+, and currently coordinates training programs at the Ministry of Administrative Development.",
+      links:[["About","#/about"],["Experience","#/experience"]]};
+    if(has("experience","work","job","career","خبرة","شغل"))return{
+      text:"His path runs from banking in Latakia to customer service supervision in Dubai, including Dubai Islamic Bank and Valtrans, and now training program coordination at the Ministry of Administrative Development. His strengths include compliance, AML and KYC, cards, and customer service.",
+      links:[["Experience","#/experience"],["Expertise","#/expertise"]]};
+    if(has("education","mba","thesis","degree","study","ماجستير","دراسة"))return{
+      text:"He holds an MBA from the Syrian Virtual University and a bachelor's degree in accounting from Tartous University. His MBA thesis studied strategic leadership in crisis management in Syrian private banks.",
+      links:[["Foundations","#/credentials"]]};
+    if(has("insighter","market","gold","dollar","انسايتر"))return{
+      text:"Insighter+ is the markets platform Badr founded. It publishes Syria and world market numbers, gold and currency prices, and daily analysis in plain language.",
+      links:[["Insighter+","#/insighter"]]};
+    if(has("book","human code","كتاب"))return{
+      text:"His book is The Human Code, available on Amazon. The Imprint page has the details.",
+      links:[["Imprint","#/book"]]};
+    if(has("article","reflections","newsletter","blog","مقال","نشرة"))return{
+      text:"Reflections is his daily writing on finance, banking and administration, published here and as a LinkedIn newsletter.",
+      links:[["Reflections","#/reflections"],["Newsletter","https://bdr-hk.github.io/newsletter"]]};
+    if(has("contact","email","reach","message","تواصل","ايميل"))return{
+      text:"The fastest way is the message form on the Contact page. Every message is read and answered personally.",
+      links:[["Contact","#/contact"]]};
+    if(has("cv","resume","سيرة"))return{
+      text:"You can open his CV from the site, and the Experience page gives the full story.",
+      links:[["CV","https://bdr-hk.github.io/cv.pdf"],["Experience","#/experience"]]};
+    if(has("skill","expertise","compliance","aml","kyc","مهارات"))return{
+      text:"Core expertise: customer service, Visa and Mastercard management, cash handling, compliance, AML and KYC, quality assurance, CRM, and central bank reconciliation.",
+      links:[["Expertise","#/expertise"]]};
+    var hit=siteSearch(qRaw);
+    if(hit)return{
+      text:"Here is the closest match on the site:\n\n"+(hit.text.length>300?hit.text.slice(0,300).trim()+"...":hit.text),
+      links:[["Open page","#/"+hit.page],["Search","#/search?q="+encodeURIComponent(qRaw)]]};
+    return{text:"I answer from this website's content. Try asking about Badr, his experience, education, Insighter+, his book, or his articles.",
+      links:[["Search the site","#/search"]]};
+  }
+  function ask(text){
+    add(text,"me");
+    var a=answer(text);
+    botReply(a.text,a.links);
+  }
+  function toggle(open){
+    panel.classList.toggle("open",open);
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    if(open&&!greeted){
+      greeted=true;
+      botReply("Hello, I am the site assistant. Ask me about Badr, or tap a suggestion below.");
+    }
+    if(open)setTimeout(function(){input.focus();},380);
+  }
+  btn.addEventListener("click",function(){toggle(!panel.classList.contains("open"));});
+  close.addEventListener("click",function(){toggle(false);});
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var v=input.value.trim();if(!v)return;
+    input.value="";ask(v);
+  });
 })();
 </script>
 </body>
