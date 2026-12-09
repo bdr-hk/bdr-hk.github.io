@@ -5031,7 +5031,8 @@
   var btn=document.getElementById("saBtn"),panel=document.getElementById("saPanel"),
       close=document.getElementById("saClose"),msgs=document.getElementById("saMsgs"),
       chips=document.getElementById("saChips"),form=document.getElementById("saForm"),
-      input=document.getElementById("saInput"),greeted=false;
+      input=document.getElementById("saInput"),greeted=false,
+      lastTopic=null,userName=null,turns=0;
   if(!btn||!panel)return;
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function add(text,who,links){
@@ -5039,7 +5040,9 @@
     d.innerHTML=esc(text);
     if(links&&links.length){
       var w=document.createElement("div");w.className="sa-links";
-      links.forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0];w.appendChild(a);});
+      links.forEach(function(l){var a=document.createElement("a");a.href=l[1];
+        if(l[1].indexOf("http")===0){a.target="_blank";a.rel="noopener";}
+        a.textContent=l[0];w.appendChild(a);});
       d.appendChild(w);
     }
     msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
@@ -5047,7 +5050,8 @@
   function botReply(text,links){
     var t=document.createElement("div");t.className="sa-msg bot sa-typing";
     t.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
-    setTimeout(function(){t.remove();add(text,"bot",links);},650+Math.random()*450);
+    var delay=Math.min(1600,550+text.length*3);
+    setTimeout(function(){t.remove();add(text,"bot",links);},delay);
   }
   var CHIPS=["Who is Badr?","Experience","Summarize this page","Latest articles","Contact"];
   CHIPS.forEach(function(c){
@@ -5060,9 +5064,10 @@
     var heads=[].slice.call(pg.querySelectorAll("h1,h2")).map(function(h){return h.innerText.trim();}).filter(Boolean).slice(0,4);
     var paras=[].slice.call(pg.querySelectorAll("p")).map(function(p){return p.innerText.trim();})
       .filter(function(t){return t.length>70;}).slice(0,2);
-    var out="Here is the short version of this page:";
+    var out="Of course. Here is the short version of this page:";
     if(heads.length)out+="\n\n"+heads.join(" \u00b7 ");
     paras.forEach(function(p){out+="\n\n"+(p.length>260?p.slice(0,260).trim()+"...":p);});
+    out+="\n\nWould you like me to point you to anything specific?";
     return out;
   }
   function siteSearch(q){
@@ -5078,47 +5083,92 @@
     });
     return bestScore?best:null;
   }
+  var TOPICS={
+    about:{text:"Badr Eddin Hakim is a finance and banking professional from Latakia, Syria, with six years of experience, including about three years in the UAE. He holds an MBA, founded Insighter+, and currently coordinates training programs at the Ministry of Administrative Development.",
+      more:"What defines his work is the mix: banking discipline, customer service leadership, and a builder's mindset. That is why this site brings together his career, his writing, his book, and Insighter+ in one place.",
+      links:[["About","#/about"],["Experience","#/experience"]]},
+    experience:{text:"His path runs from banking in Latakia to customer service supervision in Dubai, including Dubai Islamic Bank and Valtrans, and now training program coordination at the Ministry of Administrative Development.",
+      more:"Along the way he handled more than 23,000 customer inquiries at Dubai Islamic Bank, supervised service teams in Dubai, and worked across cards, cash handling, compliance, and quality assurance.",
+      links:[["Experience","#/experience"],["Expertise","#/expertise"]]},
+    education:{text:"He holds an MBA from the Syrian Virtual University and a bachelor's degree in accounting from Tartous University.",
+      more:"His MBA thesis studied the role of strategic leadership in crisis management in Syrian private banks, using SPSS analysis. The full thesis is linked from this site.",
+      links:[["Foundations","#/credentials"]]},
+    insighter:{text:"Insighter+ is the markets platform Badr founded. It publishes Syria and world market numbers, gold and currency prices, and daily analysis in plain language.",
+      more:"The idea is simple: market numbers should be clear enough for anyone to use, not only specialists. It has a live site, daily articles, and an Android app.",
+      links:[["Insighter+","#/insighter"]]},
+    book:{text:"His book is The Human Code, available on Amazon. The Imprint page has the details.",
+      more:"It sits alongside his daily Reflections writing, where finance and administration meet everyday decisions.",
+      links:[["Imprint","#/book"]]},
+    articles:{text:"Reflections is his daily writing on finance, banking and administration, published here and as a LinkedIn newsletter.",
+      more:"Each piece takes one idea in depth, with real numbers and a practical takeaway. New editions appear daily.",
+      links:[["Reflections","#/reflections"],["Newsletter","https://bdr-hk.github.io/newsletter"]]},
+    contact:{text:"The fastest way is the message form on the Contact page. Every message is read and answered personally.",
+      more:"If your message is about work or collaboration, a short note on what you have in mind helps him reply faster.",
+      links:[["Contact","#/contact"]]},
+    skills:{text:"Core expertise: customer service, Visa and Mastercard management, cash handling, compliance, AML and KYC, quality assurance, CRM, and central bank reconciliation.",
+      more:"He works in Arabic and English, and his recent focus adds training coordination and digital products to the banking core.",
+      links:[["Expertise","#/expertise"]]}
+  };
+  function topicAnswer(key){
+    lastTopic=key;var t=TOPICS[key];
+    return{text:t.text,links:t.links};
+  }
   function answer(qRaw){
-    var q=qRaw.toLowerCase();
+    var q=qRaw.toLowerCase().trim();
     function has(){for(var i=0;i<arguments.length;i++)if(q.indexOf(arguments[i])>-1)return true;return false;}
-    if(has("summar","summary","tl;dr","لخص","ملخص"))return{text:summarize()};
-    if(has("hello","hi ","hey","مرحبا","سلام"))return{text:"Hello, and welcome. Ask me about Badr, his experience, his articles, or tap Summarize this page."};
-    if(has("who is","about badr","about him","من هو","مين بدر"))return{
-      text:"Badr Eddin Hakim is a finance and banking professional from Latakia, Syria, with six years of experience, including about three years in the UAE. He holds an MBA, founded Insighter+, and currently coordinates training programs at the Ministry of Administrative Development.",
-      links:[["About","#/about"],["Experience","#/experience"]]};
-    if(has("experience","work","job","career","خبرة","شغل"))return{
-      text:"His path runs from banking in Latakia to customer service supervision in Dubai, including Dubai Islamic Bank and Valtrans, and now training program coordination at the Ministry of Administrative Development. His strengths include compliance, AML and KYC, cards, and customer service.",
-      links:[["Experience","#/experience"],["Expertise","#/expertise"]]};
-    if(has("education","mba","thesis","degree","study","ماجستير","دراسة"))return{
-      text:"He holds an MBA from the Syrian Virtual University and a bachelor's degree in accounting from Tartous University. His MBA thesis studied strategic leadership in crisis management in Syrian private banks.",
-      links:[["Foundations","#/credentials"]]};
-    if(has("insighter","market","gold","dollar","انسايتر"))return{
-      text:"Insighter+ is the markets platform Badr founded. It publishes Syria and world market numbers, gold and currency prices, and daily analysis in plain language.",
-      links:[["Insighter+","#/insighter"]]};
-    if(has("book","human code","كتاب"))return{
-      text:"His book is The Human Code, available on Amazon. The Imprint page has the details.",
-      links:[["Imprint","#/book"]]};
-    if(has("article","reflections","newsletter","blog","مقال","نشرة"))return{
-      text:"Reflections is his daily writing on finance, banking and administration, published here and as a LinkedIn newsletter.",
-      links:[["Reflections","#/reflections"],["Newsletter","https://bdr-hk.github.io/newsletter"]]};
-    if(has("contact","email","reach","message","تواصل","ايميل"))return{
-      text:"The fastest way is the message form on the Contact page. Every message is read and answered personally.",
-      links:[["Contact","#/contact"]]};
-    if(has("cv","resume","سيرة"))return{
-      text:"You can open his CV from the site, and the Experience page gives the full story.",
-      links:[["CV","https://bdr-hk.github.io/cv.pdf"],["Experience","#/experience"]]};
-    if(has("skill","expertise","compliance","aml","kyc","مهارات"))return{
-      text:"Core expertise: customer service, Visa and Mastercard management, cash handling, compliance, AML and KYC, quality assurance, CRM, and central bank reconciliation.",
-      links:[["Expertise","#/expertise"]]};
+    var nameMatch=qRaw.match(/(?:my name is|i am|i'm|اسمي)\s+([A-Za-z\u0600-\u06FF]{2,20})/i);
+    if(nameMatch&&!has("badr","بدر")){
+      userName=nameMatch[1];
+      return{text:"Lovely to meet you, "+userName+". How can I help you today? You can ask me about Badr, his work, or his articles."};
+    }
+    if(has("thank","thanks","شكرا","مشكور","يسلمو"))
+      return{text:"You are very welcome"+(userName?", "+userName:"")+". Is there anything else I can help you with?"};
+    if(has("bye","goodbye","see you","مع السلامة","باي"))
+      return{text:"Goodbye for now, and thank you for visiting. You are welcome back any time."};
+    if(has("how are you","how's it going","كيفك","شلونك"))
+      return{text:"I am doing well, thank you for asking. How are you? And how can I help you here?"};
+    if(has("who are you","your name","مين انت","من انت","شو اسمك"))
+      return{text:"I am Nexus, Badr's AI assistant on this website. I answer from the site's own content, so everything I tell you comes straight from here."};
+    if(has("summar","summary","tl;dr","لخص","ملخص")){lastTopic="summary";return{text:summarize()};}
+    if(has("more","details","tell me more","continue","why","how so","اكتر","تفاصيل","كمل","ليش","كيف يعني")){
+      if(lastTopic&&TOPICS[lastTopic])
+        return{text:TOPICS[lastTopic].more+"\n\nWould you like to open the full page?",links:TOPICS[lastTopic].links};
+      return{text:"Happy to go deeper. Which part would you like more on: his experience, education, Insighter+, or his writing?"};
+    }
+    if(has("hello","hi","hey","good morning","good evening","مرحبا","سلام","اهلا","أهلا"))
+      return{text:"Hello"+(userName?", "+userName:"")+", and welcome. It is a pleasure to have you here. Ask me about Badr, his experience, or tap Summarize this page."};
+    if(has("hire","opportunit","collaborat","work with","job offer","توظيف","تعاون","فرصة"))
+      return{text:"Thank you for thinking of Badr. The best step is a short message through the Contact page with what you have in mind, and he will reply personally.",links:[["Contact","#/contact"],["Experience","#/experience"]]};
+    if(has("where","located","based","live","وين","أين","ساكن"))
+      return{text:"Badr is based in Latakia, Syria. His career also includes about three years working in the UAE, in Dubai and Al Ain.",links:[["About","#/about"]]};
+    if(has("language","arabic","english","لغة","عربي","انكليزي"))
+      return{text:"Badr works in Arabic and English. This site is in English, and his writing appears in both languages."};
+    if(has("cv","resume","سيرة"))
+      return{text:"Of course. You can open his CV directly, and the Experience page gives the full story.",links:[["CV","https://bdr-hk.github.io/cv.pdf"],["Experience","#/experience"]]};
+    if(has("who is","about badr","about him","من هو","مين بدر","عرفني"))return topicAnswer("about");
+    if(has("experience","work","job","career","خبرة","شغل","وظيفة"))return topicAnswer("experience");
+    if(has("education","mba","thesis","degree","study","university","ماجستير","دراسة","جامعة"))return topicAnswer("education");
+    if(has("insighter","market","gold","dollar","انسايتر","دهب","دولار"))return topicAnswer("insighter");
+    if(has("book","human code","كتاب"))return topicAnswer("book");
+    if(has("article","reflections","newsletter","blog","writing","مقال","نشرة","كتابة"))return topicAnswer("articles");
+    if(has("contact","email","reach","message","تواصل","ايميل","رسالة"))return topicAnswer("contact");
+    if(has("skill","expertise","compliance","aml","kyc","مهارات","امتثال"))return topicAnswer("skills");
+    if(has("yes","yeah","ok","okay","sure","اي","ايه","تمام","نعم")){
+      if(lastTopic&&TOPICS[lastTopic])
+        return{text:"Wonderful. Here is the page with the full detail:",links:TOPICS[lastTopic].links};
+      return{text:"Great. What would you like to know first: Badr's experience, his articles, or Insighter+?"};
+    }
+    if(has("no","not really","لا","لأ"))
+      return{text:"No problem at all. I am here whenever you need anything."};
     var hit=siteSearch(qRaw);
     if(hit)return{
-      text:"Here is the closest match on the site:\n\n"+(hit.text.length>300?hit.text.slice(0,300).trim()+"...":hit.text),
+      text:"Good question. Here is the closest match I found on the site:\n\n"+(hit.text.length>300?hit.text.slice(0,300).trim()+"...":hit.text)+"\n\nWould you like me to open that page for you?",
       links:[["Open page","#/"+hit.page],["Search","#/search?q="+encodeURIComponent(qRaw)]]};
-    return{text:"I answer from this website's content. Try asking about Badr, his experience, education, Insighter+, his book, or his articles.",
+    return{text:"That is a fair question, and I want to give you an accurate answer. I answer from this website's content, so try asking about Badr's experience, education, Insighter+, his book, or his articles, and I will do my best.",
       links:[["Search the site","#/search"]]};
   }
   function ask(text){
-    add(text,"me");
+    add(text,"me");turns++;
     var a=answer(text);
     botReply(a.text,a.links);
   }
@@ -5127,7 +5177,7 @@
     btn.setAttribute("aria-expanded",open?"true":"false");
     if(open&&!greeted){
       greeted=true;
-      botReply("Hello, I am Nexus, Badr's AI assistant. Ask me about Badr, or tap a suggestion below.");
+      botReply("Hello, I am Nexus, Badr's AI assistant. It is a pleasure to meet you. Ask me anything about Badr, or tap a suggestion below.");
     }
     if(open)setTimeout(function(){input.focus();},380);
   }
