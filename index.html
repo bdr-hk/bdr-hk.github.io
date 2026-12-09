@@ -5071,17 +5071,24 @@
     return out;
   }
   function siteSearch(q){
+    var STOP={tell:1,about:1,what:1,when:1,where:1,which:1,who:1,whom:1,whose:1,why:1,how:1,the:1,and:1,for:1,with:1,from:1,that:1,this:1,does:1,did:1,can:1,could:1,please:1,badr:1,hakim:1,his:1,him:1,he:1,she:1,you:1,your:1,me:1,my:1,is:1,are:1,was:1,were:1};
+    var words=q.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\s]/g," ").split(/\s+/)
+      .filter(function(w){return w.length>2&&!STOP[w];});
+    if(!words.length)return null;
     var best=null,bestScore=0;
     document.querySelectorAll(".page").forEach(function(pg){
       var name=pg.id.replace("page-","");if(name==="search")return;
       pg.querySelectorAll("h1,h2,h3,p").forEach(function(el){
         var t=el.innerText.trim();if(t.length<25)return;
-        var low=t.toLowerCase(),s=0;
-        q.toLowerCase().split(/\s+/).forEach(function(w){if(w.length>2&&low.indexOf(w)>-1)s++;});
-        if(s>bestScore){bestScore=s;best={text:t,page:name};}
+        var low=" "+t.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF\s]/g," ")+" ",s=0,matched=0;
+        words.forEach(function(w){
+          if(low.indexOf(" "+w+" ")>-1){matched++;s+=el.tagName==="P"?2:5;}
+        });
+        if(matched===words.length)s+=6;
+        if(s>bestScore){bestScore=s;best={text:t,page:name,matched:matched};}
       });
     });
-    return bestScore?best:null;
+    return (best&&best.matched>=Math.min(2,words.length))?best:null;
   }
   var TOPICS={
     about:{text:"Badr Eddin Hakim is a finance and banking professional from Latakia, Syria, with six years of experience, including about three years in the UAE. He holds an MBA, founded Insighter+, and currently coordinates training programs at the Ministry of Administrative Development.",
@@ -5160,6 +5167,27 @@
     }
     if(has("no","not really","لا","لأ"))
       return{text:"No problem at all. I am here whenever you need anything."};
+    if(has("age","how old","born","birthday","date of birth","عمر","مواليد","ميلاد","قديش عمرو")){
+      var now=new Date(),age=now.getFullYear()-1992;
+      if(now.getMonth()<7||(now.getMonth()===7&&now.getDate()<14))age--;
+      return{text:"Badr is "+age+" years old. He was born on 14 August 1992.",links:[["About","#/about"]]};
+    }
+    if(has("phone","mobile","number","whatsapp","رقم","موبايل","هاتف"))
+      return{text:"I am sorry, I do not share Badr's personal number here. The message form on the Contact page reaches him directly, and he replies personally.",links:[["Contact","#/contact"]]};
+    if(has("salary","income","earn","راتب","دخل"))
+      return{text:"That is personal, so I will leave it to Badr himself. If it relates to an opportunity, a short message through the Contact page is the right way.",links:[["Contact","#/contact"]]};
+    if(has("nationality","syrian","from syria","جنسية","سوري"))
+      return{text:"Badr is Syrian, from Latakia on the Mediterranean coast.",links:[["About","#/about"]]};
+    if(has("current job","now work","ministry","training coordinator","شغلو الحالي","وزارة","منسق"))
+      return{text:"Currently, Badr coordinates training programs at the Ministry of Administrative Development in Latakia, alongside founding and running Insighter+.",links:[["Experience","#/experience"],["Insighter+","#/insighter"]]};
+    if(has("founder","founded","startup","مؤسس","أسس"))
+      return{text:"Badr is the founder of Insighter+, his markets platform for Syria and world market numbers in plain language.",links:[["Insighter+","#/insighter"]]};
+    if(has("linkedin","لينكدان","لينكدإن"))
+      return{text:"You can find Badr on LinkedIn, where he also publishes his daily Reflections newsletter.",links:[["LinkedIn","https://www.linkedin.com/in/bdrhakim"],["Newsletter","https://bdr-hk.github.io/newsletter"]]};
+    if(has("zodiac","leo","برج","الأسد"))
+      return{text:"Badr was born on 14 August, which makes him a Leo."};
+    if(has("hobby","hobbies","free time","هوايات"))
+      return{text:"Beyond banking, Badr builds digital products, writes daily, and follows markets closely. This site is a good map of those interests.",links:[["Reflections","#/reflections"],["Insighter+","#/insighter"]]};
     var hit=siteSearch(qRaw);
     if(hit)return{
       text:"Good question. Here is the closest match I found on the site:\n\n"+(hit.text.length>300?hit.text.slice(0,300).trim()+"...":hit.text)+"\n\nWould you like me to open that page for you?",
