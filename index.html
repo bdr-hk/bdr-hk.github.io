@@ -1277,6 +1277,17 @@
   #saBtn{right:16px;bottom:80px}
 }
 </style>
+
+<style>
+.sa-avatar{animation:saAvatarBob 2.8s ease-in-out infinite;transform-origin:50% 85%;box-shadow:0 0 0 2px rgba(201,168,106,.55),0 6px 16px rgba(0,0,0,.35)}
+@keyframes saAvatarBob{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  25%{transform:translateY(-3px) rotate(-3deg) scale(1.04)}
+  50%{transform:translateY(0) rotate(0deg) scale(1.02)}
+  75%{transform:translateY(-3px) rotate(3deg) scale(1.04)}
+}
+@media(prefers-reduced-motion:reduce){.sa-avatar{animation:none}}
+</style>
 </head>
 <body>
 
