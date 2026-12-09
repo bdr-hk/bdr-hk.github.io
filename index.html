@@ -5214,12 +5214,60 @@
       return{text:"Mr. Badr was born on 14 August, which makes him a Leo."};
     if(has("hobby","hobbies","free time","هوايات"))
       return{text:"Beyond banking, Mr. Badr builds digital products, writes daily, and follows markets closely. This site is a good map of those interests.",links:[["Reflections","#/reflections"],["Insighter+","#/insighter"]]};
+    if(has("in general","generally","بشكل عام","عموما","عموماً"))
+      return{text:"In general, I can chat with you about Mr. Badr, his work and writing, and everyday money topics like saving, banking, gold, and inflation. What would you like to start with: Mr. Badr himself, or a money question?"};
+    if(has("who are you","your name","من انت","مين انت","اسمك"))
+      return{text:"I am Nexus, Mr. Badr's AI assistant on this website. I answer questions about him and his work, summarize pages, and point you to the right article. What can I do for you today?"};
+    if(has("what can you do","help me","شو بتقدر","ساعدني"))
+      return{text:"I can introduce Mr. Badr, explain his experience and education, summarize any page, suggest an article, or answer general money questions. Try asking me something like: how should I start saving?"};
+    if(has("inflation","تضخم"))
+      return{text:"Inflation means money slowly loses buying power: the same amount buys less over time. That is why keeping all savings in cash is risky, and why Mr. Badr writes about protecting value, not just counting numbers. Would you like a simple example?",links:[["Reflections","#/reflections"]]};
+    if(has("saving","save money","ادخار","توفير","وفّر","وفر"))
+      return{text:"A good start is simple: pay yourself first. Move a fixed small amount to savings on the day income arrives, before spending begins. Small and regular beats large and rare. Shall I explain the 50/30/20 budget rule?"};
+    if(has("50/30/20","budget","ميزانية"))
+      return{text:"The 50/30/20 rule splits income into 50% needs, 30% wants, and 20% saving or debt repayment. It is a starting compass, not a strict law; adjust it to your reality. Want an example with real numbers?"};
+    if(has("gold","ذهب","دهب"))
+      return{text:"Gold is often treated as a store of value in uncertain times, but its price still moves up and down. Mr. Badr's Insighter+ platform follows gold and currency numbers in plain language.",links:[["Insighter+","https://insighterplus.github.io/"]]};
+    if(has("dollar","exchange rate","سعر الدولار","صرف"))
+      return{text:"For live currency and gold numbers, Insighter+ is Mr. Badr's platform, updated through the day in plain language.",links:[["Insighter+","https://insighterplus.github.io/"]]};
+    if(has("invest","investment","استثمار"))
+      return{text:"Investing starts with understanding before money: know what you are buying, why, and what could go wrong. Never invest money you may need tomorrow, and be careful with anyone promising guaranteed profit. Would you like the basics in simple steps?"};
+    if(has("loan","borrow","قرض","اقتراض"))
+      return{text:"Before any loan, compare the total cost, not only the monthly payment: interest, fees, and duration together. A smaller payment over a longer time can cost much more in the end."};
+    if(has("bank account","open account","حساب بنكي","فتح حساب"))
+      return{text:"A bank account is your financial home base: salary in, payments out, and a clear record of both. Keep your credentials private, and never share codes with anyone, even if they claim to be from the bank."};
+    if(has("syria","سوريا"))
+      return{text:"Mr. Badr is Syrian, from Latakia, and much of his writing looks at Syria's economy and banking with a hopeful, practical eye. His Reflections articles are a good place to start.",links:[["Reflections","#/reflections"],["About","#/about"]]};
+    if(has("latakia","اللاذقية"))
+      return{text:"Latakia is Mr. Badr's home city on Syria's Mediterranean coast, and the base for his current work at the Ministry of Administrative Development.",links:[["About","#/about"]]};
+    if(has("success","successful","نجاح"))
+      return{text:"Mr. Badr often writes that success is built from small, repeated, honest steps rather than one big moment. Consistency usually beats intensity. What goal are you working on?"};
+    if(has("leadership","leader","قيادة"))
+      return{text:"Good leadership, in Mr. Badr's writing, is clarity plus trust: people do their best when they understand the goal and feel respected. His MBA thesis studied strategic leadership in crisis management.",links:[["Foundations","#/credentials"]]};
+    if(has("artificial intelligence"," ai ","ذكاء اصطناعي"))
+      return{text:"Artificial intelligence is a tool that amplifies human judgment; it does not replace responsibility. I am a small example: I answer from this site's content to help you find your way around."};
+    if(has("joke","funny","نكتة","ضحكني"))
+      return{text:"Why did the banker switch careers? He lost interest. I will keep my day job as Mr. Badr's assistant."};
+    if(has("quote","wisdom","حكمة","اقتباس"))
+      return{text:"Here is a thought in Mr. Badr's spirit: money is not just numbers; it is the record of human choices, what we value and what we trust.",links:[["Reflections","#/reflections"]]};
+    if(has("what time","time now","date today","today's date","كم الساعة","شو التاريخ"))
+      return{text:"Right now it is "+new Date().toLocaleString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"})+" on your device."};
+    if(has("weather","طقس"))
+      return{text:"I do not carry live weather here, but Latakia's coast is usually mild. For market numbers instead of clouds, Insighter+ is your place.",links:[["Insighter+","https://insighterplus.github.io/"]]};
+    if(has("advice","نصيحة","انصحني"))
+      return{text:"One piece of advice Mr. Badr repeats: understand the number before you trust it. Whether it is a salary, a price, or a promise, ask what stands behind it. What situation are you thinking about?"};
+    if(has("yes","yeah","ok","تمام","اي","نعم")&&lastTopic)
+      return{text:"Great. Ask me anything more about that, or tap a suggestion below and we will keep going."};
     var hit=siteSearch(qRaw);
     if(hit)return{
       text:"Good question. Here is the closest match I found on the site:\n\n"+(hit.text.length>300?hit.text.slice(0,300).trim()+"...":hit.text)+"\n\nWould you like me to open that page for you?",
       links:[["Open page","#/"+hit.page],["Search","#/search?q="+encodeURIComponent(qRaw)]]};
-    return{text:"That is a fair question, and I want to give you an accurate answer. I answer from this website's content, so try asking about Mr. Badr's experience, education, Insighter+, his book, or his articles, and I will do my best.",
-      links:[["Search the site","#/search"]]};
+    var prompts=[
+      "Good question. Tell me a little more and I will answer properly. You can also ask me about Mr. Badr, saving, banking, gold, or his articles.",
+      "I want to give you a real answer, not a guess. Could you say it in a few more words? Meanwhile, ask me anything about Mr. Badr or everyday money topics.",
+      "Let us explore that together. What exactly would you like to know? I am strongest on Mr. Badr, his work, and practical money questions."
+    ];
+    return{text:prompts[Math.floor(Math.random()*prompts.length)],links:[["Search the site","#/search"]]};
   }
   function ask(text){
     add(text,"me");turns++;
