@@ -5357,5 +5357,64 @@ body.sa-kb #saBtn,body.sa-kb #toTop{opacity:0!important;pointer-events:none!impo
 <script>
 (function(){var f=document.querySelector('footer');if(!f)return;var tick=false;function upd(){tick=false;var r=f.getBoundingClientRect();var lift=Math.max(0,Math.min(window.innerHeight-r.top,f.offsetHeight));document.documentElement.style.setProperty('--sa-lift',lift+'px');}function req(){if(!tick){tick=true;requestAnimationFrame(upd);}}window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();setTimeout(upd,600);})();
 </script>
+
+<style>
+/* Assistant polish 2026-12-10: shape, transitions, typing/reply animation */
+#saBtn{width:58px!important;height:58px!important;min-width:58px;padding:0!important;border-radius:50%!important;overflow:visible;background:radial-gradient(circle at 32% 28%,#F7E7BC 0%,#E9D29B 38%,#C9A86A 72%,#A98850 100%);border:1px solid rgba(247,231,188,.85);box-shadow:0 16px 36px rgba(0,0,0,.42),0 0 0 5px rgba(201,168,106,.14),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 14px rgba(8,31,49,.18);transition:transform .32s cubic-bezier(.22,1.4,.36,1),box-shadow .32s ease,background .32s ease,opacity .3s ease}
+#saBtn .sa-ico{width:100%;height:100%;background:transparent;box-shadow:none}
+#saBtn .sa-ico svg{width:27px;height:27px;transition:transform .42s cubic-bezier(.22,1.4,.36,1)}
+#saBtn:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 20px 42px rgba(0,0,0,.45),0 0 0 7px rgba(201,168,106,.18),inset 0 1px 0 rgba(255,255,255,.8)}
+#saBtn:active,#saBtn.sa-press{transform:scale(.88)}
+#saBtn.sa-press .sa-ico svg{transform:rotate(24deg) scale(.86)}
+body.sa-open #saBtn{background:radial-gradient(circle at 32% 28%,#1B425F,#081F31 72%);color:#F7E7BC;border-color:rgba(201,168,106,.8)}
+body.sa-open #saBtn .sa-ico svg{transform:rotate(135deg) scale(.92)}
+#saBtn .sa-ripple{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(247,231,188,.9);pointer-events:none;animation:saRipple .65s ease-out forwards}
+@keyframes saRipple{from{transform:scale(.72);opacity:.95}to{transform:scale(1.65);opacity:0}}
+#saPanel{transform-origin:calc(100% - 34px) 100%;transform:translateY(20px) scale(.9);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .34s ease,transform .46s cubic-bezier(.22,1.35,.36,1),visibility 0s linear .46s}
+#saPanel.open{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease,transform .48s cubic-bezier(.22,1.35,.36,1),visibility 0s}
+.sa-msg.bot{animation:saBotIn .5s cubic-bezier(.22,1.25,.36,1) both}
+.sa-msg.me{animation:saMeIn .42s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes saBotIn{from{opacity:0;transform:translateY(14px) translateX(-10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes saMeIn{from{opacity:0;transform:translateY(12px) translateX(12px) scale(.96)}to{opacity:1;transform:none}}
+.sa-typing{align-items:center;min-height:20px;animation:saBotIn .4s cubic-bezier(.22,1.25,.36,1) both}
+.sa-typing i{width:8px;height:8px;background:linear-gradient(145deg,#F7E7BC,#C9A86A);animation:saType2 1.05s ease-in-out infinite}
+@keyframes saType2{0%,55%,100%{transform:translateY(0) scale(.82);opacity:.4}28%{transform:translateY(-6px) scale(1.12);opacity:1}}
+.sa-form input{transition:border-color .28s ease,box-shadow .28s ease,background .28s ease,transform .28s ease}
+.sa-form input:focus{border-color:#C9A86A;box-shadow:0 0 0 4px rgba(201,168,106,.18),0 8px 22px rgba(0,0,0,.22);background:rgba(255,255,255,.09)}
+.sa-form button{transition:transform .28s cubic-bezier(.22,1.4,.36,1),box-shadow .28s ease}
+.sa-form button:active{transform:scale(.86) rotate(-10deg)}
+.sa-chips button{transition:background .25s,transform .25s cubic-bezier(.22,1.4,.36,1)}
+.sa-chips button:active{transform:scale(.93)}
+@media(max-width:560px){#saBtn{width:56px!important;height:56px!important;min-width:56px}}
+@media(prefers-reduced-motion:reduce){#saBtn,#saBtn::after,#saBtn .sa-ico svg,#saPanel,.sa-msg,.sa-typing i,.sa-form input,.sa-form button{animation:none!important;transition:none!important}#saBtn .sa-ripple{display:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var panel=document.getElementById("saPanel"),btn=document.getElementById("saBtn");
+  if(!panel||!btn)return;
+  function closePanel(){
+    if(!panel.classList.contains("open"))return;
+    panel.classList.remove("open");
+    btn.setAttribute("aria-expanded","false");
+    document.body.classList.remove("sa-open","sa-kb");
+    if(document.activeElement&&panel.contains(document.activeElement))document.activeElement.blur();
+  }
+  window.addEventListener("hashchange",closePanel);
+  window.addEventListener("popstate",closePanel);
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest?ev.target.closest('a[href^="#/"]'):null;
+    if(a)closePanel();
+  },true);
+  btn.addEventListener("pointerdown",function(){
+    btn.classList.add("sa-press");
+    var r=document.createElement("span");r.className="sa-ripple";btn.appendChild(r);
+    setTimeout(function(){r.remove();},700);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(t){
+    btn.addEventListener(t,function(){setTimeout(function(){btn.classList.remove("sa-press");},90);});
+  });
+})();
+</script>
 </body>
 </html>
