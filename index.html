@@ -5347,5 +5347,14 @@ body.sa-kb #saBtn,body.sa-kb #toTop{opacity:0!important;pointer-events:none!impo
   viewport();
 })();
 </script>
+<style>
+/* Assistant button: never cover footer/buttons */
+#saBtn,#toTop{transition:opacity .3s ease,transform .3s ease}
+body.sa-footer #saBtn,body.sa-footer #toTop{opacity:0!important;pointer-events:none!important;transform:translateY(16px) scale(.92)}
+body.sa-open.sa-footer #saBtn{opacity:1!important;pointer-events:auto!important;transform:none}
+</style>
+<script>
+(function(){var f=document.querySelector('footer');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.body.classList.toggle('sa-footer',e[0].isIntersecting)},{rootMargin:'0px 0px -40px 0px',threshold:0}).observe(f);})();
+</script>
 </body>
 </html>
