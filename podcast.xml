@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Reflections by Badr Hakim</title>
+<link>https://bdr-hk.github.io/</link>
+<atom:link href="https://bdr-hk.github.io/podcast.xml" rel="self" type="application/rss+xml"/>
+<language>en</language>
+<description>Short, practical reflections on banking, money, leadership and work, by Badr Hakim, a finance and banking professional and the founder of Insighter+. Narrated with an AI-assisted voice. Read more at https://bdr-hk.github.io/</description>
+<itunes:author>Badr Hakim</itunes:author>
+<itunes:owner><itunes:name>Badr Hakim</itunes:name><itunes:email>bdrhakim@outlook.com</itunes:email></itunes:owner>
+<itunes:image href="https://bdr-hk.github.io/downloads/reflections-podcast-cover.png"/>
+<itunes:category text="Business"/>
+<itunes:explicit>false</itunes:explicit>
+<item>
+<title>The Minimum Payment Costs the Most</title>
+<description>Narrated with an AI-assisted voice, based on writing by Badr Hakim. Why paying only the minimum on a credit card is the most expensive way to feel comfortable. Read more at https://bdr-hk.github.io/</description>
+<pubDate>Thu, 11 Dec 2026 00:20:00 +0300</pubDate>
+<enclosure url="https://bdr-hk.github.io/downloads/reflections-episode-1.mp3" length="2822829" type="audio/mpeg"/>
+<guid isPermaLink="false">reflections-episode-1</guid>
+<itunes:duration>176</itunes:duration>
+<itunes:episode>1</itunes:episode>
+<itunes:season>1</itunes:season>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>
