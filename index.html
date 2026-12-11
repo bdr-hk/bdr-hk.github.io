@@ -117,7 +117,6 @@
   html.no-intro #intro{display:none!important}
   html.intro-on,html.intro-on body{overflow:hidden}
   #intro{position:fixed;inset:0;z-index:400;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:introFailsafe .5s ease 2.6s forwards}
-html.intro-on #saBtn,html.intro-on #saPanel{z-index:10002}
   #intro.out{pointer-events:none}
   @keyframes introFailsafe{to{opacity:0;visibility:hidden}}
   #intro i{position:absolute;inset:-8% -15%;transform:translateX(0) skewX(-10deg)}
@@ -1333,6 +1332,12 @@ html.intro-on #saBtn,html.intro-on #saPanel{z-index:10002}
 #page-reflections .page-head h1{background:linear-gradient(100deg,#FCFBFB 30%,#F7E7BC 50%,#FCFBFB 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:refTitleShine 5s ease-in-out infinite}
 @keyframes refTitleShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){#page-reflections .reflections-grid .article-card,#page-reflections .page-head h1{animation:none}}
+</style>
+<style>
+/* Hide assistant button during intro + page transitions */
+html.intro-on #saBtn,html.intro-on #saPanel,body.sa-nav #saBtn,body.sa-nav #saPanel{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#saBtn{transition:opacity .3s ease,transform .32s cubic-bezier(.22,1.4,.36,1),box-shadow .32s ease,background .32s ease,visibility 0s linear .3s}
+body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .32s cubic-bezier(.22,1.4,.36,1),box-shadow .32s ease,background .32s ease,visibility 0s}
 </style>
 </head>
 <body>
@@ -3616,9 +3621,10 @@ html.intro-on #saBtn,html.intro-on #saPanel{z-index:10002}
        only the latest destination — never leave the screen blank */
     if (navBusy) { navQueued = name; return; }
     navBusy = true;
+    document.body.classList.add("sa-nav");
     if (navTimer) clearTimeout(navTimer);
     navTimer = setTimeout(function(){ /* failsafe: never stay locked */
-      navBusy = false; curtain.classList.remove("in","out");
+      navBusy = false; document.body.classList.remove("sa-nav"); curtain.classList.remove("in","out");
       if (navQueued) { var q = navQueued; navQueued = null; showPage(q); }
       else if (!document.querySelector(".page.on")) render(currentPage());
     }, 2000);
@@ -3634,6 +3640,7 @@ html.intro-on #saBtn,html.intro-on #saPanel{z-index:10002}
         curtain.classList.remove("out");
         if (navTimer) { clearTimeout(navTimer); navTimer = null; }
         navBusy = false;
+        document.body.classList.remove("sa-nav");
         if (navQueued && navQueued !== name) { var q = navQueued; navQueued = null; showPage(q); }
         else { navQueued = null; }
       }, 500);
@@ -5498,7 +5505,6 @@ body.sa-open #saBtn .sa-ico svg{transform:rotate(135deg) scale(.92)}
 #saPanel{z-index:10003!important}
 #curtain,#intro{z-index:200!important}
 #intro{z-index:400!important}
-html.intro-on #saBtn{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 body.sa-kb #saBtn{opacity:1!important;pointer-events:auto!important}
 #saBtn.sa-stuck{animation:none!important}
 @media(prefers-reduced-motion:reduce){#saBtn,#saPanel{animation:none!important;transition:none!important}}
