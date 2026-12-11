@@ -1253,6 +1253,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro #skip {position:absolute;top:88px;right:24px;z-index:40;background:none;border:0;color:rgba(17,17,17,.5);font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
 #intro #skip:hover {color:#911B17}
 #intro .enter-wrap {position:absolute;left:50%;bottom:86px;transform:translateX(-50%);z-index:25;display:flex;flex-direction:column;align-items:center}
+#intro .enter-wrap::before {content:"";position:absolute;left:50%;top:50%;width:120%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(248,245,239,.92),rgba(248,245,239,0));z-index:-1;pointer-events:none}
 #intro #enterBig {position:relative;overflow:hidden;animation:bhBtnGlow 3.6s ease-in-out infinite}
 #intro #enterBig::after {content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(247,231,188,.55),transparent);transform:skewX(-18deg);animation:bhBtnSheen 3.6s ease-in-out infinite}
 @keyframes bhBtnSheen {0%{left:-70%}45%{left:130%}100%{left:130%}}
@@ -1267,7 +1268,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro .nav .brand {font-size:16px}
 #intro .nav .cta {height:40px;font-size:13px;padding:0 6px 0 14px}
 #intro .nav .cta .arr {width:28px;height:28px;font-size:13px}
-#intro .word h1 {font-size:clamp(44px,11.5vw,120px)}
+#intro .word h1 {font-size:clamp(40px,11vw,120px)}
 #intro #loop {width:140vw;height:56vh}
 #intro .tile {width:var(--tw,60px)}
 #intro .tagline {display:none}
@@ -1275,7 +1276,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro .drag-pill {bottom:20px;font-size:12px;height:32px}
 #intro .enter-wrap {bottom:74px}
 #intro #enterBig {padding:15px 30px;font-size:13px}
-#intro .enter-line {font-size:10.5px;margin-bottom:10px}
+#intro .enter-line {font-size:10px;letter-spacing:.18em;margin-bottom:10px}
 #intro #skip {top:80px;right:16px}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -3481,10 +3482,8 @@ function render(){
   for(var k=0;k<COUNT;k++){
     var pt=pointAt(phase+k*GAP);
     var el=tiles[k];
-    /* weave: near the centre crossing, one strand passes IN FRONT of the wordmark */
-    var nearCenter=Math.abs(pt.x)<W*0.045 && Math.abs(pt.y)<H*0.06;
-    var frontStrand=((phase+k*GAP)%total)<total/2;
-    el.style.zIndex=(nearCenter&&frontStrand)?4:1;
+    /* tiles always stay BEHIND the text — never cover the name */
+    el.style.zIndex=1;
     el.style.transform="translate3d("+(W/2+pt.x-tw/2)+"px,"+(H/2+pt.y-tw*1.33/2)+"px,0) rotate("+pt.ang+"deg)";
   }
 }
@@ -3551,7 +3550,15 @@ navLinks.forEach(function(sp){
   });
 });
 window.addEventListener("keydown", gateKey);
-safetyTimer = setTimeout(function(){ exitGate(false); }, 20000);
+/* auto-enter after 6s so the intro moves to the site by itself */
+function scheduleAuto(){
+  setTimeout(function(){
+    if(dragging){ scheduleAuto2(); return; }
+    exitGate(false);
+  },6000);
+}
+function scheduleAuto2(){ setTimeout(function(){ if(!dragging) exitGate(false); else scheduleAuto2(); },2000); }
+scheduleAuto();
 
 })();
 } else if (intro && intro.parentNode) {
