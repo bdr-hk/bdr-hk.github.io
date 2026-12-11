@@ -147,11 +147,11 @@
 
   /* ---------- progress + header ---------- */
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:150;box-shadow:0 0 12px rgba(201,168,106,.6)}
-  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,20,31,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft);transition:box-shadow .3s,background .3s}
+  header{position:fixed;top:0;overflow:visible;left:0;right:0;z-index:100;background:rgba(5,20,31,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft);transition:box-shadow .3s,background .3s}
   header.scrolled{background:rgba(5,20,31,.92);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:16px;padding-top:6px}
   .brand{display:flex;align-items:center;gap:13px;min-width:0}
-  .brand img{height:36px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(201,168,106,.35))}
+  .brand img{height:34px;width:auto;display:block;margin-top:2px;filter:drop-shadow(0 4px 14px rgba(201,168,106,.35))}
   .brand .bt{line-height:1.15;white-space:nowrap}
   .brand .bt b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
   .brand .bt span{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hot);text-shadow:0 0 14px rgba(201,168,106,.55)}
@@ -904,7 +904,7 @@
      whole mark gently floats and tilts without ever stopping, a bright gold
      shine sweeps across the strokes on a short permanent loop, and a soft
      gold halo pulses behind it, so the logo visibly never sits still */
-  header .brand .logo-wrap{position:relative;display:inline-block;line-height:0;flex:none;animation:logoFloat 3s ease-in-out infinite;will-change:transform}
+  header .brand .logo-wrap{position:relative;display:inline-block;line-height:0;flex:none}
   @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3.5px) rotate(-1.4deg)}}
   header .brand .logo-wrap::before{content:"";position:absolute;inset:-12px -16px;background:radial-gradient(ellipse at center,rgba(247,231,188,.34) 0%,rgba(201,168,106,.16) 45%,transparent 72%);filter:blur(5px);animation:logoHalo 2.6s ease-in-out infinite;pointer-events:none}
   @keyframes logoHalo{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
