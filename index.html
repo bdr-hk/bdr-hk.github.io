@@ -1200,8 +1200,8 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 <div class="ticker-track" id="tickerTrack">
 <span class="ticker-item"><b>PODCAST LIVE</b> Reflections Is Now a Podcast</span><span class="ticker-dot">•</span>
 <span class="ticker-item">Listen on Spotify, Amazon Music, Pocket Casts &amp; Apple Podcasts</span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>PODCAST • EPISODE 1</b> <span id="tickerEpisode">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>ARTICLE • BANKING</b> <span id="tickerArticle">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>PODCAST • <span id="tickerEpisodeType">EPISODE 1</span></b> <span id="tickerEpisode">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>ARTICLE • <span id="tickerArticleType">BANKING</span></b> <span id="tickerArticle">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>BOOK</b> The Human Code — <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon &rarr;</a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>NEWSLETTER</b> Reflections by Badr Hakim — <a href="#/reflections">Subscribe &rarr;</a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>INSIGHTER+</b> Markets, prices &amp; analysis — <a href="#/insighter">Explore &rarr;</a></span><span class="ticker-dot">•</span>
@@ -5130,11 +5130,11 @@ document.documentElement.classList.remove("intro-on");
 
   fetch("https://bdr-hk.github.io/data/reflections-articles.json").then(function(r){return r.json();}).then(function(d){
     var a=d.articles&&d.articles[0];
-    if(a&&a.title){var el=document.getElementById("tickerArticle");if(el)el.textContent=a.title;}
+    if(a&&a.title){var el=document.getElementById("tickerArticle");if(el)el.textContent=a.title;var ty=document.getElementById("tickerArticleType");if(ty&&a.category)ty.textContent=a.category.toUpperCase();}
   }).catch(function(){});
   fetch("https://bdr-hk.github.io/podcast.xml").then(function(r){return r.text();}).then(function(t){
     var m=t.match(/<item>[\s\S]*?<title>([^<]+)<\/title>/);
-    if(m&&m[1]){var el=document.getElementById("tickerEpisode");if(el)el.textContent=m[1];}
+    if(m&&m[1]){var el=document.getElementById("tickerEpisode");if(el)el.textContent=m[1];var em=t.match(/<itunes:episode>([^<]+)<\/itunes:episode>/);var et=document.getElementById("tickerEpisodeType");if(et&&em&&em[1])et.textContent="EPISODE "+em[1];}
   }).catch(function(){});
 })();
 </script>
