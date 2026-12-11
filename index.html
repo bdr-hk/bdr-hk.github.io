@@ -5405,16 +5405,14 @@ document.addEventListener("focusout",function(){setTimeout(function(){document.b
   ];
   var qi=0;
   function quoteHtml(){var q=QUOTES[qi%QUOTES.length];return '<b>QUOTE \u2022 <span class="quote-title">'+q[0]+'</span></b> <span class="quote-text">'+q[1]+'</span>';}
-  function rotateQuote(){
-    var titles=document.querySelectorAll(".ticker .quote-title"),texts=document.querySelectorAll(".ticker .quote-text");
-    titles.forEach(function(t){t.classList.add("quote-fade");});texts.forEach(function(t){t.classList.add("quote-fade");});
-    setTimeout(function(){
-      qi=(qi+1)%QUOTES.length;var q=QUOTES[qi];
-      titles.forEach(function(t){t.textContent=q[0];t.classList.remove("quote-fade");});
-      texts.forEach(function(t){t.textContent=q[1];t.classList.remove("quote-fade");});
-    },450);
-  }
-  setInterval(rotateQuote,10000);
+  /* the quote changes only when the marquee finishes a full loop (animationiteration),
+     so the switch happens exactly at the loop seam - clean and professional */
+  track.addEventListener("animationiteration",function(e){
+    if(e.target!==track) return; /* ignore bubbled events from child animations (live dot, arrows) */
+    qi=(qi+1)%QUOTES.length;var q=QUOTES[qi];
+    document.querySelectorAll(".ticker .quote-title").forEach(function(t){t.textContent=q[0];});
+    document.querySelectorAll(".ticker .quote-text").forEach(function(t){t.textContent=q[1];});
+  });
   var articles=null, episode=null, episodeNum=null;
   function dot(){return '<span class="ticker-dot">\u2022</span>';}
   function item(html){return '<span class="ticker-item">'+html+'</span>'+dot();}
