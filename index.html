@@ -1288,6 +1288,15 @@
 }
 @media(prefers-reduced-motion:reduce){.sa-avatar{animation:none}}
 </style>
+<style>
+.podcast-box{animation:podcastGlow 4s ease-in-out infinite}
+@keyframes podcastGlow{0%,100%{box-shadow:0 0 0 rgba(201,168,106,0)}50%{box-shadow:0 0 28px rgba(201,168,106,.25)}}
+.podcast-link{transition:transform .25s ease,box-shadow .25s ease}
+.podcast-link:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.podcast-link img{transition:transform .25s ease}
+.podcast-link:hover img{transform:scale(1.15)}
+@media(prefers-reduced-motion:reduce){.podcast-box{animation:none}.podcast-link,.podcast-link img{transition:none}}
+</style>
 </head>
 <body>
 
@@ -2944,14 +2953,14 @@
       <h1 class="stag" style="transition-delay:.08s">Reflections</h1>
       <p class="intro stag" style="transition-delay:.16s">Ideas on money, banking, management and life — written from real experience.</p>
       <div class="crumbs stag" style="transition-delay:.24s"><a href="#/home">Home</a> &nbsp;/&nbsp; <b>Reflections</b></div>
-      <div class="stag" style="transition-delay:.32s;margin-top:28px;border:1px solid rgba(201,168,106,.4);border-radius:18px;padding:24px 26px;background:rgba(201,168,106,.06)">
+      <div class="stag podcast-box" style="transition-delay:.32s;margin-top:28px;border:1px solid rgba(201,168,106,.4);border-radius:18px;padding:24px 26px;background:rgba(201,168,106,.06)">
         <div class="rule-label">Listen to the podcast</div>
         <p style="margin:8px 0 16px;color:var(--muted)">Reflections by Badr Hakim — short, practical reflections on banking, money, leadership and work.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn btn-gold" href="https://open.spotify.com/show/1xfVYwZtza7fJOXRZiR5TQ" target="_blank" rel="noopener">Spotify</a>
-          <a class="btn btn-gold" href="https://music.amazon.com/podcasts/f8524ca8-a165-4099-95ca-a790eb18e938/reflections-by-badr-hakim" target="_blank" rel="noopener">Amazon Music</a>
-          <a class="btn btn-gold" href="https://pca.st/5is1uz53" target="_blank" rel="noopener">Pocket Casts</a>
-          <a class="btn btn-gold" href="https://podcasts.apple.com/us/podcast/reflections-by-badr-hakim/id6846003802" target="_blank" rel="noopener">Apple Podcasts</a>
+        <div class="podcast-links" style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-gold podcast-link" href="https://open.spotify.com/show/1xfVYwZtza7fJOXRZiR5TQ" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/spotify/1DB954" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">Spotify</a>
+          <a class="btn btn-gold podcast-link" href="https://music.amazon.com/podcasts/f8524ca8-a165-4099-95ca-a790eb18e938/reflections-by-badr-hakim" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/amazonmusic/25D1DA" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">Amazon Music</a>
+          <a class="btn btn-gold podcast-link" href="https://pca.st/5is1uz53" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/pocketcasts/F43E37" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">Pocket Casts</a>
+          <a class="btn btn-gold podcast-link" href="https://podcasts.apple.com/us/podcast/reflections-by-badr-hakim/id6846003802" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/applepodcasts/9933FF" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">Apple Podcasts</a>
         </div>
       </div>
     </div>
