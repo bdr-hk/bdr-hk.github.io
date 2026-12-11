@@ -1161,7 +1161,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 </style>
 <style>
 .ticker{position:relative;z-index:1;border-top:1px solid rgba(8,31,49,.15);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);background-size:200% 100%;animation:tickerShine 6s ease-in-out infinite;color:#081F31;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.02em}
-.ticker-track{display:inline-flex;align-items:center;gap:0;animation:tickerMove 36s linear infinite;will-change:transform}
+.ticker-track{display:inline-flex;align-items:center;gap:0;animation:tickerMove 60s linear infinite;will-change:transform}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes tickerShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
@@ -1170,7 +1170,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 .ticker-dot{color:#911B17;padding:0 18px;font-weight:800}
 .ticker a{color:#081F31;text-decoration:underline;text-underline-offset:2px;font-weight:800}
 .ticker a:hover{color:#911B17}
-@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#911B17;position:relative;animation:livePulse 1.8s ease-in-out infinite} .live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(145,27,23,.6);animation:liveRing 1.8s ease-out infinite} .tick-arrow{display:inline-block;animation:tickArrow 1.6s ease-in-out infinite} @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}} @keyframes liveRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}} @keyframes tickArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}} @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.live-dot,.live-dot::after,.tick-arrow{animation:none}}
 </style>
 <style>
 /* intro gate (Kringle-faithful, scoped to #intro) */
@@ -1347,15 +1347,15 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 </div>
 <div class="ticker" role="marquee" aria-label="Latest from Badr Hakim">
 <div class="ticker-track" id="tickerTrack">
-<span class="ticker-item"><b>PODCAST LIVE</b> Reflections Is Now a Podcast</span><span class="ticker-dot">•</span>
+<span class="ticker-item"><span class="live-dot"></span><b>PODCAST LIVE</b> Reflections Is Now a Podcast</span><span class="ticker-dot">•</span>
 <span class="ticker-item">Listen on Spotify, Amazon Music, Pocket Casts &amp; Apple Podcasts</span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>PODCAST • <span id="tickerEpisodeType">EPISODE 1</span></b> <span id="tickerEpisode">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>ARTICLE • <span id="tickerArticleType">BANKING</span></b> <span id="tickerArticle">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>BOOK</b> The Human Code — <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon &rarr;</a></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>NEWSLETTER</b> Reflections by Badr Hakim — <a href="#/reflections">Subscribe &rarr;</a></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>INSIGHTER+</b> Markets, prices &amp; analysis — <a href="#/insighter">Explore &rarr;</a></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>BOOK</b> The Human Code — <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>NEWSLETTER</b> Reflections by Badr Hakim — <a href="#/reflections">Subscribe <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>INSIGHTER+</b> Markets, prices &amp; analysis — <a href="#/insighter">Explore <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>QUOTE</b> &ldquo;Small habits shape big outcomes.&rdquo;</span><span class="ticker-dot">•</span>
-<span class="ticker-item"><a href="#/reflections">LISTEN NOW &rarr;</a></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><a href="#/reflections">LISTEN NOW <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
 </div>
 </div>
 </div>
@@ -5385,17 +5385,41 @@ document.addEventListener("focusout",function(){setTimeout(function(){document.b
 (function(){
   var track=document.getElementById("tickerTrack");
   if(!track) return;
-  track.innerHTML+=track.innerHTML;
-
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  /* fallback texts captured before the first rebuild (ids disappear after it) */
+  var fbEp=(document.getElementById("tickerEpisode")||{}).textContent||"The Minimum Payment Costs the Most";
+  var fbEpType=(document.getElementById("tickerEpisodeType")||{}).textContent||"EPISODE 1";
+  var fbArt=(document.getElementById("tickerArticle")||{}).textContent||"";
+  var fbArtType=(document.getElementById("tickerArticleType")||{}).textContent||"BANKING";
+  var articles=null, episode=null, episodeNum=null;
+  function dot(){return '<span class="ticker-dot">\u2022</span>';}
+  function item(html){return '<span class="ticker-item">'+html+'</span>'+dot();}
+  function render(){
+    var h='';
+    h+=item('<span class="live-dot"></span><b>PODCAST LIVE</b> Reflections Is Now a Podcast');
+    h+=item('Listen on Spotify, Amazon Music, Pocket Casts &amp; Apple Podcasts');
+    h+=item('<b>PODCAST \u2022 '+esc(episodeNum||fbEpType)+'</b> '+esc(episode||fbEp));
+    if(articles&&articles.length){
+      articles.slice(0,3).forEach(function(a){
+        h+=item('<b>ARTICLE \u2022 '+esc((a.category||"").toUpperCase())+'</b> <a href="#/reflections">'+esc(a.title)+'</a>');
+      });
+    }else{
+      h+=item('<b>ARTICLE \u2022 '+esc(fbArtType)+'</b> '+esc(fbArt));
+    }
+    h+=item('<b>BOOK</b> The Human Code \u2014 <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon <span class="tick-arrow">&rarr;</span></a>');
+    h+=item('<b>NEWSLETTER</b> Reflections by Badr Hakim \u2014 <a href="#/reflections">Subscribe <span class="tick-arrow">&rarr;</span></a>');
+    h+=item('<b>INSIGHTER+</b> Markets, prices &amp; analysis \u2014 <a href="#/insighter">Explore <span class="tick-arrow">&rarr;</span></a>');
+    h+=item('<b>QUOTE</b> \u201cSmall habits shape big outcomes.\u201d');
+    h+=item('<a href="#/reflections">LISTEN NOW <span class="tick-arrow">&rarr;</span></a>');
+    track.innerHTML=h+h; /* duplicate for the seamless loop; both halves always match */
+  }
   fetch("https://bdr-hk.github.io/data/reflections-articles.json").then(function(r){return r.json();}).then(function(d){
-    var a=d.articles&&d.articles[0];
-    if(a&&a.title){var el=document.getElementById("tickerArticle");if(el)el.textContent=a.title;var ty=document.getElementById("tickerArticleType");if(ty&&a.category)ty.textContent=a.category.toUpperCase();}
+    if(d.articles&&d.articles.length){articles=d.articles;render();}
   }).catch(function(){});
   fetch("https://bdr-hk.github.io/podcast.xml").then(function(r){return r.text();}).then(function(t){
     var m=t.match(/<item>[\s\S]*?<title>([^<]+)<\/title>/);
-    if(m&&m[1]){var el=document.getElementById("tickerEpisode");if(el)el.textContent=m[1];var em=t.match(/<itunes:episode>([^<]+)<\/itunes:episode>/);var et=document.getElementById("tickerEpisodeType");if(et&&em&&em[1])et.textContent="EPISODE "+em[1];}
-  }).catch(function(){});
-})();
+    if(m&&m[1]){episode=m[1];var em=t.match(/<itunes:episode>([^<]+)<\/itunes:episode>/);if(em&&em[1])episodeNum="EPISODE "+em[1];render();}
+  }).catch(function(){});})();
 </script>
 </body>
 </html>
