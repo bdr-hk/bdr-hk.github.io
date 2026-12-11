@@ -5102,16 +5102,6 @@ body.sa-kb #saBtn{opacity:1!important;pointer-events:auto!important}
 var btn=document.getElementById("saBtn"),panel=document.getElementById("saPanel");
 if(!btn||!panel)return;
 document.addEventListener("focusout",function(){setTimeout(function(){document.body.classList.remove("sa-kb");},400);});
-btn.addEventListener("click",function(){
-var wasOpen=panel.classList.contains("open");
-setTimeout(function(){
-if(panel.classList.contains("open")===wasOpen){
-panel.classList.toggle("open",!wasOpen);
-btn.setAttribute("aria-expanded",String(!wasOpen));
-document.body.classList.toggle("sa-open",!wasOpen);
-}
-},120);
-});
 setTimeout(function(){
 ["intro","curtain"].forEach(function(id){
 var el=document.getElementById(id);
