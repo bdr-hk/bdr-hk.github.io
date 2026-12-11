@@ -1300,8 +1300,17 @@
 .podcast-logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#081F31;border:1px solid #C9A86A;display:flex;align-items:center;justify-content:center}
 .podcast-logo img{width:20px;height:20px;display:block;transition:transform .25s ease}
 .podcast-link:hover .podcast-logo img{transform:scale(1.15)}
+.podcast-cover-wrap{position:relative;flex:0 0 150px}
+.podcast-eq{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);display:flex;gap:4px;align-items:flex-end;height:26px;background:#081F31;border:1px solid #C9A86A;border-radius:999px;padding:5px 10px}
+.podcast-eq span{width:4px;background:#C9A86A;border-radius:2px;animation:eqBounce 1s ease-in-out infinite}
+.podcast-eq span:nth-child(1){height:8px}
+.podcast-eq span:nth-child(2){height:16px;animation-delay:.15s}
+.podcast-eq span:nth-child(3){height:11px;animation-delay:.3s}
+.podcast-eq span:nth-child(4){height:18px;animation-delay:.45s}
+.podcast-eq span:nth-child(5){height:9px;animation-delay:.6s}
+@keyframes eqBounce{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @media(max-width:640px){.podcast-inner{flex-direction:column;align-items:flex-start}.podcast-links{grid-template-columns:1fr;width:100%}}
-@media(prefers-reduced-motion:reduce){.podcast-box,.podcast-cover{animation:none}.podcast-link,.podcast-link img{transition:none}}
+@media(prefers-reduced-motion:reduce){.podcast-box,.podcast-cover,.podcast-eq span{animation:none}.podcast-link,.podcast-link img{transition:none}}
 </style>
 </head>
 <body>
@@ -2961,7 +2970,7 @@
       <div class="crumbs stag" style="transition-delay:.24s"><a href="#/home">Home</a> &nbsp;/&nbsp; <b>Reflections</b></div>
       <div class="stag podcast-box" style="transition-delay:.32s;margin-top:28px;border:1px solid rgba(201,168,106,.4);border-radius:18px;padding:24px 26px;background:rgba(201,168,106,.06)">
         <div class="podcast-inner">
-          <img class="podcast-cover" src="https://bdr-hk.github.io/downloads/reflections-podcast-cover.png" alt="Reflections by Badr Hakim podcast cover">
+          <div class="podcast-cover-wrap"><img class="podcast-cover" src="https://bdr-hk.github.io/downloads/reflections-podcast-cover.png" alt="Reflections by Badr Hakim podcast cover"><div class="podcast-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
           <div style="flex:1;min-width:0">
             <div class="rule-label">Listen to the podcast</div>
             <p style="margin:8px 0 16px;color:var(--muted)">Reflections by Badr Hakim — short, practical reflections on banking, money, leadership and work.</p>
