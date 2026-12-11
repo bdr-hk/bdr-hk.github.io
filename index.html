@@ -1313,6 +1313,27 @@ html.intro-on #saBtn,html.intro-on #saPanel{z-index:10002}
 @media(max-width:640px){.podcast-inner{flex-direction:column;align-items:flex-start}.podcast-links{grid-template-columns:1fr;width:100%}}
 @media(prefers-reduced-motion:reduce){.podcast-box,.podcast-cover,.podcast-eq span{animation:none}.podcast-link,.podcast-link img{transition:none}}
 </style>
+<style>
+/* Reflections page polish 2026-12-11: staggered entrance, card lift, chip + podcast animation */
+#page-reflections .reflections-grid .article-card{animation:refCardIn .7s cubic-bezier(.22,1,.36,1) both}
+#page-reflections .reflections-grid .article-card:nth-child(2){animation-delay:.08s}
+#page-reflections .reflections-grid .article-card:nth-child(3){animation-delay:.16s}
+#page-reflections .reflections-grid .article-card:nth-child(4){animation-delay:.24s}
+#page-reflections .reflections-grid .article-card:nth-child(5){animation-delay:.32s}
+#page-reflections .reflections-grid .article-card:nth-child(6){animation-delay:.4s}
+@keyframes refCardIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+#page-reflections .article-card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+#page-reflections .article-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4);border-color:rgba(201,168,106,.6)}
+#page-reflections .article-card .thumb svg{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#page-reflections .article-card:hover .thumb svg{transform:scale(1.04)}
+#page-reflections .filter-chip{transition:background .25s,color .25s,transform .25s,border-color .25s}
+#page-reflections .filter-chip:hover{transform:translateY(-2px)}
+#page-reflections .filter-chip.active{animation:refChipPop .35s cubic-bezier(.22,1.4,.36,1)}
+@keyframes refChipPop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+#page-reflections .page-head h1{background:linear-gradient(100deg,#FCFBFB 30%,#F7E7BC 50%,#FCFBFB 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:refTitleShine 5s ease-in-out infinite}
+@keyframes refTitleShine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){#page-reflections .reflections-grid .article-card,#page-reflections .page-head h1{animation:none}}
+</style>
 </head>
 <body>
 
@@ -5470,5 +5491,46 @@ body.sa-open #saBtn .sa-ico svg{transform:rotate(135deg) scale(.92)}
 #toTop:active{transform:scale(.92)}
 @media(max-width:560px){#toTop{width:56px;height:56px;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom) + var(--sa-lift,0px))!important}}
 </style>
+<style>
+/* Assistant button — consolidated fault fix 2026-12-11 */
+#saBtn{position:fixed!important;z-index:10002!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;display:flex!important;animation:none!important}
+#saBtn::after{animation:none!important}
+#saPanel{z-index:10003!important}
+#curtain,#intro{z-index:200!important}
+#intro{z-index:400!important}
+html.intro-on #saBtn{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body.sa-kb #saBtn{opacity:1!important;pointer-events:auto!important}
+#saBtn.sa-stuck{animation:none!important}
+@media(prefers-reduced-motion:reduce){#saBtn,#saPanel{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Assistant button failsafe: if the main toggle ever fails, this keeps the button working */
+(function(){
+  "use strict";
+  var btn=document.getElementById("saBtn"),panel=document.getElementById("saPanel");
+  if(!btn||!panel)return;
+  /* never let the keyboard state hide the button permanently */
+  document.addEventListener("focusout",function(){setTimeout(function(){document.body.classList.remove("sa-kb");},400);});
+  /* click fallback: only act if the main handler did not toggle within 120ms */
+  btn.addEventListener("click",function(){
+    var wasOpen=panel.classList.contains("open");
+    setTimeout(function(){
+      if(panel.classList.contains("open")===wasOpen){
+        panel.classList.toggle("open",!wasOpen);
+        btn.setAttribute("aria-expanded",String(!wasOpen));
+        document.body.classList.toggle("sa-open",!wasOpen);
+      }
+    },120);
+  });
+  /* if intro/curtain ever stays on screen, remove it after 4s so the button is never trapped */
+  setTimeout(function(){
+    ["intro","curtain"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&id==="intro"&&el.parentNode)el.parentNode.removeChild(el);
+    });
+    document.documentElement.classList.remove("intro-on");
+  },4000);
+})();
+</script>
 </body>
 </html>
