@@ -966,6 +966,29 @@ header .brand .logo-wrap::before,header .brand .logo-wrap::after{display:none}
 @media(max-width:880px){.cols-2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.wrap{padding:0 16px}.note-box{padding:26px 20px}.note-box h3{font-size:21px;line-height:1.35}}
 .band-grid>*,.belief-list>*,.book-grid>*,.cert-list>*,.cform>*,.edu-cols>*,.exp-grid>*,.explore>*,.hero-grid>*,.illus-grid>*,.principles>*,.steps>*,.thesis-figs>*,.thesis-grid>*,.thesis-stats>*,.view-cards>*,.reflections-grid>*{min-width:0}
+
+/* Book page: framework explorer + communication list */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.fw-grid{grid-template-columns:1fr}}
+.fw-card{background:rgba(255,255,255,.045);border:1px solid rgba(201,168,106,.25);border-radius:12px;padding:26px 28px;cursor:pointer;transition:border-color .3s}
+.fw-card:hover{border-color:rgba(201,168,106,.55)}
+.fw-card .num{font-size:13px;letter-spacing:.25em;color:var(--gold);font-weight:700}
+.fw-card h3{font-size:20px;margin:10px 0 8px;color:var(--txt);line-height:1.35}
+.fw-card .fw-purpose{font-size:15px;color:#C3CFD9;line-height:1.7}
+.fw-card .fw-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+.fw-card .fw-toggle svg{width:15px;height:15px;transition:transform .3s}
+.fw-card.open .fw-toggle svg{transform:rotate(180deg)}
+.fw-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.fw-card.open .fw-body{max-height:960px}
+.fw-body ul{margin:18px 0 0;padding:0;list-style:none}
+.fw-body li{padding:10px 0;border-top:1px solid rgba(201,168,106,.18);font-size:15px;color:#C3CFD9;line-height:1.7}
+.fw-body li b{color:#FCFBFB}
+.fw-body .fw-try{margin-top:16px;padding:14px 16px;border:1px solid rgba(201,168,106,.35);border-radius:8px;background:rgba(201,168,106,.08);font-size:14.5px;color:#F7E7BC;line-height:1.7}
+.comm-list{counter-reset:comm;list-style:none;margin:0;padding:0}
+.comm-list li{counter-increment:comm;display:flex;gap:18px;padding:20px 0;border-top:1px solid rgba(201,168,106,.18)}
+.comm-list li::before{content:counter(comm,decimal-leading-zero);font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-weight:700;color:var(--gold);font-size:15px;letter-spacing:.1em;flex:0 0 34px;padding-top:2px}
+.comm-list h3{font-size:18px;color:#FCFBFB;margin:0 0 6px}
+.comm-list p{font-size:15px;color:#C3CFD9;line-height:1.75;margin:0}
 .xcard,.svc,.pr,.step,.cell,.cert,.job,.tl-item,.panel,.toolkit,.fact{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:560px){.fact{grid-template-columns:minmax(0,1fr)}.job-head{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -2623,6 +2646,12 @@ say what he stands for, plainly and in his own name.
 <p>A refusal, stated plainly — every kind, from every direction, without exception.</p>
 <span class="go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
 </a>
+<a class="view-card" href="#/philosophy" data-jump="humanity">
+<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.6c2.6.5 4.7 2.4 4.7 5.4"/></svg></div>
+<h3>Humanity</h3>
+<p>People first, always — the principles I live by, in my own words.</p>
+<span class="go">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+</a>
 </div>
 </div>
 </section>
@@ -2835,6 +2864,36 @@ human is hardest.
 </div>
 </div>
 </section>
+<section class="blk" id="humanity">
+<div class="wrap">
+<div class="cols-2">
+<div class="rv">
+<div class="kicker">Humanity</div>
+<h2 class="sec-title" style="margin-top:14px">People first. <em>Always.</em></h2>
+</div>
+<div class="prose rv">
+<p>
+If the convictions above are what I believe, these are the principles I live by — short
+enough to remember, strict enough to keep. They are the test I apply to my own decisions:
+does this serve a person, or only a number? Does it leave someone standing on steadier
+ground than I found them on?
+</p>
+<p>
+They are written in my own words, because a person should be able to say what he stands
+for, plainly and in his own name.
+</p>
+</div>
+</div>
+<div class="book-grid rv" style="margin-top:48px">
+<div class="book-card"><div class="num">PRINCIPLE 01</div><h3>Precision &amp; People</h3><p>&ldquo;Precision is my language. People are my purpose.&rdquo; Accuracy is a duty — but it is never the destination. The destination is always a person.</p></div>
+<div class="book-card"><div class="num">PRINCIPLE 02</div><h3>Numbers &amp; Meaning</h3><p>&ldquo;Numbers tell stories — people give them meaning.&rdquo; A figure without a person behind it is only arithmetic. Ask who it belongs to before you judge it.</p></div>
+<div class="book-card"><div class="num">PRINCIPLE 03</div><h3>Trust</h3><p>&ldquo;Banking's hidden philosophy is trust.&rdquo; Trust is capital, land, and reputation at once: spent fast, rebuilt slowly — and the ground every transaction stands on.</p></div>
+<div class="book-card"><div class="num">PRINCIPLE 04</div><h3>Progress &amp; Dignity</h3><p>&ldquo;Growth that carries everyone — measured by dignity, not by skylines.&rdquo; Development that enriches a few while leaving communities behind is extraction wearing a better suit.</p></div>
+<div class="book-card"><div class="num">PRINCIPLE 05</div><h3>Peace, Person by Person</h3><p>&ldquo;The ground everything stands on — built slowly, person by person, promise by promise.&rdquo; Peace is a discipline, defended daily in how we speak about each other.</p></div>
+<div class="book-card"><div class="num">PRINCIPLE 06</div><h3>Building What Lasts</h3><p>&ldquo;Build what lasts, and leave people standing on stable ground.&rdquo; What we owe the future is not brilliance — it is ground that holds.</p></div>
+</div>
+</div>
+</section>
 <section class="blk tint">
 <div class="wrap">
 <div class="creed rv">
@@ -2904,6 +2963,121 @@ human is hardest.
 <div class="book-card"><div class="num">PART VIII</div><h3>The Architecture of Communication and Interaction</h3><p>Language, silence, listening, and the timing and choice of words through which relationships are made or unmade.</p></div>
 <div class="book-card"><div class="num">PART IX</div><h3>Relationships, Social Systems, and Institutions</h3><p>How the human code operates at scale: leadership, culture, and alliances inside organizations and societies.</p></div>
 <div class="book-card"><div class="num">PART X</div><h3>The Philosophy of the Independent Human Being</h3><p>Understanding others deeply without losing oneself: self-awareness, boundaries, dignity, and the ethics of influence and power.</p></div>
+</div>
+</div>
+</section>
+<section class="blk tint">
+<div class="wrap">
+<div class="rv">
+<div class="kicker">The Seven Frameworks</div>
+<h2 class="sec-title" style="margin-top:14px">Seven frameworks for <em>understanding others</em></h2>
+<p class="sec-sub">Seven original frameworks from the book — working models for reflection, not established theories and not instruments of measurement. Tap any framework to open it.</p>
+</div>
+<div class="fw-grid rv" id="fwGrid" style="margin-top:40px">
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 01</div><h3>The Perception Map</h3>
+<p class="fw-purpose">Examining how our mental images of others form — and where they may be revised.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Sources</b> — what direct observations, reported accounts, and prior experiences contributed to the image.</li>
+<li><b>Filters</b> — the personal concerns, moods, and cultural assumptions that shaped what was noticed, and how it was interpreted.</li>
+<li><b>Structure</b> — the central traits and expectations around which the image is organised, and which of these are well supported and which rest on little evidence.</li>
+<li><b>Blind spots</b> — the aspects of the person the image leaves out, including qualities never observed and contexts never witnessed.</li>
+<li><b>Revision points</b> — the specific new evidence that would require the image to change, stated in advance, so that change becomes a commitment rather than a vague intention.</li>
+</ul><p class="fw-try">Try it: what would have to be true for my image of this person to change?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 02</div><h3>The Relationship Equation</h3>
+<p class="fw-purpose">Weighing what keeps a relationship steady — or pulls it apart.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Trust</b> — the reliance without which no relationship survives.</li>
+<li><b>Interests</b> — the exchange of value that gives a relationship practical substance.</li>
+<li><b>Expectations</b> — spoken and unspoken, and the distance between what was promised and what was assumed.</li>
+<li><b>Communication</b> — the element that, left untended, quietly erodes the other three.</li>
+</ul><p class="fw-try">Try it: when a relationship feels wrong, which of the four has been left untended?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 03</div><h3>The Influence Matrix</h3>
+<p class="fw-purpose">Analysing the sources of power and authority — and the line between shaping thought and imposing control.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Source of recognition</b> — formal, granted by an institution through a role or a rule, or informal, granted by people through regard and reliance.</li>
+<li><b>Source of capacity</b> — positional, attached to a place in the structure, or personal, attached to the individual.</li>
+<li><b>Four quadrants</b> — the two axes together form four kinds of influence, each with its own reach and its own limits.</li>
+</ul><p class="fw-try">Try it: is this influence borrowed from a position — or earned from people?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 04</div><h3>The Situation-Reading Model</h3>
+<p class="fw-purpose">Distinguishing an isolated act from a recurring pattern — before a reading hardens into a judgement of character.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Observe without labelling</b> — describe what happened in plain terms before assigning a motive to it.</li>
+<li><b>Place the behaviour in context</b> — consider the pressures, constraints, and recent events that surrounded it.</li>
+<li><b>Compare across time</b> — ask whether this behaviour repeats in similar circumstances, or stands alone.</li>
+<li><b>Test the interpretation</b> — seek one further observation, or one honest conversation, before allowing the reading to harden into a conclusion about character.</li>
+</ul><p class="fw-try">Try it: have I seen this before — or am I judging a whole character from one moment?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 05</div><h3>The Social Decision Matrix</h3>
+<p class="fw-purpose">Choosing a thoughtful response instead of a reactive one.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>The stakes</b> — how much does the outcome matter, and how reversible is it?</li>
+<li><b>The relationship</b> — how much does this connection matter, now and in the future?</li>
+<li><b>Four stances</b> — when both matter greatly: full engagement. When the relationship matters more: generosity. When the issue matters more: a clear, respectful statement of position. When neither matters greatly: the lightest response.</li>
+</ul><p class="fw-try">Try it: am I answering the issue — or the relationship?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 06</div><h3>The Relationship Balance Index</h3>
+<p class="fw-purpose">Examining reciprocity over time — what is often felt without being named.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Initiative</b> — who plans, reaches out, and keeps the relationship alive.</li>
+<li><b>Support</b> — who is present in difficulty, and whether help flows both ways across the seasons of life.</li>
+<li><b>Attention</b> — who listens, remembers, and makes room for the other person's inner world.</li>
+<li><b>Sacrifice</b> — who adjusts plans, bears inconvenience, and absorbs cost for the sake of the other.</li>
+<li><b>Appreciation</b> — whether each person's contribution is noticed and named, for unacknowledged giving is the fastest route to quiet resentment.</li>
+</ul><p class="fw-try">Try it: is this tilt a season — or a settled pattern?</p></div>
+</div>
+<div class="fw-card" tabindex="0" role="button" aria-expanded="false">
+<div class="num">FRAMEWORK 07</div><h3>The Distance Theory</h3>
+<p class="fw-purpose">Understanding the space between people — closeness and distance as a single art.</p>
+<span class="fw-toggle">Open the framework <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+<div class="fw-body"><ul>
+<li><b>Emotional distance</b> — the degree to which one person's feelings determine another's. In healthy closeness, emotions are shared without being imposed.</li>
+<li><b>Cognitive distance</b> — the degree to which each person retains independent judgement. Closeness that requires agreement on everything is not intimacy but control.</li>
+<li><b>Practical distance</b> — the degree of autonomy in time, space, and daily life. Even the closest relationships need separate hours, pursuits, and rooms in which each person remains themselves.</li>
+</ul><p class="fw-try">Try it: sometimes the most generous thing one can offer another person is space — and the most self-respecting thing one can do is to take it.</p></div>
+</div>
+</div>
+<p class="rv" style="margin-top:28px;color:#C3CFD9;font-size:14.5px;line-height:1.8">These frameworks are the author's proposals, offered as working tools for reflection — to be tested against the reader's own experience. Their value lies not in precision, but in the questions they train us to ask.</p>
+</div>
+</section>
+<section class="blk">
+<div class="wrap">
+<div class="rv">
+<div class="kicker">Part VIII — The Human Code</div>
+<h2 class="sec-title" style="margin-top:14px">The architecture of <em>communication</em></h2>
+<p class="sec-sub">Seven chapters on how relationships are made or unmade — through language, silence, listening, and timing.</p>
+</div>
+<ol class="comm-list rv" style="margin-top:40px">
+<li><div><h3>Language as a Tool of Influence</h3><p>Words do more than describe the world — they decide what people believe is possible within it.</p></div></li>
+<li><div><h3>Body Language and Nonverbal Signals</h3><p>What the body says before the mouth speaks — and how to read it without over-reading it.</p></div></li>
+<li><div><h3>Silence and Its Meanings</h3><p>Silence is never empty. It can be respect, anger, fear, or thought — and each must be read differently.</p></div></li>
+<li><div><h3>Listening and Deep Understanding</h3><p>Listening is the discipline of letting another mind arrive — before answering it.</p></div></li>
+<li><div><h3>Managing Dialogue and Disagreement</h3><p>Disagreement without dehumanising: how to hold a position firmly and a person gently at the same time.</p></div></li>
+<li><div><h3>Timing and the Choice of Words</h3><p>The right words at the wrong time are the wrong words — and the wrong words at the right time can still be repaired.</p></div></li>
+<li><div><h3>Communication in Sensitive Situations and Crises</h3><p>When the stakes are highest, clarity is kindest — and honesty, delivered with care, is what trust is made of.</p></div></li>
+</ol>
+<div class="rv" style="margin-top:48px;text-align:center">
+<p class="sec-sub" style="margin:0 auto 22px;max-width:560px">The frameworks and the chapters are explored in full in the book — ten parts, seventy chapters, one discipline: reading people clearly, and responding fairly.</p>
+<a class="btn btn-gold" href="#/book">Explore The Human Code
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
+<a class="btn btn-line" href="#/reflections" style="margin-left:12px">Read Reflections
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</a>
 </div>
 </div>
 </section>
@@ -3637,6 +3811,14 @@ var target = document.getElementById(a.getAttribute("data-jump"));
 if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 });
 });
+/* Book page: tap a framework card to open it */
+(function(){
+var g = document.getElementById("fwGrid");
+if (!g) return;
+function bhFwToggle(card){ card.classList.toggle("open"); card.setAttribute("aria-expanded", card.classList.contains("open") ? "true" : "false"); }
+g.addEventListener("click", function(e){ var c = e.target.closest(".fw-card"); if (c) bhFwToggle(c); });
+g.addEventListener("keydown", function(e){ if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("fw-card")) { e.preventDefault(); bhFwToggle(e.target); } });
+})();
 var filterChips = document.querySelectorAll(".filter-chip");
 var reflectionsEmpty = document.getElementById("reflectionsEmpty");
 filterChips.forEach(function(chip){
