@@ -974,7 +974,7 @@
   .article-cat{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hot);margin-top:20px}
   .article-card h3{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:23px;font-weight:700;color:#fff;line-height:1.3;margin-top:10px;overflow-wrap:anywhere}
   .article-card .excerpt{color:var(--muted);font-size:14.5px;line-height:1.75;margin-top:10px;overflow-wrap:anywhere}
-  .article-meta{font-size:12px;font-weight:600;color:var(--muted-2);margin-top:16px}
+  .article-meta{font-size:11px;font-weight:600;color:var(--muted-2);margin-top:16px}
   .article-read{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hot)}
   .article-read svg{width:15px;height:15px;transition:transform .3s;color:var(--red-2)}
   .article-card:hover .article-read svg{transform:translateX(4px)}
@@ -1359,11 +1359,11 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 
 <style>
 /* Header ticker: neat gold marquee with all items */
-.ticker{position:relative;z-index:1;border-top:1px solid rgba(8,31,49,.15);background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);color:#081F31;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:.02em}
-.ticker-track{display:inline-flex;align-items:center;gap:0;animation:tickerMove 40s linear infinite;will-change:transform}
+.ticker{position:relative;z-index:1;border-top:1px solid rgba(8,31,49,.15);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);color:#081F31;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.02em}
+.ticker-track{display:inline-flex;align-items:center;gap:0;animation:tickerMove 48s linear infinite;will-change:transform}
 .ticker:hover .ticker-track{animation-play-state:paused}
 @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:5px 0}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:3px 0}
 .ticker-item b{font-weight:800}
 .ticker-dot{color:#911B17;padding:0 18px;font-weight:800}
 .ticker a{color:#081F31;text-decoration:underline;text-underline-offset:2px;font-weight:800}
