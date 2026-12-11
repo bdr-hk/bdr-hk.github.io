@@ -1170,7 +1170,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 .ticker-dot{color:#911B17;padding:0 18px;font-weight:800}
 .ticker a{color:#081F31;text-decoration:underline;text-underline-offset:2px;font-weight:800}
 .ticker a:hover{color:#911B17}
-.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#911B17;position:relative;animation:livePulse 1.8s ease-in-out infinite} .live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(145,27,23,.6);animation:liveRing 1.8s ease-out infinite} .tick-arrow{display:inline-block;animation:tickArrow 1.6s ease-in-out infinite} @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}} @keyframes liveRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}} @keyframes tickArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}} @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.live-dot,.live-dot::after,.tick-arrow{animation:none}}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#911B17;position:relative;animation:livePulse 1.8s ease-in-out infinite} .live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(145,27,23,.6);animation:liveRing 1.8s ease-out infinite} .tick-arrow{display:inline-block;animation:tickArrow 1.6s ease-in-out infinite} @keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}} @keyframes liveRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}} @keyframes tickArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}} .ticker .quote-text,.ticker .quote-title{transition:opacity .45s ease} .ticker .quote-fade{opacity:0} @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.live-dot,.live-dot::after,.tick-arrow{animation:none}}
 </style>
 <style>
 /* intro gate (Kringle-faithful, scoped to #intro) */
@@ -1354,7 +1354,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 <span class="ticker-item"><b>BOOK</b> The Human Code — <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>NEWSLETTER</b> Reflections by Badr Hakim — <a href="#/reflections">Subscribe <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>INSIGHTER+</b> Markets, prices &amp; analysis — <a href="#/insighter">Explore <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>QUOTE</b> &ldquo;Small habits shape big outcomes.&rdquo;</span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>QUOTE \u2022 <span class="quote-title">ON HABITS</span></b> <span class="quote-text">&ldquo;Small habits shape big outcomes.&rdquo;</span></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><a href="#/reflections">LISTEN NOW <span class="tick-arrow">&rarr;</span></a></span><span class="ticker-dot">•</span>
 </div>
 </div>
@@ -5391,6 +5391,30 @@ document.addEventListener("focusout",function(){setTimeout(function(){document.b
   var fbEpType=(document.getElementById("tickerEpisodeType")||{}).textContent||"EPISODE 1";
   var fbArt=(document.getElementById("tickerArticle")||{}).textContent||"";
   var fbArtType=(document.getElementById("tickerArticleType")||{}).textContent||"BANKING";
+  var QUOTES=[
+    ["ON HABITS","\u201cSmall habits shape big outcomes.\u201d"],
+    ["ON PRECISION","\u201cPrecision is my language. People are my purpose.\u201d"],
+    ["ON NUMBERS","\u201cNumbers tell stories \u2014 people give them meaning.\u201d"],
+    ["ON SUSTAINABILITY","\u201cWhat we owe the future \u2014 capital, land, and trust are all spent fast and rebuilt slowly.\u201d"],
+    ["ON THE FUTURE","\u201cWritten daily, in pencil and in ink \u2014 neither despair nor complacency, but responsibility.\u201d"],
+    ["ON PROGRESS","\u201cGrowth that carries everyone \u2014 measured by dignity, not by skylines.\u201d"],
+    ["ON PEACE","\u201cThe ground everything stands on \u2014 built slowly, person by person, promise by promise.\u201d"],
+    ["ON TRUST","\u201cBanking\u2019s hidden philosophy is trust.\u201d"],
+    ["ON RENEWAL","\u201cCycles, not straight lines \u2014 what is renewed returns; what is only spent does not.\u201d"],
+    ["ON BUILDING","\u201cBuild what lasts, and leave people standing on stable ground.\u201d"]
+  ];
+  var qi=0;
+  function quoteHtml(){var q=QUOTES[qi%QUOTES.length];return '<b>QUOTE \u2022 <span class="quote-title">'+q[0]+'</span></b> <span class="quote-text">'+q[1]+'</span>';}
+  function rotateQuote(){
+    var titles=document.querySelectorAll(".ticker .quote-title"),texts=document.querySelectorAll(".ticker .quote-text");
+    titles.forEach(function(t){t.classList.add("quote-fade");});texts.forEach(function(t){t.classList.add("quote-fade");});
+    setTimeout(function(){
+      qi=(qi+1)%QUOTES.length;var q=QUOTES[qi];
+      titles.forEach(function(t){t.textContent=q[0];t.classList.remove("quote-fade");});
+      texts.forEach(function(t){t.textContent=q[1];t.classList.remove("quote-fade");});
+    },450);
+  }
+  setInterval(rotateQuote,10000);
   var articles=null, episode=null, episodeNum=null;
   function dot(){return '<span class="ticker-dot">\u2022</span>';}
   function item(html){return '<span class="ticker-item">'+html+'</span>'+dot();}
@@ -5409,7 +5433,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){document.b
     h+=item('<b>BOOK</b> The Human Code \u2014 <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon <span class="tick-arrow">&rarr;</span></a>');
     h+=item('<b>NEWSLETTER</b> Reflections by Badr Hakim \u2014 <a href="#/reflections">Subscribe <span class="tick-arrow">&rarr;</span></a>');
     h+=item('<b>INSIGHTER+</b> Markets, prices &amp; analysis \u2014 <a href="#/insighter">Explore <span class="tick-arrow">&rarr;</span></a>');
-    h+=item('<b>QUOTE</b> \u201cSmall habits shape big outcomes.\u201d');
+    h+=item(quoteHtml());
     h+=item('<a href="#/reflections">LISTEN NOW <span class="tick-arrow">&rarr;</span></a>');
     track.innerHTML=h+h; /* duplicate for the seamless loop; both halves always match */
   }
