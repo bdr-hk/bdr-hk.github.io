@@ -1200,12 +1200,12 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 <div class="ticker-track" id="tickerTrack">
 <span class="ticker-item"><b>PODCAST LIVE</b> Reflections Is Now a Podcast</span><span class="ticker-dot">•</span>
 <span class="ticker-item">Listen on Spotify, Amazon Music, Pocket Casts &amp; Apple Podcasts</span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>LATEST EPISODE</b> <span id="tickerEpisode">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><b>LATEST ARTICLE</b> <span id="tickerArticle">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>PODCAST • EPISODE 1</b> <span id="tickerEpisode">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>ARTICLE • BANKING</b> <span id="tickerArticle">The Minimum Payment Costs the Most</span></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>BOOK</b> The Human Code — <a href="https://a.co/d/03QwYDCt" target="_blank" rel="noopener">on Amazon &rarr;</a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>NEWSLETTER</b> Reflections by Badr Hakim — <a href="#/reflections">Subscribe &rarr;</a></span><span class="ticker-dot">•</span>
 <span class="ticker-item"><b>INSIGHTER+</b> Markets, prices &amp; analysis — <a href="#/insighter">Explore &rarr;</a></span><span class="ticker-dot">•</span>
-<span class="ticker-item"><span id="tickerQuote">&ldquo;Small habits shape big outcomes.&rdquo;</span></span><span class="ticker-dot">•</span>
+<span class="ticker-item"><b>QUOTE</b> &ldquo;Small habits shape big outcomes.&rdquo;</span><span class="ticker-dot">•</span>
 <span class="ticker-item"><a href="#/reflections">LISTEN NOW &rarr;</a></span><span class="ticker-dot">•</span>
 </div>
 </div>
@@ -5127,12 +5127,10 @@ document.documentElement.classList.remove("intro-on");
   var track=document.getElementById("tickerTrack");
   if(!track) return;
   track.innerHTML+=track.innerHTML;
-  var quotes=["\u201CSmall habits shape big outcomes.\u201D","\u201CClarity in every decision.\u201D","\u201COne clear idea at a time.\u201D"];
-  var q=document.getElementById("tickerQuote");
-  if(q) q.textContent=quotes[new Date().getDate()%quotes.length];
+
   fetch("https://bdr-hk.github.io/data/reflections-articles.json").then(function(r){return r.json();}).then(function(d){
     var a=d.articles&&d.articles[0];
-    if(a&&a.title){var el=document.getElementById("tickerArticle");if(el)el.textContent=a.title.split(":")[0];}
+    if(a&&a.title){var el=document.getElementById("tickerArticle");if(el)el.textContent=a.title;}
   }).catch(function(){});
   fetch("https://bdr-hk.github.io/podcast.xml").then(function(r){return r.text();}).then(function(t){
     var m=t.match(/<item>[\s\S]*?<title>([^<]+)<\/title>/);
