@@ -3550,15 +3550,8 @@ navLinks.forEach(function(sp){
   });
 });
 window.addEventListener("keydown", gateKey);
-/* auto-enter after 6s so the intro moves to the site by itself */
-function scheduleAuto(){
-  setTimeout(function(){
-    if(dragging){ scheduleAuto2(); return; }
-    exitGate(false);
-  },6000);
-}
-function scheduleAuto2(){ setTimeout(function(){ if(!dragging) exitGate(false); else scheduleAuto2(); },2000); }
-scheduleAuto();
+/* safety net only: exit by itself after 20s if the user never presses Enter */
+safetyTimer = setTimeout(function(){ exitGate(false); }, 20000);
 
 })();
 } else if (intro && intro.parentNode) {
@@ -5384,13 +5377,9 @@ body.sa-kb #saBtn{opacity:1!important;pointer-events:auto!important}
 var btn=document.getElementById("saBtn"),panel=document.getElementById("saPanel");
 if(!btn||!panel)return;
 document.addEventListener("focusout",function(){setTimeout(function(){document.body.classList.remove("sa-kb");},400);});
-setTimeout(function(){
-["intro","curtain"].forEach(function(id){
-var el=document.getElementById(id);
-if(el&&id==="intro"&&el.parentNode)el.parentNode.removeChild(el);
-});
-document.documentElement.classList.remove("intro-on");
-},4000);
+/* NOTE: the old 4s setTimeout that removed #intro + intro-on was deleted here (2026-12-11):
+   it was a leftover from when #intro was a 700ms splash; with the gate it killed the intro
+   by itself after ~5s. The gate now exits only via Enter/Skip/key or its own 20s safety net. */
 })();
 </script>
 
