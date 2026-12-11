@@ -1210,7 +1210,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro /* infinity loop */
 #loop {position:absolute;left:50%;top:52%;width:min(1320px,138vw);height:min(640px,74vh);transform:translate(-50%,-50%);z-index:1;touch-action:none;cursor:grab;will-change:transform}
 #intro #loop:active {cursor:grabbing}
-#intro .tile {position:absolute;left:0;top:0;width:var(--tw,150px);height:calc(var(--tw,150px)*1.33);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,17,17,.16);border:2px solid #fff;will-change:transform;backface-visibility:hidden;contain:layout paint}
+#intro .tile {position:absolute;left:0;top:0;width:var(--tw,150px);height:calc(var(--tw,150px)*1.33);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(17,17,17,.16);border:2px solid #fff;background:linear-gradient(160deg,#F8F5EF,#E9E2D2);will-change:transform;backface-visibility:hidden;contain:layout paint}
 #intro .tile img {width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #intro .portrait-tile img {position:absolute;left:50%;top:50%;width:148%;height:148%;object-fit:cover;margin:0}
 #intro .tile.word-tile {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
@@ -1226,14 +1226,14 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro .glimpse b {color:#911B17;font-weight:600}
 #intro .enter-line {margin:0 0 14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8A6D3B;font-weight:600;text-align:center;opacity:0;animation:bhFadeUp 1s ease 1.5s forwards}
 @keyframes bhFadeUp {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-#intro .portrait-med {width:96px;height:96px;margin:0 auto 18px;position:relative;border-radius:50%;border:3px solid #C9A86A;box-shadow:0 10px 28px rgba(8,31,49,.22),0 0 0 5px rgba(248,245,239,.9);overflow:visible;opacity:0;animation:bhFadeUp .9s ease .05s forwards}
-#intro .portrait-med img {width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;display:block}
+#intro .portrait-med {width:96px;height:96px;margin:0 auto 18px;position:relative;border-radius:50%;border:3px solid #C9A86A;background:linear-gradient(160deg,#081F31,#002A58);box-shadow:0 10px 28px rgba(8,31,49,.22),0 0 0 5px rgba(248,245,239,.9);overflow:visible;animation:bhFadeUp .9s ease .05s both}
+#intro .portrait-med img {width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;display:block;position:relative;z-index:1} #intro .pm-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:30px;letter-spacing:.05em;color:#C9A86A}
 #intro .portrait-med::before {content:"";position:absolute;inset:-11px;border-radius:50%;border:1.5px dashed #C9A86A;opacity:.85;animation:bhSpin 16s linear infinite}
 #intro .portrait-med::after {content:"";position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(145,27,23,.4);animation:bhSpin 26s linear infinite reverse}
 @keyframes bhSpin {to{transform:rotate(360deg)}}
-#intro .word h1 .ch {display:inline-block;opacity:0;transform:translateY(55%) rotate(-4deg);animation:bhChIn .8s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes bhChIn {to{opacity:1;transform:translateY(0) rotate(0deg)}}
-#intro .word h1 .ch.gold {color:transparent;background:linear-gradient(100deg,#C9A86A 25%,#C9A86A 45%,#FFF3D6 50%,#C9A86A 55%,#C9A86A 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:bhChIn .8s cubic-bezier(.22,1,.36,1) forwards,bhShine 6s ease 1.4s infinite}
+#intro .word h1 .ch {display:inline-block;animation:bhChIn .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes bhChIn {from{opacity:0;transform:translateY(55%) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(0deg)}}
+#intro .word h1 .ch.gold {color:transparent;background:linear-gradient(100deg,#C9A86A 25%,#C9A86A 45%,#FFF3D6 50%,#C9A86A 55%,#C9A86A 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:bhChIn .8s cubic-bezier(.22,1,.36,1) both,bhShine 6s ease 1.4s infinite}
 @keyframes bhShine {0%{background-position:180% 0}22%{background-position:-40% 0}100%{background-position:-40% 0}}
 #intro /* wordmark: huge, #intro loose tracking, #intro single colour */
 .word {position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none;width:100%;animation:bhWordFloat 6s ease-in-out infinite}
@@ -1300,6 +1300,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 @keyframes bhWipeOut{from{transform:translateX(0) skewX(-10deg)}to{transform:translateX(115%) skewX(-10deg)}}
 
 </style>
+<link rel="preload" as="image" href="https://bdr-hk.github.io/downloads/intro-v8/portrait.webp">
 </head>
 <body>
 <div id="intro" role="presentation" aria-hidden="true">
@@ -1312,7 +1313,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
     <button class="cta" id="navEnter" type="button">Enter <span class="arr">&nearr;</span></button>
   </div>
   <div id="loop"><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-bank.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-skyline.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-coins.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-chart.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-banks.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-shield.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-target.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-diploma.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-globe.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-journey.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-sprout.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-compass.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-sunsea.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-steps.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-bulb.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-book.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-calm.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-key.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-podcast.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-shield.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-scales.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/tile-monogram.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/scene-envelope.webp" alt="" draggable="false" decoding="async"></div><div class="tile"><img src="https://bdr-hk.github.io/downloads/intro-v12/icon-sprout.webp" alt="" draggable="false" decoding="async"></div></div>
-  <div class="word"><div class="portrait-med"><img src="https://bdr-hk.github.io/downloads/intro-v8/portrait.webp" alt="Badr Hakim"></div><h1 id="name" aria-label="badr hakim"></h1><p class="glimpse">Finance &middot; Banking &middot; Administration</p><p class="quote">&ldquo;Precision is my language. People are my purpose.&rdquo;</p></div>
+  <div class="word"><div class="portrait-med"><span class="pm-fb">BH</span><img src="https://bdr-hk.github.io/downloads/intro-v8/portrait.webp" alt="Badr Hakim"></div><h1 id="name" aria-label="badr hakim"><span class="ch" style="animation-delay:.25s">b</span><span class="ch" style="animation-delay:.305s">a</span><span class="ch" style="animation-delay:.36s">d</span><span class="ch" style="animation-delay:.415s">r</span><span style="display:inline-block;width:.26em">&nbsp;</span><span class="ch gold" style="animation-delay:.47s">h</span><span class="ch gold" style="animation-delay:.525s">a</span><span class="ch gold" style="animation-delay:.58s">k</span><span class="ch gold" style="animation-delay:.635s">i</span><span class="ch gold" style="animation-delay:.69s">m</span><span class="ch" style="color:#911B17;animation-delay:.8s">.</span></h1><p class="glimpse">Finance &middot; Banking &middot; Administration</p><p class="quote">&ldquo;Precision is my language. People are my purpose.&rdquo;</p></div>
   <div class="tagline">Finance, banking and administration<br>for people who want<br>one clear idea at a time.</div>
   
   <div class="scroll">Scroll to explore <span class="down">&darr;</span></div>
@@ -3429,17 +3430,8 @@ if (intro && !document.documentElement.classList.contains("no-intro")) {
 "use strict";
 
 "use strict";
-/* wordmark letters rise in, staggered */
-var nm="badr hakim", h1=document.getElementById("name");
-for(var i=0;i<nm.length;i++){
-  var ch=nm[i];
-  if(ch===" "){var sp=document.createElement("span");sp.innerHTML="&nbsp;";sp.style.display="inline-block";sp.style.width=".26em";h1.appendChild(sp);continue;}
-  var s=document.createElement("span");s.className="ch";s.textContent=ch;s.style.animationDelay=(0.25+i*0.055)+"s";
-  if(i>=5)s.classList.add("gold");
-  h1.appendChild(s);
-}
-var dot=document.createElement("span");dot.className="ch";dot.textContent=".";dot.style.color="#911B17";dot.style.animationDelay=(0.25+nm.length*0.055)+"s";h1.appendChild(dot);
-/* gold dust particles */
+/* v23: letters are pre-rendered in the HTML so the name shows even before JS runs */
+  /* gold dust particles */
 var db=document.getElementById("dustBox");
 for(var d=0;d<20;d++){
   var p=document.createElement("span");p.className="dust";
