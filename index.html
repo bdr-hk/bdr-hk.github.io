@@ -1341,19 +1341,19 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 </style>
 
 <style>
-/* Podcast logos: sound-wave animation like the equalizer */
-.podcast-logo{position:relative;overflow:visible;animation:podLogoBounce 1.2s ease-in-out infinite}
+/* Podcast logos: soft sound-wave animation */
+.podcast-logo{position:relative;overflow:visible;animation:podLogoGlow 2.4s ease-in-out infinite}
 .podcast-links .podcast-link:nth-child(1) .podcast-logo{animation-delay:0s}
-.podcast-links .podcast-link:nth-child(2) .podcast-logo{animation-delay:.15s}
-.podcast-links .podcast-link:nth-child(3) .podcast-logo{animation-delay:.3s}
-.podcast-links .podcast-link:nth-child(4) .podcast-logo{animation-delay:.45s}
-@keyframes podLogoBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.08)}}
-.podcast-logo::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid rgba(201,168,106,.7);animation:podLogoWave 1.6s ease-out infinite;pointer-events:none}
+.podcast-links .podcast-link:nth-child(2) .podcast-logo{animation-delay:.3s}
+.podcast-links .podcast-link:nth-child(3) .podcast-logo{animation-delay:.6s}
+.podcast-links .podcast-link:nth-child(4) .podcast-logo{animation-delay:.9s}
+@keyframes podLogoGlow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,168,106,0)}50%{transform:scale(1.07);box-shadow:0 0 18px 2px rgba(201,168,106,.45)}}
+.podcast-logo::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(201,168,106,.55);animation:podLogoWave 2.4s ease-out infinite;pointer-events:none}
 .podcast-links .podcast-link:nth-child(1) .podcast-logo::after{animation-delay:0s}
-.podcast-links .podcast-link:nth-child(2) .podcast-logo::after{animation-delay:.2s}
-.podcast-links .podcast-link:nth-child(3) .podcast-logo::after{animation-delay:.4s}
-.podcast-links .podcast-link:nth-child(4) .podcast-logo::after{animation-delay:.6s}
-@keyframes podLogoWave{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.podcast-links .podcast-link:nth-child(2) .podcast-logo::after{animation-delay:.3s}
+.podcast-links .podcast-link:nth-child(3) .podcast-logo::after{animation-delay:.6s}
+.podcast-links .podcast-link:nth-child(4) .podcast-logo::after{animation-delay:.9s}
+@keyframes podLogoWave{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){.podcast-logo,.podcast-logo::after{animation:none}}
 </style>
 </head>
