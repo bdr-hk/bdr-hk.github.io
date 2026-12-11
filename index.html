@@ -1284,6 +1284,20 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
 #intro{animation:none!important;cursor:default}
 #intro .nav .links span{cursor:pointer}
 
+#intro .wipe{position:absolute;inset:-8% -15%;transform:translateX(-115%) skewX(-10deg);pointer-events:none;z-index:90}
+#intro .wipe.w1{background:linear-gradient(115deg,#911B17,#6E130F)}
+#intro .wipe.w2{background:linear-gradient(115deg,#C9A86A,#A8854C)}
+#intro .wipe.w3{background:linear-gradient(115deg,#002A58,#081F31)}
+#intro .wipe.w4{background:linear-gradient(115deg,#081F31,#050D1B)}
+#intro .wipe.go{animation:bhWipeIn .5s cubic-bezier(.76,0,.24,1) forwards}
+#intro .wipe.away{animation:bhWipeOut .55s cubic-bezier(.76,0,.24,1) forwards}
+#intro .wipe.w4.go,#intro .wipe.w4.away{animation-delay:0s}
+#intro .wipe.w3.go,#intro .wipe.w3.away{animation-delay:.05s}
+#intro .wipe.w2.go,#intro .wipe.w2.away{animation-delay:.1s}
+#intro .wipe.w1.go,#intro .wipe.w1.away{animation-delay:.15s}
+@keyframes bhWipeIn{from{transform:translateX(-115%) skewX(-10deg)}to{transform:translateX(0) skewX(-10deg)}}
+@keyframes bhWipeOut{from{transform:translateX(0) skewX(-10deg)}to{transform:translateX(115%) skewX(-10deg)}}
+
 </style>
 </head>
 <body>
@@ -1304,6 +1318,7 @@ body:not(.sa-nav):not(.intro-on) #saBtn{transition:opacity .3s ease,transform .3
   <div class="enter-wrap"><p class="enter-line">Welcome in &mdash; Badr Hakim&rsquo;s journey begins here</p><button id="enterBig" type="button">Step Into Badr&rsquo;s World <span class="btn-arrow">&rarr;</span></button></div>
   <button id="skip" type="button">Skip</button>
 </div>
+<div class="wipe w1"></div><div class="wipe w2"></div><div class="wipe w3"></div><div class="wipe w4"></div>
 </div>
 <div class="beams" aria-hidden="true"></div>
 <div class="scanline" aria-hidden="true"></div>
@@ -3504,11 +3519,22 @@ function exitGate(instant){
   if (safetyTimer) clearTimeout(safetyTimer);
   window.removeEventListener("keydown", gateKey);
   var st = document.getElementById("stage");
-  document.documentElement.classList.remove("intro-on");
-  if (instant || !st) { if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl); return; }
+  var wipes = document.querySelectorAll("#intro .wipe");
+  if (instant || !st) {
+    document.documentElement.classList.remove("intro-on");
+    if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+    return;
+  }
   st.classList.add("bye");
-  introEl.classList.add("out");
-  setTimeout(function(){ if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl); }, 760);
+  wipes.forEach(function(w){ w.classList.add("go"); });
+  setTimeout(function(){
+    st.style.display="none";
+    wipes.forEach(function(w){ w.classList.remove("go"); w.classList.add("away"); });
+  }, 620);
+  setTimeout(function(){
+    document.documentElement.classList.remove("intro-on");
+    if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+  }, 1350);
 }
 function gateKey(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); exitGate(false); } }
 document.getElementById("enterBig").addEventListener("click", function(){ exitGate(false); });
