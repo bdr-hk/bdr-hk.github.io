@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Badr Hakim — bilingual finance & banking professional. Customer service leadership, Visa & Mastercard management, compliance & AML, cash & treasury, CRM. Latakia, Syria · Dubai & Al Ain, UAE." />
 <link rel="icon" href="data:," />
@@ -5009,7 +5009,7 @@ if(kb>0&&msgs)requestAnimationFrame(function(){msgs.scrollTop=msgs.scrollHeight;
 if(window.visualViewport){window.visualViewport.addEventListener("resize",viewport);window.visualViewport.addEventListener("scroll",viewport);}
 window.addEventListener("resize",viewport);
 window.addEventListener("orientationchange",function(){setTimeout(viewport,120);});
-if(input){input.addEventListener("focus",function(){setTimeout(viewport,60);setTimeout(viewport,320);});input.addEventListener("blur",function(){setTimeout(viewport,80);});}
+if(input){input.addEventListener("focus",function(){var n=0;document.body.classList.add("sa-kb");var iv=setInterval(function(){viewport();n++;if(n>14||!panel.classList.contains("open"))clearInterval(iv);},150);setTimeout(function(){clearInterval(iv);},2400);});input.addEventListener("blur",function(){setTimeout(function(){if(document.activeElement!==input){document.body.classList.remove("sa-kb");document.documentElement.style.setProperty("--sa-kb","0px");viewport();}},250);});}
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");btn.setAttribute("aria-expanded","false");syncOpen();btn.focus();}});
 viewport();
 })();
