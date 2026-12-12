@@ -60,7 +60,49 @@ else { document.documentElement.classList.add("intro-on"); sessionStorage.setIte
 <link rel="preload" as="image" href="https://bdr-hk.github.io/downloads/intro-v12/tile-monogram.webp">
 <link rel="preload" as="image" href="https://bdr-hk.github.io/downloads/intro-v12/scene-envelope.webp">
 <link rel="preload" as="image" href="https://bdr-hk.github.io/downloads/intro-v12/icon-sprout.webp">
-</head>
+<style>
+.bh-hero{position:relative;overflow:hidden;text-align:center;padding:40px 20px 34px}
+.bh-hero::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(247,231,188,.08) 50%,transparent 58%);animation:bhSheen 6s ease-in-out infinite}
+@keyframes bhSheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+.bh-orbit{position:relative;width:236px;height:236px;margin:10px auto 0;animation:bhRise .9s cubic-bezier(.22,1,.36,1) both}
+.bh-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(201,168,106,.65);animation:bhSpin 26s linear infinite}
+.bh-ring2{inset:-16px;border-color:rgba(201,168,106,.28);animation:bhSpinR 40s linear infinite}
+.bh-ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#C9A86A;box-shadow:0 0 12px #C9A86A}
+@keyframes bhSpin{to{transform:rotate(360deg)}}@keyframes bhSpinR{to{transform:rotate(-360deg)}}
+.bh-photo{position:absolute;inset:14px;border-radius:50%;overflow:hidden;border:3px solid #C9A86A;animation:bhPulse 4.5s ease-in-out infinite}
+.bh-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+@keyframes bhPulse{0%,100%{box-shadow:0 0 0 8px rgba(201,168,106,.10),0 18px 44px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 14px rgba(201,168,106,.16),0 18px 44px rgba(0,0,0,.55)}}
+@keyframes bhRise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.bh-badge{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;background:linear-gradient(180deg,#0d3355,#081F31);border:1.5px solid #C9A86A;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(247,231,188,.35);animation:bhBadgeIn .9s .5s cubic-bezier(.22,1,.36,1) both,bhBadgeFloat 4.5s ease-in-out 1.6s infinite}
+.bh-badge::before,.bh-badge::after{content:"";width:26px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A86A)}
+.bh-badge::after{background:linear-gradient(90deg,#C9A86A,transparent)}
+.bh-badge img{height:38px;filter:drop-shadow(0 0 6px rgba(247,231,188,.85)) brightness(1.25)}
+@keyframes bhBadgeIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.85)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes bhBadgeFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+.bh-name{font-size:38px;line-height:1.15;margin-top:40px;color:#FCFBFB;animation:bhRise .9s .15s cubic-bezier(.22,1,.36,1) both}
+.bh-name span{background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bhShine 6s linear infinite}
+@keyframes bhShine{to{background-position:-200% 0}}
+.bh-fields{margin-top:10px;font-weight:700;letter-spacing:.16em;font-size:13px;line-height:1.8;background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bhRise .9s .3s both,bhShine 5s linear infinite}
+.bh-sub{margin-top:4px;color:#c8d2e1;font-size:14.5px;animation:bhRise .9s .42s both,bhBreathe 5s ease-in-out 1.4s infinite}
+@keyframes bhBreathe{0%,100%{opacity:.82}50%{opacity:1}}
+.bh-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.bh-pills span{border:1.5px solid rgba(201,168,106,.75);background:rgba(10,40,66,.65);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#FCFBFB;animation:bhRise .8s both,bhFloaty 4.5s ease-in-out infinite}
+.bh-pills span:nth-child(1){animation-delay:.55s,1.5s}.bh-pills span:nth-child(2){animation-delay:.68s,1.9s}.bh-pills span:nth-child(3){animation-delay:.81s,2.3s}
+@keyframes bhFloaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bh-cta{display:flex;gap:12px;justify-content:center;margin-top:24px;animation:bhRise .9s .95s both}
+.bh-cta a{flex:1;max-width:190px;text-decoration:none;font-weight:800;font-size:15.5px;padding:14px 0;border-radius:999px;transition:transform .25s}
+.bh-cta a:active{transform:scale(.96)}
+.bh-go{position:relative;overflow:hidden;background:linear-gradient(180deg,#e2c98f,#C9A86A);color:#081F31;animation:bhGlow 3.2s ease-in-out infinite}
+.bh-go::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:bhBtnSheen 3.2s ease-in-out infinite}
+.bh-go i{font-style:normal;display:inline-block;animation:bhNudge 1.8s ease-in-out infinite}
+@keyframes bhNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes bhBtnSheen{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+@keyframes bhGlow{0%,100%{box-shadow:0 10px 26px rgba(201,168,106,.30)}50%{box-shadow:0 12px 34px rgba(201,168,106,.55)}}
+.bh-ct{border:1.5px solid #C9A86A;color:#FCFBFB;animation:bhBorderPulse 3.2s ease-in-out infinite}
+@keyframes bhBorderPulse{0%,100%{border-color:rgba(201,168,106,.55)}50%{border-color:#F7E7BC}}
+.bh-quote{margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,168,106,.22);color:#aebdd2;font-size:14px;font-style:italic;animation:bhRise .9s 1.1s both,bhBreathe 6s ease-in-out 2s infinite}
+@media (prefers-reduced-motion:reduce){.bh-hero *,.bh-hero::after{animation:none!important}}
+</style></head>
 <body>
 <div id="intro" role="presentation" aria-hidden="true">
 <div id="stage"><div class="aurora"></div><div class="sweep"></div>
@@ -150,24 +192,16 @@ aim for, and where I am heading — the other pages carry the full record.
 </div>
 </div>
 <div class="hero-side anim" style="animation-delay:.35s">
-<aside class="profile-card" aria-label="Profile summary">
-<div class="pc-logo" aria-hidden="true">
-<svg class="draw-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg>
-<img src="downloads/inline/btn-sheen-mask.png" alt="" loading="lazy" decoding="async">
-<span class="lspark a"></span>
-<span class="lspark b"></span>
-<span class="lspark c"></span>
-</div>
-<div class="pc-head">
-<div class="pc-photo">
-<img loading="lazy" decoding="async" src="downloads/inline/pc-photo.webp" alt="Portrait of Badr Hakim" loading="lazy" decoding="async">
-</div>
-<div class="pc-head-txt">
-<h2>Badr Hakim</h2>
-<p class="pc-role">Finance · Banking · Customer Service · Administration</p>
-<span class="pc-degree">MBA Graduate</span>
-</div>
-</div>
+<aside class="profile-card bh-hero" aria-label="Profile summary">
+<div class="bh-orbit"><div class="bh-ring bh-ring2"></div><div class="bh-ring"><i></i></div>
+<div class="bh-photo"><img loading="lazy" decoding="async" src="downloads/inline/pc-photo.webp" alt="Portrait of Badr Hakim"></div>
+<div class="bh-badge"><img src="downloads/inline/bh-logo.png" alt="BH"></div></div>
+<h2 class="bh-name">Badr <span>Hakim</span></h2>
+<div class="bh-fields">FINANCE · BANKING · ADMINISTRATION</div>
+<div class="bh-sub">Customer Service · Compliance · AML &amp; KYC</div>
+<div class="bh-pills"><span>MBA Graduate</span><span>UAE Experience</span><span>Founder, Insighter+</span></div>
+<div class="bh-cta"><a class="bh-go" href="#/about">Explore <i>→</i></a><a class="bh-ct" href="#/contact">Contact</a></div>
+<p class="bh-quote">“Precision is my language. People are my purpose.”</p>
 </aside>
 </div>
 </div>
