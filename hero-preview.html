@@ -80,6 +80,17 @@ h1 .g{background:linear-gradient(90deg,#C9A86A,#F7E7BC,#C9A86A);background-size:
 -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 .badge{animation:badgeIn .9s .5s cubic-bezier(.22,1,.36,1) both,badgeFloat 4.5s ease-in-out 1.6s infinite}
 @keyframes badgeFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+
+header img{animation:logoFloat 4.5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+header b{background:linear-gradient(90deg,#FCFBFB,#F7E7BC,#FCFBFB);background-size:200% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.burger{animation:borderPulse 3.2s ease-in-out infinite}
+h1{animation:rise .9s .15s cubic-bezier(.22,1,.36,1) both}
+.fields,.sub,.quote{will-change:opacity}
+.pills span{transition:transform .3s}
+.cta a{transition:transform .25s}
+.cta a:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header><img src="https://bdr-hk.github.io/downloads/inline/bh-logo.png" alt=""><b>Badr Hakim</b><div class="burger">☰</div></header>
