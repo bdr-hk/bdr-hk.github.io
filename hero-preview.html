@@ -13,7 +13,7 @@ header b{font-size:19px;letter-spacing:.02em}
 .ticker div{display:inline-block;animation:tick 22s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .wrap{padding:22px 16px 40px}
-.card{position:relative;overflow:hidden;border-radius:30px;padding:44px 22px 36px;text-align:center;
+.card{position:relative;overflow:hidden;border-radius:30px;padding:40px 20px 34px;text-align:center;
 background:radial-gradient(120% 90% at 50% 0%,#0d3355 0%,#081F31 55%,#051626 100%);
 border:1px solid rgba(201,168,106,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .card::before{content:"";position:absolute;top:0;left:12%;right:12%;height:3px;border-radius:3px;
@@ -24,7 +24,7 @@ animation:sheen 6s ease-in-out infinite}
 @keyframes sheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
 .dust{position:absolute;border-radius:50%;background:#C9A86A;opacity:.55;animation:float linear infinite}
 @keyframes float{from{transform:translateY(20px)}to{transform:translateY(-560px)}}
-.orbit{position:relative;width:248px;height:248px;margin:6px auto 8px;animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.orbit{position:relative;width:236px;height:236px;margin:10px auto 0;animation:rise .9s cubic-bezier(.22,1,.36,1) both}
 .ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(201,168,106,.65);animation:spin 26s linear infinite}
 .ring2{inset:-16px;border-color:rgba(201,168,106,.28);animation:spinR 40s linear infinite}
 .ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#C9A86A;box-shadow:0 0 12px #C9A86A}
@@ -36,30 +36,30 @@ box-shadow:0 0 0 8px rgba(201,168,106,.10),0 18px 44px rgba(0,0,0,.55);animation
 @keyframes pulse{0%,100%{box-shadow:0 0 0 8px rgba(201,168,106,.10),0 18px 44px rgba(0,0,0,.55)}
 50%{box-shadow:0 0 0 14px rgba(201,168,106,.16),0 18px 44px rgba(0,0,0,.55)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
-h1{font-size:40px;letter-spacing:.01em;margin-top:44px;animation:rise .9s .15s cubic-bezier(.22,1,.36,1) both}
+h1{font-size:38px;letter-spacing:.01em;margin-top:40px;line-height:1.15;animation:rise .9s .15s cubic-bezier(.22,1,.36,1) both}
 h1 .g{color:#C9A86A}
-.fields{margin-top:12px;color:#F7E7BC;font-weight:700;letter-spacing:.16em;font-size:13.5px;line-height:1.9;animation:rise .9s .3s both}
+.fields{margin-top:10px;color:#F7E7BC;font-weight:700;letter-spacing:.16em;font-size:13px;line-height:1.8;animation:rise .9s .3s both}
 .sub{margin-top:4px;color:#c8d2e1;font-size:14.5px;animation:rise .9s .42s both}
-.pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
 .pills span{border:1.5px solid rgba(201,168,106,.75);background:rgba(10,40,66,.65);border-radius:999px;
-padding:8px 16px;font-size:13px;font-weight:700;animation:rise .8s both}
+padding:7px 14px;font-size:12.5px;font-weight:700;animation:rise .8s both}
 .pills span:nth-child(1){animation-delay:.55s}.pills span:nth-child(2){animation-delay:.68s}.pills span:nth-child(3){animation-delay:.81s}
-.cta{display:flex;gap:12px;justify-content:center;margin-top:26px;animation:rise .9s .95s both}
-.cta a{text-decoration:none;font-weight:800;font-size:15.5px;padding:14px 30px;border-radius:999px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:24px;animation:rise .9s .95s both}
+.cta a{flex:1;max-width:190px;text-decoration:none;font-weight:800;font-size:15.5px;padding:14px 0;border-radius:999px}
 .cta .go{background:linear-gradient(180deg,#e2c98f,#C9A86A);color:#081F31;box-shadow:0 10px 26px rgba(201,168,106,.35)}
 .cta .go i{font-style:normal;display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .cta .ct{border:1.5px solid #C9A86A;color:#FCFBFB}
-.badge{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:3;
-display:flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;
+.badge{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:3;
+display:flex;align-items:center;gap:14px;padding:8px 22px;border-radius:999px;
 background:linear-gradient(180deg,#0d3355,#081F31);border:1.5px solid #C9A86A;
 box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(247,231,188,.35);
 animation:badgeIn .9s .5s cubic-bezier(.22,1,.36,1) both}
 .badge::before,.badge::after{content:"";width:26px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A86A)}
 .badge::after{background:linear-gradient(90deg,#C9A86A,transparent)}
-.badge img{height:34px}
+.badge img{height:28px}
 @keyframes badgeIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.85)}to{opacity:1;transform:translateX(-50%)}}
-.quote{margin-top:26px;color:#aebdd2;font-size:14px;font-style:italic;animation:rise .9s 1.1s both}
+.quote{margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,168,106,.22);color:#aebdd2;font-size:14px;font-style:italic;animation:rise .9s 1.1s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header><img src="https://bdr-hk.github.io/downloads/inline/bh-logo.png" alt=""><b>Badr Hakim</b><div class="burger">☰</div></header>
