@@ -6,7 +6,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#04101c;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FCFBFB;min-height:100vh}
 header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#061828}
-header img{height:34px}
+header img{height:40px;filter:drop-shadow(0 0 5px rgba(247,231,188,.7)) brightness(1.2)}
 header b{font-size:19px;letter-spacing:.02em}
 .burger{margin-left:auto;width:46px;height:40px;border:1.5px solid #C9A86A;border-radius:12px;display:grid;place-items:center;color:#C9A86A;font-size:20px}
 .ticker{background:linear-gradient(90deg,#e7d5aa,#f7e7bc,#e7d5aa);color:#081F31;font-weight:700;font-size:13px;padding:9px 0;overflow:hidden;white-space:nowrap}
@@ -51,13 +51,13 @@ padding:7px 14px;font-size:12.5px;font-weight:700;animation:rise .8s both}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 .cta .ct{border:1.5px solid #C9A86A;color:#FCFBFB}
 .badge{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:3;
-display:flex;align-items:center;gap:14px;padding:8px 22px;border-radius:999px;
+display:flex;align-items:center;gap:14px;padding:10px 26px;border-radius:999px;
 background:linear-gradient(180deg,#0d3355,#081F31);border:1.5px solid #C9A86A;
 box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(247,231,188,.35);
 animation:badgeIn .9s .5s cubic-bezier(.22,1,.36,1) both}
 .badge::before,.badge::after{content:"";width:26px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A86A)}
 .badge::after{background:linear-gradient(90deg,#C9A86A,transparent)}
-.badge img{height:28px}
+.badge img{height:38px;filter:drop-shadow(0 0 6px rgba(247,231,188,.85)) brightness(1.25)}
 @keyframes badgeIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.85)}to{opacity:1;transform:translateX(-50%)}}
 .quote{margin-top:24px;padding-top:20px;border-top:1px solid rgba(201,168,106,.22);color:#aebdd2;font-size:14px;font-style:italic;animation:rise .9s 1.1s both}
 
