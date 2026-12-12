@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Hero — Concept</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04101c;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#FCFBFB;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#061828}
+header img{height:34px}
+header b{font-size:19px;letter-spacing:.02em}
+.burger{margin-left:auto;width:46px;height:40px;border:1.5px solid #C9A86A;border-radius:12px;display:grid;place-items:center;color:#C9A86A;font-size:20px}
+.ticker{background:linear-gradient(90deg,#e7d5aa,#f7e7bc,#e7d5aa);color:#081F31;font-weight:700;font-size:13px;padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{padding:22px 16px 40px}
+.card{position:relative;overflow:hidden;border-radius:30px;padding:44px 22px 36px;text-align:center;
+background:radial-gradient(120% 90% at 50% 0%,#0d3355 0%,#081F31 55%,#051626 100%);
+border:1px solid rgba(201,168,106,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.card::before{content:"";position:absolute;top:0;left:12%;right:12%;height:3px;border-radius:3px;
+background:linear-gradient(90deg,transparent,#C9A86A,transparent)}
+.card::after{content:"";position:absolute;inset:-40%;pointer-events:none;
+background:linear-gradient(115deg,transparent 42%,rgba(247,231,188,.09) 50%,transparent 58%);
+animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
+.dust{position:absolute;border-radius:50%;background:#C9A86A;opacity:.55;animation:float linear infinite}
+@keyframes float{from{transform:translateY(20px)}to{transform:translateY(-560px)}}
+.orbit{position:relative;width:248px;height:248px;margin:6px auto 8px;animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(201,168,106,.65);animation:spin 26s linear infinite}
+.ring2{inset:-16px;border-color:rgba(201,168,106,.28);animation:spinR 40s linear infinite}
+.ring i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#C9A86A;box-shadow:0 0 12px #C9A86A}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+.photo{position:absolute;inset:14px;border-radius:50%;overflow:hidden;border:3px solid #C9A86A;
+box-shadow:0 0 0 8px rgba(201,168,106,.10),0 18px 44px rgba(0,0,0,.55);animation:pulse 4.5s ease-in-out infinite}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 8px rgba(201,168,106,.10),0 18px 44px rgba(0,0,0,.55)}
+50%{box-shadow:0 0 0 14px rgba(201,168,106,.16),0 18px 44px rgba(0,0,0,.55)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+h1{font-size:40px;letter-spacing:.01em;margin-top:18px;animation:rise .9s .15s cubic-bezier(.22,1,.36,1) both}
+h1 .g{color:#C9A86A}
+.fields{margin-top:12px;color:#F7E7BC;font-weight:700;letter-spacing:.16em;font-size:13.5px;line-height:1.9;animation:rise .9s .3s both}
+.sub{margin-top:4px;color:#c8d2e1;font-size:14.5px;animation:rise .9s .42s both}
+.pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:22px}
+.pills span{border:1.5px solid rgba(201,168,106,.75);background:rgba(10,40,66,.65);border-radius:999px;
+padding:8px 16px;font-size:13px;font-weight:700;animation:rise .8s both}
+.pills span:nth-child(1){animation-delay:.55s}.pills span:nth-child(2){animation-delay:.68s}.pills span:nth-child(3){animation-delay:.81s}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:26px;animation:rise .9s .95s both}
+.cta a{text-decoration:none;font-weight:800;font-size:15.5px;padding:14px 30px;border-radius:999px}
+.cta .go{background:linear-gradient(180deg,#e2c98f,#C9A86A);color:#081F31;box-shadow:0 10px 26px rgba(201,168,106,.35)}
+.cta .go i{font-style:normal;display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.cta .ct{border:1.5px solid #C9A86A;color:#FCFBFB}
+.quote{margin-top:26px;color:#aebdd2;font-size:14px;font-style:italic;animation:rise .9s 1.1s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><img src="https://bdr-hk.github.io/downloads/inline/bh-logo.png" alt=""><b>Badr Hakim</b><div class="burger">☰</div></header>
+<div class="ticker"><div>PODCAST · EPISODE 1&nbsp;&nbsp;•&nbsp;&nbsp;LATEST ARTICLE&nbsp;&nbsp;•&nbsp;&nbsp;THE HUMAN CODE&nbsp;&nbsp;•&nbsp;&nbsp;NEWSLETTER&nbsp;&nbsp;•&nbsp;&nbsp;PODCAST · EPISODE 1&nbsp;&nbsp;•&nbsp;&nbsp;LATEST ARTICLE&nbsp;&nbsp;•&nbsp;&nbsp;THE HUMAN CODE&nbsp;&nbsp;•&nbsp;&nbsp;NEWSLETTER&nbsp;&nbsp;•&nbsp;&nbsp;</div></div>
+<div class="wrap"><section class="card" id="card">
+<div class="orbit"><div class="ring ring2"></div><div class="ring"><i></i></div>
+<div class="photo"><img src="https://bdr-hk.github.io/downloads/inline/pc-photo.webp" alt="Badr Hakim"></div></div>
+<h1>Badr <span class="g">Hakim</span></h1>
+<div class="fields">FINANCE · BANKING · ADMINISTRATION</div>
+<div class="sub">Customer Service · Compliance · AML &amp; KYC</div>
+<div class="pills"><span>MBA Graduate</span><span>UAE Experience</span><span>Founder, Insighter+</span></div>
+<div class="cta"><a class="go" href="#">Explore <i>→</i></a><a class="ct" href="#">Contact</a></div>
+<p class="quote">“Precision is my language. People are my purpose.”</p>
+</section></div>
+<script>
+var card=document.getElementById('card');
+for(var i=0;i<26;i++){var s=document.createElement('span');s.className='dust';
+var sz=2+Math.random()*3;s.style.width=s.style.height=sz+'px';
+s.style.left=(Math.random()*96)+'%';s.style.bottom='-10px';
+s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';
+s.style.opacity=.25+Math.random()*.5;card.appendChild(s);}
+</script></body></html>
