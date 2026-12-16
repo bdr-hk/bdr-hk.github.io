@@ -286,6 +286,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 </div>
 </section>
 
+<section class="block rise"><div class="sec-head"><h2>حالة تحديث كل الأقسام</h2></div><div class="card" style="padding:15px"><div id="liveSections" class="stack"><p class="hint">جارٍ جلب حالة التحديث…</p></div><p class="note">كل قسم بمصدره وتاريخ فحصه وجدولة تحديثه. التجريبي موسوم ولا يُعرض كحقيقة.</p></div></section>
 <section class="block rise" style="margin-bottom:8px">
 <div class="sec-head"><h2>أرقام هامة مؤكدة</h2><button onclick="openCat('emergency')">كلها ←</button></div>
 <div class="emerg" id="homeEmerg"></div>
@@ -979,7 +980,7 @@ function submitAccident(){
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.3";
+ var CONTENT_VERSION="2026-12-16.4";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
