@@ -847,6 +847,34 @@ html[data-theme="dark"] .cat-group{background:linear-gradient(160deg,#0d3d50,#08
 nav.bottom{box-shadow:0 18px 42px rgba(7,59,76,.30),inset 0 1px 0 rgba(255,255,255,.8)}
 html[data-theme="dark"] nav.bottom{box-shadow:0 18px 42px rgba(0,0,0,.5)}
 .hero-art>span:last-child{bottom:12px!important;transform:scale(.92);transform-origin:bottom right}
+
+/* ===== إصلاح تداخل بطاقة البحر والحشوة السفلية 2026-12-16.16 ===== */
+.app{padding-bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+.view{padding-bottom:18px}
+.note{overflow-wrap:anywhere;line-height:1.8}
+.sea-strip{display:block;width:100%;margin-top:12px;background:linear-gradient(155deg,color-mix(in srgb,var(--teal-soft) 55%,var(--card)),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:var(--shadow);text-align:start;transition:transform .16s}
+.sea-strip:active{transform:scale(.99)}
+.sea-head{display:flex;align-items:center;gap:11px;min-width:0}
+.sea-ic{width:44px;height:44px;flex:none;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center}
+.sea-txt{flex:1;min-width:0}
+.sea-txt b{display:block;font-size:16px;font-weight:900;line-height:1.45}
+.sea-txt small{display:block;font-size:12px;color:var(--muted);font-weight:700;line-height:1.65;margin-top:2px;overflow-wrap:anywhere}
+.sea-chev{flex:none;font-size:22px;color:var(--teal);font-weight:900;line-height:1}
+.sea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.sea-chip{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;text-align:center}
+html[data-theme="dark"] .sea-chip{background:#0d3d50}
+.sea-chip small{display:block;font-size:11px;color:var(--muted);font-weight:800;line-height:1.5}
+.sea-chip b{display:block;font-size:16px;font-weight:900;color:#0e8aa8;line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sea-chip.wide{grid-column:1/-1}
+.sea-chip.wide b{font-size:14px;color:var(--muted)}
+.sea-src{display:block;margin-top:11px;font-size:12px;color:var(--muted);font-weight:700;line-height:1.75;overflow-wrap:anywhere}
+/* أنماط مشابهة عند امتلاء البيانات الحية: لا أعمدة ضيقة */
+.price-row span,.price-row b{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.price-row b{text-align:end}
+.duty-item b,.duty-item small,.match b,.match p,.prayer-next h3,.prayer-next p,.badge-legend p,.emerg span{overflow-wrap:anywhere}
+.match{min-width:0}.match>div{min-width:0}
+.prayer-count{flex:none}
+@media(max-width:360px){.sea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sea-chip b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -910,7 +938,7 @@ html[data-theme="dark"] nav.bottom{box-shadow:0 18px 42px rgba(0,0,0,.5)}
 </div><div class="note" id="fuelNote" style="margin-top:8px">جارٍ جلب أسعار المحروقات…</div></div>
 </div>
 <div class="note" id="priceNote">جارٍ جلب الأسعار الحية من Insighter+…</div>
-<button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b>البحر والطقس اليوم</b><small id="seaNote">طقس حي من Open-Meteo</small></span><span class="sea-val" id="seaBig">جارٍ الجلب…</span><span class="sea-chev">‹</span></button></section>
+<button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-head"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b>البحر والطقس اليوم</b><small>حرارة الهواء والماء، الرياح وارتفاع الموج على شاطئ اللاذقية</small></span><span class="sea-chev">‹</span></span><span class="sea-grid" id="seaGrid"><span class="sea-chip wide"><b>جارٍ جلب طقس البحر الحي…</b></span></span><span class="sea-src" id="seaNote">المصدر: Open-Meteo — توقع لا ضمان سلامة. تحقق من حالة البحر قبل السباحة أو الإبحار.</span></button></section>
 <section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise">
 <div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
@@ -1922,13 +1950,16 @@ function submitAccident(){
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.14";
+ var CONTENT_VERSION="2026-12-16.16";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
  }
- function sea(txt,note){var a=document.getElementById("seaBig"),b=document.getElementById("seaNote"),c=document.getElementById("seaPick");
-  if(a)a.textContent=txt; if(b)b.textContent=note; if(c)c.textContent=txt+" — "+note;}
+ function sea(txt,note){var g=document.getElementById("seaGrid"),b=document.getElementById("seaNote"),c=document.getElementById("seaPick");
+  if(g){var labels=["حرارة الهواء","الرياح","ارتفاع الموج","حرارة الماء"];var parts=String(txt).split(" · ");
+   if(parts.length>1){g.innerHTML=parts.map(function(part,i){var val=part.replace(/^(رياح|موج|ماء)\s+/,"").replace(/\s+هواء$/,"");return '<span class="sea-chip"><small>'+(labels[i]||"القيمة")+'</small><b>'+val+'</b></span>';}).join("");}
+   else{g.innerHTML='<span class="sea-chip wide"><b>'+txt+'</b></span>';}}
+  if(b)b.textContent=note; if(c)c.textContent=txt+" — "+note;}
  var wUrl="https://api.open-meteo.com/v1/forecast?latitude=35.53&longitude=35.78&current=temperature_2m,wind_speed_10m,weather_code,is_day,precipitation,rain,snowfall,cloud_cover&timezone=Asia%2FDamascus";
  var mUrl="https://marine-api.open-meteo.com/v1/marine?latitude=35.53&longitude=35.78&current=wave_height,sea_surface_temperature&timezone=Asia%2FDamascus";
  Promise.all([fetch(wUrl).then(function(r){return r.json();}),fetch(mUrl).then(function(r){return r.json();}).catch(function(){return null;})])
@@ -1938,8 +1969,8 @@ function submitAccident(){
   var parts=[Math.round(w.temperature_2m)+"° هواء","رياح "+Math.round(w.wind_speed_10m)+" كم/س"];
   if(m&&m.wave_height!=null)parts.push("موج "+Number(m.wave_height).toFixed(1)+"م");
   if(m&&m.sea_surface_temperature!=null)parts.push("ماء "+Math.round(m.sea_surface_temperature)+"°");
-  sea(parts.join(" · "),"حي الآن من Open-Meteo — توقع لا ضمان سلامة");if(window.__weinnaWeather)window.__weinnaWeather(w);
- }).catch(function(){sea("تعذر جلب الطقس","تحقق من الشبكة — لا أرقام بديلة مخترعة");if(window.__weinnaWeather)window.__weinnaWeather(null);});
+  sea(parts.join(" · "),"المصدر: Open-Meteo، حي الآن — توقع لا ضمان سلامة. تحقق من حالة البحر قبل السباحة أو الإبحار.");if(window.__weinnaWeather)window.__weinnaWeather(w);
+ }).catch(function(){sea("تعذر جلب طقس البحر الآن","تحقق من الشبكة ثم أعد المحاولة — لا أرقام بديلة مخترعة، وتوقع الطقس لا يضمن سلامة السباحة أو الإبحار.");if(window.__weinnaWeather)window.__weinnaWeather(null);});
  /* App update notice: native wrapper injects window.WeinnaAndroid.versionCode */
  fetch("version.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){
   var cur=0;try{cur=(window.WeinnaAndroid&&(window.WeinnaAndroid.versionCode||window.WeinnaAndroid.getVersionCode()))||0;}catch(e){}
@@ -1979,7 +2010,7 @@ window.__weinnaWeather=function(w){
  else if(wind>=32){kind="wind";label="رياح قوية";}
  else if(code>=2){kind="none";label="غيوم";}
  setWeatherAnim(kind,label);
- var sn=$("seaNote");if(sn)sn.textContent="طقس حي من Open-Meteo: "+label+" — توقع لا ضمان سلامة";
+ var sn=$("seaNote");if(sn)sn.textContent="المصدر: Open-Meteo، حي الآن — الحالة: "+label+". توقع لا ضمان سلامة؛ تحقق من حالة البحر قبل السباحة أو الإبحار.";
 };
 function updateClock(){var n=syriaNow();var c=$("liveClock"),ap=$("liveAmPm");var hh=n.getHours(),h12=hh%12;if(h12===0)h12=12;if(c)c.textContent=h12+":"+pad2(n.getMinutes())+":"+pad2(n.getSeconds());if(ap)ap.textContent=hh<12?"صباحاً":"مساءً";
  var g=$("gregDate"),hj=$("hijriDate");
