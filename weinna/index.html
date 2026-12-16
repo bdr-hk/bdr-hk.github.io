@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073B4C">
-<meta name="description" content="وينّا باللادقية؟ دليل اللاذقية اليومي: أسعار حية، أرقام هامة، مباريات تشرين، صيدليات وكازيات ومشافٍ وبحر.">
+<meta name="description" content="وينّا باللادقية؟ تطبيق اللاذقية الخدمي: أسعار حية، أرقام هامة، صيدليات وكازيات ومشافٍ وطريق ومرور وبحر وبلاغات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
@@ -227,6 +227,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <section class="block rise"><span class="demo-chip">نسخة نشطة أولى — الأسعار وأرقام الطوارئ ومباراتا تشرين حقيقية، وبقية الأماكن تجريبية موسومة بانتظار المصادر</span></section>
 
+<section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')">⚠️ بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise" aria-label="الأسعار">
 <div class="card prices">
 <div class="price"><div class="ic" style="background:#1a9e6b">$</div><div class="val" id="priceUsd">…</div><div class="lbl">دولار</div></div>
@@ -239,17 +240,17 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <section class="block rise">
 <button class="searchbar" onclick="go('explore');setTimeout(function(){document.getElementById('q').focus()},90)">
 <span class="go"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-<span class="txt">ابحث عن صيدلية، كازية، مشفى، خدمة…</span>
+<span class="txt">ابحث عن صيدلية، كازية، مشفى، طريق…</span>
 <span class="mic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#073B4C"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#073B4C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 </button>
 </section>
 
 <section class="block rise" aria-label="إعلان">
 <div class="ad">
-<span class="tag">إعلان تجريبي</span>
-<h3>عالكورنيش؟<br>البحر بيناديك</h3>
-<p>مختارات بحرية وكافيهات ومطاعم — تواصل مباشرة، بلا حجز داخل التطبيق.</p>
-<button class="cta" onclick="openCat('sea')">استكشف البحر ←</button>
+<span class="tag">خدمة اليوم</span>
+<h3>خدمات اللاذقية<br>بمكان واحد</h3>
+<p>صيدليات وكازيات ومشافٍ وطريق وبحر وأسعار — تواصل واتجاهات، بلا حجز داخل التطبيق.</p>
+<button class="cta" onclick="openCat('all')">استكشف الخدمات ←</button>
 <svg class="art" width="122" height="100" viewBox="0 0 128 104" fill="none" aria-hidden="true"><circle cx="96" cy="26" r="17" fill="#F4C95D" opacity=".9"/><path d="M0 78c14-14 28-14 42 0s28 14 42 0 28-14 44-2v28H0Z" fill="#118AB2"/><path d="M0 90c14-12 28-12 42 0s28 12 42 0 28-12 44-2v16H0Z" fill="#0b6e8f"/><path d="M58 74 74 30l4 44Z" fill="#fff"/><path d="M74 30v44h26Z" fill="#F4E9D8"/><rect x="70" y="72" width="38" height="6" rx="3" fill="#073B4C"/></svg>
 </div>
 </section>
@@ -265,7 +266,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <button class="tcard" style="--soft:#e0f4ec;--c:#159a72" onclick="openCat('pharmacy')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="#159a72" stroke-width="3.4" stroke-linecap="round"/></svg></span><h4>صيدليات مناوبة</h4><p><span class="big">مناوبة اليوم</span><br>بانتظار نشرة النقابة — أماكن تجريبية موسومة</p></button>
 <button class="tcard" style="--soft:#fdeeda;--c:#dd8a1d" onclick="openCat('fuel')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="#dd8a1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="#dd8a1d"/></svg></span><h4>الكازيات والوقود</h4><p><span class="big">توفر اليوم</span><br>بانتظار بلاغات موثقة — أماكن تجريبية موسومة</p></button>
 <button class="tcard" style="--soft:#dff2f5;--c:#0e8aa8" onclick="openCat('sea')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.5" cy="5.5" r="2.8" fill="#F4C95D"/><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 18.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طقس البحر والموج</h4><p><span class="big">توقع تجريبي</span><br>موج هادئ — في الكاملة من خدمة طقس</p></button>
-<button class="tcard" style="--soft:#fbe4e3;--c:#e0524d" onclick="go('alerts')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#e0524d" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#e0524d" stroke-width="2" stroke-linecap="round"/></svg></span><h4>فعاليات وتنبيهات</h4><p><span class="big">عالكورنيش</span><br>اختر تنبيهاتك بنفسك، بلا إزعاج</p></button>
+<button class="tcard" style="--soft:#fbe4e3;--c:#e0524d" onclick="go('accident')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#e0524d" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#e0524d" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طريق ومرور</h4><p><span class="big">بلّغ وحذّر</span><br>حادث أو ازدحام أو طريق مقطوع</p></button>
 </div>
 </section>
 
@@ -286,10 +287,10 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 </section>
 
 <section class="block rise">
-<div class="sec-head"><h2>مختارات الكورنيش</h2><button onclick="openCat('sea')">البحر ←</button></div>
+<div class="sec-head"><h2>خدمات سريعة</h2><button onclick="openCat('all')">كل الخدمات ←</button></div>
 <div class="picks">
-<button class="pick" onclick="openPlace('sea1')"><span class="img" style="background:linear-gradient(135deg,#118AB2,#073B4C)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><circle cx="48" cy="13" r="8" fill="#F4C95D"/><path d="M0 36c8-8 16-8 24 0s16 8 24 0 12-6 16-3v19H0Z" fill="#0b6e8f"/><path d="M24 34 32 12l2 22Z" fill="#fff"/><path d="M32 12v22h14Z" fill="#F4E9D8"/></svg></span><span class="body"><h4>كورنيش تجريبي — نقطة أ</h4><p>إطلالة بحر · بيانات تجريبية</p></span></button>
-<button class="pick" onclick="openPlace('sea2')"><span class="img" style="background:linear-gradient(135deg,#EF6F6C,#c94f5e)"><svg width="58" height="52" viewBox="0 0 58 52" fill="none"><circle cx="29" cy="17" r="10" fill="#F4E9D8"/><path d="M0 36c8-8 16-8 24 0s16 8 24 0 8-5 10-3v19H0Z" fill="#8e3346"/></svg></span><span class="body"><h4>شاطئ تجريبي — نقطة ب</h4><p>حالة سباحة تجريبية</p></span></button>
+<button class="pick" onclick="go('accident')"><span class="img" style="background:linear-gradient(135deg,#EF6F6C,#c94f5e)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><path d="M32 6 58 46H6Z" fill="#fff" opacity=".92"/><path d="M32 20v13" stroke="#c94f5e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="40" r="3" fill="#c94f5e"/></svg></span><span class="body"><h4>بلّغ عن حادث طريق</h4><p>ثبّت الدبوس وحذّر غيرك</p></span></button>
+<button class="pick" onclick="openCat('sea')"><span class="img" style="background:linear-gradient(135deg,#118AB2,#073B4C)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><circle cx="48" cy="13" r="8" fill="#F4C95D"/><path d="M0 36c8-8 16-8 24 0s16 8 24 0 12-6 16-3v19H0Z" fill="#0b6e8f"/></svg></span><span class="body"><h4>طقس البحر والموج</h4><p>حالة تجريبية موسومة</p></span></button>
 </div>
 </section>
 
@@ -303,7 +304,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <!-- EXPLORE -->
 <main class="view" id="view-explore">
 <div class="page-head"><h2>استكشف اللاذقية</h2><p>ابحث وفلتر حسب القسم. الأماكن هنا <b>تجريبية موسومة</b> بانتظار مصادر موثقة، عدا أرقام الطوارئ المؤكدة والأسعار الحية ومباراتي تشرين.</p></div>
-<section class="block"><input class="field" id="q" type="search" placeholder="ابحث: صيدلية، كازية، حي، مطعم…" aria-label="بحث" oninput="renderResults()"></section>
+<section class="block"><input class="field" id="q" type="search" placeholder="ابحث: صيدلية، كازية، حي، نقل…" aria-label="بحث" oninput="renderResults()"></section>
 <section class="block"><div class="chips" id="chips"></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
@@ -350,6 +351,31 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <p class="hint">لا حجز ولا دفع في التطبيق — مساهمتك معلومة موثوقة بوقتها، وتنتهي صلاحية حالة الوقود تلقائياً بعد ساعات.</p>
 </div>
 </section>
+</main>
+
+<!-- ACCIDENT REPORT -->
+<main class="view" id="view-accident">
+<div class="page-head"><h2>بلّغ عن حادث طريق</h2><p>فعّل موقعك بإذنك، ثبّت الدبوس على الخريطة واسحبه للمكان الدقيق، ثم أرسل البلاغ. البلاغات في هذه النسخة <b>محلية تجريبية</b> لا تُنشر علناً ولا تصل أي جهة.</p></div>
+<section class="block"><div class="card" style="padding:16px;background:#fbe4e3"><b>⚠️ السلامة أولاً:</b> لا تستخدم الهاتف أثناء القيادة. توقف بمكان آمن، وللطوارئ اتصل <a href="tel:112"><b>112 شرطة</b></a> أو <a href="tel:110"><b>110 إسعاف</b></a>.</div></section>
+<section class="block"><div class="card" style="padding:14px">
+<div id="accMap" style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#dff2f5,#f4e9d8);touch-action:none" aria-label="خريطة تجريبية لتثبيت دبوس الحادث">
+<svg width="100%" height="300" viewBox="0 0 440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h120c-10 70 10 130-8 200S96 280 88 300H0Z" fill="#a8d8e8"/><path d="M120 300C170 220 190 170 250 130S370 60 440 40" stroke="#fff" stroke-width="26" fill="none"/><path d="M120 300C170 220 190 170 250 130S370 60 440 40" stroke="#f4c95d" stroke-width="3" stroke-dasharray="14 12" fill="none"/><path d="M150 0c20 80 60 130 130 170s110 70 160 80" stroke="#fff" stroke-width="16" fill="none" opacity=".8"/><text x="52" y="150" font-size="15" fill="#073B4C" font-weight="700">البحر</text><text x="330" y="96" font-size="13" fill="#5f7c88">طريق تجريبي</text></svg>
+<div id="accPin" role="button" aria-label="دبوس موقع الحادث قابل للسحب" style="position:absolute;left:55%;top:42%;transform:translate(-50%,-100%);font-size:42px;cursor:grab;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));user-select:none">📍</div>
+<div id="accDemoPins"></div>
+</div>
+<p class="hint" id="accLoc">الدبوس على موقع تجريبي — اسحبه أو اضغط الخريطة لنقله، أو فعّل موقعك الحقيقي.</p>
+<button class="btn" onclick="useMyLocation()">📍 فعّل موقعي وثبّت الدبوس هنا</button>
+<label class="lbl" for="accType">نوع البلاغ</label>
+<select class="field" id="accType"><option>حادث</option><option>ازدحام</option><option>طريق مقطوع</option><option>خطر على الطريق</option></select>
+<label class="lbl" for="accSev">الخطورة</label>
+<select class="field" id="accSev"><option>متوسطة</option><option>عالية — إصابات أو إغلاق كامل</option><option>خفيفة</option></select>
+<label class="lbl" for="accDesc">وصف قصير</label>
+<textarea class="field" id="accDesc" placeholder="مثال: تصادم سيارتين، المسار الأيمن مغلق…"></textarea>
+<p class="hint" id="accTime"></p>
+<button class="btn coral" style="margin-top:12px" onclick="submitAccident()">إرسال البلاغ التجريبي</button>
+<div style="display:flex;gap:10px;margin-top:10px"><a class="btn" style="flex:1;text-align:center;text-decoration:none;background:#d64541" href="tel:112">اتصال 112</a><a class="btn" style="flex:1;text-align:center;text-decoration:none;background:#159a72" href="tel:110">إسعاف 110</a></div>
+</div></section>
+<section class="block"><div class="sec-head"><h2 style="font-size:16px">بلاغات على الخريطة</h2></div><div class="stack" id="accList"></div></section>
 </main>
 
 <!-- SAVED -->
@@ -411,7 +437,7 @@ var CATS={
  fuel:{name:"كازيات",soft:"#fdeeda",color:"#dd8a1d",grad:"linear-gradient(135deg,#e8a93d,#dd6b1d)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="COLOR"/>'},
  hospital:{name:"مشافٍ",soft:"#fbe4e3",color:"#e0524d",grad:"linear-gradient(135deg,#EF6F6C,#c94f5e)",icon:'<rect x="4" y="4" width="16" height="17" rx="2.5" stroke="COLOR" stroke-width="2"/><path d="M12 8v7M8.5 11.5h7" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/>'},
  emergency:{name:"أرقام هامة",soft:"#fde8e0",color:"#d64541",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
- food:{name:"مطاعم وكافيهات",soft:"#fdeeda",color:"#c96a1b",grad:"linear-gradient(135deg,#EF6F6C,#c96a1b)",icon:'<path d="M6 3v8M3.5 3v4a2.5 2.5 0 0 0 5 0V3M6 11v10M17 3c-2 2-2.5 5-1 7h1v11M17 3v18" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ transport:{name:"نقل ومرور",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
  sea:{name:"بحر",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<circle cx="17" cy="6" r="3" stroke="COLOR" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'}
 };
 function catIcon(cat,size,color){if(!CATS[cat])cat="sea";return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none">'+CATS[cat].icon.split("COLOR").join(color||CATS[cat].color)+'</svg>';}
@@ -425,8 +451,8 @@ var PLACES=[
 {id:"fu3",cat:"fuel",name:"كازية تجريبية — نقطة ج",area:"حي تجريبي رابع",dist:"3.6 كم",status:"لا معلومة اليوم",st:"closed",updated:"لا تحديث اليوم (تجريبي)",phone:"0900 000 013",hours:"حسب التوفر (تجريبي)",desc:"عند غياب تحديث حديث يقول التطبيق صراحة «لا معلومة اليوم» بدل عرض حالة قديمة كأنها اليوم.",car:"13 دقيقة",walk:"45 دقيقة",km:"3.6 كم"},
 {id:"ho1",cat:"hospital",name:"مشفى تجريبي — نقطة أ",area:"منطقة تجريبية",dist:"1.9 كم",status:"إسعاف 24 ساعة",st:"open",updated:"مراجعة تجريبية",phone:null,hours:"إسعاف دائم (تجريبي)",desc:"بطاقة تجريبية. أرقام المشافي الحقيقية لا تُنشر قبل تحقق مباشر، وللطوارئ الصحية اتصل بـ 110.",car:"7 دقائق",walk:"24 دقيقة",km:"1.9 كم"},
 {id:"ho2",cat:"hospital",name:"مركز صحي تجريبي — نقطة ب",area:"حي تجريبي خامس",dist:"2.6 كم",status:"مفتوح الآن",st:"info",updated:"مراجعة تجريبية",phone:"0900 000 021",hours:"08:00 – 15:00 (تجريبي)",desc:"بطاقة تجريبية لمركز صحي، لعرض التفاصيل والطريق والبلاغ.",car:"9 دقائق",walk:"33 دقيقة",km:"2.6 كم"},
-{id:"fo1",cat:"food",name:"كافيه تجريبي عالكورنيش — نقطة أ",area:"الكورنيش (تجريبي)",dist:"1.0 كم",status:"مفتوح الآن",st:"open",updated:"بيانات تجريبية",phone:null,hours:"09:00 – 23:00 (تجريبي)",desc:"بطاقة تجريبية لمكان كورنيش. لا حجز داخل التطبيق — اتصال وطريق وحفظ فقط عند توفر بيانات موثقة.",car:"4 دقائق",walk:"13 دقيقة",km:"1.0 كم"},
-{id:"fo2",cat:"food",name:"مطعم تجريبي — نقطة ب",area:"حي تجريبي (تجريبي)",dist:"2.0 كم",status:"مفتوح الآن",st:"info",updated:"بيانات تجريبية",phone:null,hours:"12:00 – 23:00 (تجريبي)",desc:"بطاقة تجريبية. الأسماء والأرقام الحقيقية تُضاف بعد التحقق فقط.",car:"7 دقائق",walk:"25 دقيقة",km:"2.0 كم"},
+{id:"trn1",cat:"transport",name:"كراج/نقل تجريبي — نقطة أ",area:"مدخل تجريبي",dist:"2.2 كم",status:"حالة تجريبية",st:"info",updated:"بيانات تجريبية",phone:null,hours:"حسب الخطوط (تجريبي)",desc:"بطاقة تجريبية للنقل. الخطوط والمواعيد الحقيقية تُضاف من مصدر موثق فقط.",car:"8 دقائق",walk:"27 دقيقة",km:"2.2 كم"},
+{id:"trn2",cat:"transport",name:"طريق تجريبي — بلاغات مرور",area:"محور تجريبي",dist:"3.0 كم",status:"لا بلاغ مؤكد",st:"closed",updated:"بانتظار بلاغات مراجعة",phone:null,hours:"—",desc:"حالة الطريق لا تُعرض كحقيقة إلا ببلاغ مراجع مع وقت وانتهاء صلاحية.",car:"10 دقائق",walk:"38 دقيقة",km:"3.0 كم"},
 {id:"sea1",cat:"sea",name:"كورنيش تجريبي — نقطة أ",area:"الواجهة البحرية (تجريبي)",dist:"1.2 كم",status:"موج هادئ",st:"open",updated:"توقع تجريبي",phone:null,hours:"مفتوح دائماً",desc:"حالة بحر تجريبية. في النسخة الكاملة: حرارة الهواء والماء وارتفاع الموج والرياح من خدمة طقس، معروضة كتوقع لا كضمان سلامة.",car:"5 دقائق",walk:"15 دقيقة",km:"1.2 كم"},
 {id:"sea2",cat:"sea",name:"شاطئ تجريبي — نقطة ب",area:"شاطئ تجريبي",dist:"4.2 كم",status:"سباحة ممكنة",st:"warn",updated:"توقع تجريبي",phone:"0900 000 041",hours:"نهاراً (تجريبي)",desc:"بطاقة شاطئ تجريبية لعرض حالة السباحة والازدحام الموسمي لاحقاً.",car:"14 دقيقة",walk:"52 دقيقة",km:"4.2 كم"}
 ];
@@ -521,7 +547,7 @@ if(state.theme){document.documentElement.setAttribute("data-theme",state.theme);
 else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}
 
 function renderHome(){
- var order=["pharmacy","fuel","hospital","emergency","food","sea"],html="";
+ var order=["pharmacy","fuel","hospital","emergency","transport","sea"],html="";
  order.forEach(function(c){
   html+='<button class="cat" onclick="openCat(\''+c+'\')"><span class="ic" style="background:'+CATS[c].soft+'">'+catIcon(c,27)+'</span><span>'+CATS[c].name+'</span></button>';
  });
@@ -536,7 +562,7 @@ function renderHome(){
  $("emergList").innerHTML=el;
 }
 function renderChips(){
- var order=["all","pharmacy","fuel","hospital","emergency","food","sea"],html="";
+ var order=["all","pharmacy","fuel","hospital","emergency","transport","sea"],html="";
  order.forEach(function(c){
   var name=c==="all"?"الكل":CATS[c].name;
   html+='<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+name+'</button>';
@@ -864,6 +890,43 @@ $("quietFrom").value=state.quietFrom;
 $("quietTo").value=state.quietTo;
 renderHome();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();
 
+</script>
+<script>
+var accPos={x:55,y:42,lat:null,lng:null};
+function accNow(){var e=document.getElementById("accTime");if(e)e.textContent="وقت البلاغ: "+new Date().toLocaleString("ar-SY",{dateStyle:"medium",timeStyle:"short"})+" — ينتهي بعد 3 ساعات إن لم يُحدّث.";}
+function accSet(x,y){accPos.x=Math.max(3,Math.min(97,x));accPos.y=Math.max(8,Math.min(96,y));var pin=document.getElementById("accPin");if(pin){pin.style.left=accPos.x+"%";pin.style.top=accPos.y+"%";}}
+function useMyLocation(){
+ var loc=document.getElementById("accLoc");
+ if(!navigator.geolocation){loc.textContent="المتصفح لا يدعم تحديد الموقع — اسحب الدبوس يدوياً.";return;}
+ loc.textContent="جارٍ طلب إذن الموقع…";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  accPos.lat=pos.coords.latitude;accPos.lng=pos.coords.longitude;accSet(50,50);
+  loc.textContent="تم تثبيت موقعك بإذنك (دقة تقريبية "+Math.round(pos.coords.accuracy)+"م). اسحب الدبوس إن احتاج تعديلاً. لا يُنشر موقعك الدقيق علناً في هذه النسخة.";
+ },function(){loc.textContent="لم يُمنح إذن الموقع — لا مشكلة، اسحب الدبوس أو اضغط الخريطة لتثبيته يدوياً.";},{enableHighAccuracy:true,timeout:10000});
+}
+function accReports(){try{return JSON.parse(localStorage.getItem("weinna-accident-reports")||"[]");}catch(e){return[];}}
+function renderAccidents(){
+ var list=accReports(),now=Date.now();
+ list=list.filter(function(r){return r.expires>now;});
+ var demo=[{type:"ازدحام",sev:"متوسطة",desc:"بلاغ تجريبي للعرض فقط",x:68,y:30,at:now-25*60000,expires:now+2.5*3600000,demo:true}];
+ var all=demo.concat(list);
+ document.getElementById("accDemoPins").innerHTML=all.map(function(r){return '<div title="'+r.type+'" style="position:absolute;left:'+r.x+'%;top:'+r.y+'%;transform:translate(-50%,-100%);font-size:26px">⚠️</div>';}).join("");
+ document.getElementById("accList").innerHTML=all.map(function(r){return '<div class="card" style="padding:14px"><b>'+r.type+' — '+r.sev+'</b><p class="hint">'+r.desc+'<br>'+new Date(r.at).toLocaleString("ar-SY",{timeStyle:"short"})+' · ينتهي '+new Date(r.expires).toLocaleString("ar-SY",{timeStyle:"short"})+(r.demo?' · تجريبي':' · بلاغك المحلي التجريبي')+'</p></div>';}).join("");
+}
+function submitAccident(){
+ var r={type:document.getElementById("accType").value,sev:document.getElementById("accSev").value,desc:document.getElementById("accDesc").value.trim()||"بلا وصف",x:accPos.x,y:accPos.y,at:Date.now(),expires:Date.now()+3*3600000};
+ var list=accReports();list.unshift(r);try{localStorage.setItem("weinna-accident-reports",JSON.stringify(list.slice(0,20)));}catch(e){}
+ renderAccidents();toast("تم حفظ بلاغك التجريبي","محلي على جهازك فقط ولا يُنشر علناً. للطوارئ اتصل 112 أو 110.");
+}
+(function(){
+ var map=document.getElementById("accMap"),pin=document.getElementById("accPin"),drag=false;
+ function move(e){var rect=map.getBoundingClientRect();var cx=(e.touches?e.touches[0].clientX:e.clientX),cy=(e.touches?e.touches[0].clientY:e.clientY);accSet((cx-rect.left)/rect.width*100,(cy-rect.top)/rect.height*100);}
+ pin.addEventListener("pointerdown",function(e){drag=true;pin.setPointerCapture(e.pointerId);e.preventDefault();});
+ pin.addEventListener("pointermove",function(e){if(drag)move(e);});
+ pin.addEventListener("pointerup",function(){drag=false;});
+ map.addEventListener("click",function(e){if(e.target!==pin)move(e);});
+ accNow();renderAccidents();setInterval(accNow,60000);
+})();
 </script>
 <script>
 (function(){
