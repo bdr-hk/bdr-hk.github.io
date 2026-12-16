@@ -203,6 +203,77 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 .success-badge{width:86px;height:86px;margin:6px auto 14px;border-radius:50%;background:#e0f4ec;display:flex;align-items:center;justify-content:center;animation:pop .55s ease}
 @media(max-width:430px){header{padding:16px 12px 4px;gap:6px}.logo{gap:7px}.logo-mark{width:40px;height:40px;border-radius:13px}.logo h1{font-size:16.5px}.logo p{font-size:10.5px}.head-btns{gap:5px}.city{padding:7px 8px;font-size:12px;min-height:38px}.icon-btn{width:38px;height:38px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+/* ===== هوية مرسى اللادقية 2026-12-16: مختلفة بنيوياً عن تطبيق حلب ===== */
+:root{--bg:#e9f4f4;--line:#cfe3e2;--card:#ffffff}
+html[data-theme="dark"]{--bg:#03222e;--line:#17485c}
+body{background:linear-gradient(180deg,#073B4C 0,#0d5a73 34%,#bfe0ea 100%)}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#02161f,#073B4C 60%,#0d3a4a)}
+.app{background:var(--bg)}
+.waves{display:none}
+/* ترويسة ميناء كحلية كاملة العرض بحافة موجية ذهبية */
+#view-home header{background:linear-gradient(150deg,#052f3e,#073B4C 55%,#0d6e8f);margin:0;padding:22px 16px 30px;border-radius:0 0 46% 54%/0 0 34px 34px;border-bottom:4px solid var(--gold);color:#fff}
+#view-home .logo h1{color:#fff;font-size:22px}
+#view-home .logo p{color:#bfe6f2}
+#view-home .logo-mark{border-radius:50% 50% 14px 14px;background:rgba(255,255,255,.12);border:2px solid rgba(244,201,93,.75);box-shadow:none}
+#view-home .city{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;border-radius:12px}
+#view-home .icon-btn{background:var(--coral);color:#fff;box-shadow:none;border-radius:14px}
+#view-home .icon-btn:last-child{background:var(--gold)}
+/* شريط أسعار: تذكرة ميناء كحلية بلا دوائر ملوّنة */
+.prices{background:#052f3e;border:2px dashed rgba(244,201,93,.65);border-radius:14px;padding:16px 6px 12px;color:#fff}
+.price .ic{background:transparent!important;width:auto;height:auto;margin:0 auto 2px;color:var(--gold);font-size:15px;border-radius:0}
+.price .val{color:#fff;font-size:19px}
+.price .lbl{color:#9fc3d1}
+.price+.price::before{background:repeating-linear-gradient(180deg,rgba(255,255,255,.4) 0 5px,transparent 5px 10px);width:2px}
+/* بحث: حبة بيضاء بإطار فيروزي وزر مرجاني دائري */
+.searchbar{border-radius:999px;border:2px solid var(--teal);padding:6px 8px 6px 6px;box-shadow:0 8px 20px rgba(13,90,115,.16)}
+.searchbar .go{border-radius:50%;background:var(--coral);width:48px;height:48px}
+.searchbar .mic{background:var(--teal-soft);border-radius:50%}
+/* بطاقة مرسى رملية بخطوط مائلة، لا بنفسجية */
+.ad{background:repeating-linear-gradient(-45deg,#fdf6e3 0 18px,#f7ecd2 18px 36px);color:var(--navy);border:2px solid var(--gold);border-radius:18px;box-shadow:none}
+html[data-theme="dark"] .ad{background:repeating-linear-gradient(-45deg,#0a3444 0 18px,#0d4055 18px 36px);color:#f2f7f5}
+.ad p{color:#46626e} html[data-theme="dark"] .ad p{color:#a9c4cd}
+.ad .tag{background:var(--navy);color:var(--gold);border:0;border-radius:6px;transform:rotate(-3deg)}
+.ad .cta{background:var(--navy);border-radius:10px 22px 10px 22px}
+/* أقسام: صفوف أفقية كلوحات مرسى، أيقونة بقبة، لا مربعات ملونة */
+.cats{grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;align-items:center;gap:10px;text-align:start;padding:12px 13px;min-height:72px;border-radius:14px;border-inline-start:5px solid var(--teal);box-shadow:0 4px 14px rgba(7,59,76,.08)}
+.cat .ic{width:46px;height:50px;flex:none;margin:0;border-radius:50% 50% 12px 12px}
+.cat span{font-size:14px}
+.cat::after{content:"‹";margin-inline-start:auto;font-size:22px;color:var(--teal);font-weight:800}
+/* هلق: قائمة صفوف كاملة بعرض الشاشة بشريط جانبي */
+.today{grid-template-columns:1fr;gap:10px}
+.tcard{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:14px;border-inline-start:6px solid var(--c)}
+.tcard::after{display:none}
+.tcard .ic{margin:0;flex:none;border-radius:50% 50% 12px 12px;width:48px;height:52px}
+/* عناوين أقسام بشريط موجة ذهبي */
+.sec-head h2{position:relative;padding-bottom:7px}
+.sec-head h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:54px;height:4px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,var(--teal) 10px 20px)}
+.sec-head button{color:var(--coral)}
+/* أزرار فعل مقصوصة الزاوية */
+.route-cta{border-radius:12px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.btn{border-radius:12px 24px 12px 24px}
+.chip{border-radius:12px}
+.chip.on{background:var(--teal);border-color:var(--teal)}
+/* بطاقات أماكن ونتائج: زوايا أخف وشريط جانبي */
+.place,.card{border-radius:16px}
+.place{border-inline-start:5px solid var(--teal)}
+.place .ic{border-radius:50% 50% 12px 12px}
+.match{border-radius:16px;border:2px solid var(--gold)}
+.match .when{border-radius:10px;background:var(--gold);color:var(--navy)}
+.pick{border-radius:16px}
+.emerg a{border-radius:12px;border-top:4px solid #d64541}
+/* تنقل سفلي: حبة بيضاء عائمة وزر بوصلة مركزي مرتفع */
+nav.bottom{background:var(--card);border-radius:999px;margin:0 12px 12px;width:calc(100% - 24px);max-width:456px;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 16px 36px rgba(7,59,76,.30);border:1.5px solid var(--line)}
+nav.bottom button{color:var(--muted)}
+nav.bottom button.active{color:var(--navy)}
+html[data-theme="dark"] nav.bottom button.active{color:#fff}
+nav.bottom button.active .ic{background:var(--teal-soft);margin:0 12px 2px}
+nav.bottom button.nav-center{position:relative;color:var(--coral)}
+nav.bottom button.nav-center .ic{width:54px;height:54px;margin:-26px auto 2px;border-radius:50%;background:linear-gradient(150deg,var(--coral),#c94f5e);color:#fff;border:4px solid var(--card);box-shadow:0 10px 22px rgba(201,79,94,.45)}
+nav.bottom button.nav-center.active{color:var(--coral)}
+nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--coral),#c94f5e);margin:-26px auto 2px}
+.demo-chip{border-radius:10px}
 </style>
 </head>
 <body>
@@ -241,54 +312,54 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <section class="block rise">
 <button class="searchbar" onclick="go('explore');setTimeout(function(){document.getElementById('q').focus()},90)">
 <span class="go"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-<span class="txt">ابحث عن فرن، دائرة، جامعة، حدث، صيدلية…</span>
+<span class="txt">دوّر على فرن، صيدلية، دائرة، موعد…</span>
 <span class="mic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#073B4C"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#073B4C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 </button>
 </section>
 
 <section class="block rise" aria-label="إعلان">
 <div class="ad">
-<span class="tag">خدمة اليوم</span>
-<h3>خدمات اللاذقية<br>بمكان واحد</h3>
+<span class="tag">مرسى الخدمات</span>
+<h3>كل خدمات<br>اللادقية بمرسى واحد</h3>
 <p>صيدليات وكازيات ومشافٍ وأفران حكومية ودوائر وجامعة وأحداث — تواصل واتجاهات، بلا حجز داخل التطبيق.</p>
-<button class="cta" onclick="openCat('all')">استكشف الخدمات ←</button>
+<button class="cta" onclick="openCat('all')">يلا، دوّر عخدمتك ‹</button>
 <svg class="art" width="122" height="100" viewBox="0 0 128 104" fill="none" aria-hidden="true"><circle cx="96" cy="26" r="17" fill="#F4C95D" opacity=".9"/><path d="M0 78c14-14 28-14 42 0s28 14 42 0 28-14 44-2v28H0Z" fill="#118AB2"/><path d="M0 90c14-12 28-12 42 0s28 12 42 0 28-12 44-2v16H0Z" fill="#0b6e8f"/><path d="M58 74 74 30l4 44Z" fill="#fff"/><path d="M74 30v44h26Z" fill="#F4E9D8"/><rect x="70" y="72" width="38" height="6" rx="3" fill="#073B4C"/></svg>
 </div>
 </section>
 
 <section class="block rise">
-<div class="sec-head"><h2>الأقسام</h2><button onclick="openCat('all')">الكل ←</button></div>
+<div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
 <div class="cats" id="homeCats"></div>
 </section>
 
 <section class="block rise">
-<div class="sec-head"><h2>اليوم باللادقية</h2><button onclick="openCat('all')">التفاصيل ←</button></div>
+<div class="sec-head"><h2>هلق باللادقية</h2><button onclick="openCat('all')">شوف الكل ‹</button></div>
 <div class="today">
-<button class="tcard" style="--soft:#e0f4ec;--c:#159a72" onclick="openCat('pharmacy')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="#159a72" stroke-width="3.4" stroke-linecap="round"/></svg></span><h4>صيدليات مناوبة</h4><p><span class="big">مناوبة اليوم</span><br><span id="pharmacyDutyNote">بانتظار نشرة النقابة — آخر فحص 16 كانون الأول</span></p></button>
-<button class="tcard" style="--soft:#fdeeda;--c:#dd8a1d" onclick="openCat('fuel')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="#dd8a1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="#dd8a1d"/></svg></span><h4>الكازيات والوقود</h4><p><span class="big">توفر اليوم</span><br>بانتظار بلاغات موثقة — أماكن تجريبية موسومة</p></button>
-<button class="tcard" style="--soft:#dff2f5;--c:#0e8aa8" onclick="openCat('sea')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.5" cy="5.5" r="2.8" fill="#F4C95D"/><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 18.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طقس البحر والموج</h4><p><span class="big" id="seaBig">جارٍ الجلب…</span><br><span id="seaNote">طقس حي من Open-Meteo</span></p></button>
-<button class="tcard" style="--soft:#fbe4e3;--c:#e0524d" onclick="go('accident')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#e0524d" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#e0524d" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طريق ومرور</h4><p><span class="big">بلّغ وحذّر</span><br>حادث أو ازدحام أو طريق مقطوع</p></button>
+<button class="tcard" style="--soft:#e0f4ec;--c:#159a72" onclick="openCat('pharmacy')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="#159a72" stroke-width="3.4" stroke-linecap="round"/></svg></span><h4>مين مناوب الليلة؟</h4><p><span class="big">مناوبة اليوم</span><br><span id="pharmacyDutyNote">بانتظار نشرة النقابة — آخر فحص 16 كانون الأول</span></p></button>
+<button class="tcard" style="--soft:#fdeeda;--c:#dd8a1d" onclick="openCat('fuel')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="#dd8a1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="#dd8a1d"/></svg></span><h4>وين في وقود؟</h4><p><span class="big">توفر اليوم</span><br>بانتظار بلاغات موثقة — أماكن تجريبية موسومة</p></button>
+<button class="tcard" style="--soft:#dff2f5;--c:#0e8aa8" onclick="openCat('sea')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.5" cy="5.5" r="2.8" fill="#F4C95D"/><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 18.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><h4>البحر شو أخبارو؟</h4><p><span class="big" id="seaBig">جارٍ الجلب…</span><br><span id="seaNote">طقس حي من Open-Meteo</span></p></button>
+<button class="tcard" style="--soft:#fbe4e3;--c:#e0524d" onclick="go('accident')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#e0524d" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#e0524d" stroke-width="2" stroke-linecap="round"/></svg></span><h4>الطريق سالك؟</h4><p><span class="big">بلّغ وحذّر</span><br>حادث أو ازدحام أو طريق مقطوع</p></button>
 </div>
 </section>
 
 <section class="block rise"><div class="stack" id="liveMatches"></div></section>
 
 <section class="block rise">
-<div class="sec-head"><h2>أحداث قادمة بالمحافظة</h2><button onclick="openCat('events')">كل الأحداث ←</button></div>
+<div class="sec-head"><h2>مواعيد جايي عالمحافظة</h2><button onclick="openCat('events')">كل المواعيد ‹</button></div>
 <div class="stack"><div id="liveEvents"></div></div>
 </section>
 
 <section class="block rise">
-<div class="sec-head"><h2>خدمات سريعة</h2><button onclick="openCat('all')">كل الخدمات ←</button></div>
+<div class="sec-head"><h2>على السريع</h2><button onclick="openCat('all')">كل الخدمات ‹</button></div>
 <div class="picks">
 <button class="pick" onclick="go('accident')"><span class="img" style="background:linear-gradient(135deg,#EF6F6C,#c94f5e)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><path d="M32 6 58 46H6Z" fill="#fff" opacity=".92"/><path d="M32 20v13" stroke="#c94f5e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="40" r="3" fill="#c94f5e"/></svg></span><span class="body"><h4>بلّغ عن حادث طريق</h4><p>ثبّت الدبوس وحذّر غيرك</p></span></button>
 <button class="pick" onclick="openCat('sea')"><span class="img" style="background:linear-gradient(135deg,#118AB2,#073B4C)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><circle cx="48" cy="13" r="8" fill="#F4C95D"/><path d="M0 36c8-8 16-8 24 0s16 8 24 0 12-6 16-3v19H0Z" fill="#0b6e8f"/></svg></span><span class="body"><h4>طقس البحر والموج</h4><p id="seaPick">طقس حي — جارٍ الجلب…</p></span></button>
 </div>
 </section>
 
-<section class="block rise"><div class="sec-head"><h2>حالة تحديث كل الأقسام</h2></div><div class="card" style="padding:15px"><div id="liveSections" class="stack"><p class="hint">جارٍ جلب حالة التحديث…</p></div><p class="note">كل قسم بمصدره وتاريخ فحصه وجدولة تحديثه. التجريبي موسوم ولا يُعرض كحقيقة.</p></div></section>
+<section class="block rise"><div class="sec-head"><h2>كل قسم، آخر تحديث إلو</h2></div><div class="card" style="padding:15px"><div id="liveSections" class="stack"><p class="hint">جارٍ جلب حالة التحديث…</p></div><p class="note">كل قسم بمصدره وتاريخ فحصه وجدولة تحديثه. التجريبي موسوم ولا يُعرض كحقيقة.</p></div></section>
 <section class="block rise" style="margin-bottom:8px">
-<div class="sec-head"><h2>أرقام هامة مؤكدة</h2><button onclick="openCat('emergency')">كلها ←</button></div>
+<div class="sec-head"><h2>أرقام بتنفعك — مؤكدة</h2><button onclick="openCat('emergency')">كلها ‹</button></div>
 <div class="emerg" id="homeEmerg"></div>
 <div class="note">اضغط الرقم للاتصال مباشرة. هذه الأرقام الخمسة مؤكدة، وما عداها من أماكن تجريبي موسوم بانتظار مصدر موثق.</div>
 </section>
@@ -296,8 +367,8 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <!-- EXPLORE -->
 <main class="view" id="view-explore">
-<div class="page-head"><h2>استكشف اللاذقية</h2><p>ابحث وفلتر حسب القسم. أقسام الأفران والدوائر والجامعة والأحداث بمصادر موسومة وبانتظار تحقق العناوين والأرقام، وبقية الأماكن <b>تجريبية موسومة</b>، عدا أرقام الطوارئ المؤكدة والأسعار الحية ومباراتي تشرين.</p></div>
-<section class="block"><input class="field" id="q" type="search" placeholder="ابحث: فرن، دائرة، جامعة، حدث، صيدلية…" aria-label="بحث" oninput="renderResults()"></section>
+<div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. أقسام الأفران والدوائر والجامعة والأحداث بمصادر موسومة وبانتظار تحقق العناوين والأرقام، وبقية الأماكن <b>تجريبية موسومة</b>، عدا أرقام الطوارئ المؤكدة والأسعار الحية ومباراتي تشرين.</p></div>
+<section class="block"><input class="field" id="q" type="search" placeholder="دوّر: فرن، صيدلية، دائرة، موعد…" aria-label="بحث" oninput="renderResults()"></section>
 <section class="block"><div class="chips" id="chips"></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
@@ -317,7 +388,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <!-- CONTRIBUTE -->
 <main class="view" id="view-contribute">
-<div class="page-head"><h2>ساهم وبلّغ</h2><p>بلاغك يساعد أهل اللاذقية. في النسخة الكاملة يمر كل بلاغ بمراجعة بشرية قبل النشر، وتكسب نقاط ثقة عند اعتماده.</p></div>
+<div class="page-head"><h2>خبّرنا شو شفت</h2><p>بلاغك يساعد أهل اللاذقية. في النسخة الكاملة يمر كل بلاغ بمراجعة بشرية قبل النشر، وتكسب نقاط ثقة عند اعتماده.</p></div>
 <section class="block"><span class="demo-chip">تجريبي — البلاغ لا يُرسل إلى أي جهة في هذه النسخة</span></section>
 <section class="block">
 <div class="card" style="padding:19px">
@@ -373,20 +444,20 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <!-- SAVED -->
 <main class="view" id="view-saved">
-<div class="page-head"><h2>المحفوظة</h2><p>أماكنك المفضلة محفوظة على هذا الجهاز وتُسترجع عند إعادة فتح النسخة التجريبية. في النسخة الكاملة تُزامَن مع حسابك وتعمل دون اتصال.</p></div>
+<div class="page-head"><h2>عندي — علّمتُن</h2><p>أماكنك المفضلة محفوظة على هذا الجهاز وتُسترجع عند إعادة فتح النسخة التجريبية. في النسخة الكاملة تُزامَن مع حسابك وتعمل دون اتصال.</p></div>
 <section class="block"><div class="stack" id="savedList"></div></section>
 </main>
 
 <!-- ALERTS -->
 <main class="view" id="view-alerts">
-<div class="page-head"><h2>التنبيهات</h2><p>تنبيهات تطلبها أنت فقط، بلا إعلانات مقنّعة. فعّل ما يفيدك وأوقف الباقي بضغطة.</p></div>
+<div class="page-head"><h2>نبّهني</h2><p>تنبيهات تطلبها أنت فقط، بلا إعلانات مقنّعة. فعّل ما يفيدك وأوقف الباقي بضغطة.</p></div>
 <section class="block"><span class="demo-chip">قائمة تجريبية — إعدادات التنبيهات والهدوء الليلي محفوظة على هذا الجهاز</span></section>
 <section class="block">
-<div class="sec-head"><h2 style="font-size:16px">آخر التنبيهات</h2><button onclick="demoNotify()">جرّب تنبيهاً منبثقاً</button></div>
+<div class="sec-head"><h2 style="font-size:16px">آخر ما وصلني</h2><button onclick="demoNotify()">جرّب تنبيهاً منبثقاً</button></div>
 <div class="card" style="padding:6px 17px"><div id="alertList"></div></div>
 </section>
 <section class="block">
-<div class="sec-head"><h2 style="font-size:16px">إعدادات التنبيهات</h2></div>
+<div class="sec-head"><h2 style="font-size:16px">شو بدك ننبّهك عنو؟</h2></div>
 <div class="card" style="padding:6px 17px" id="alertSettings"></div>
 </section>
 <section class="block">
@@ -407,11 +478,11 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <main class="view" id="view-account"><div id="accountBody"></div></main>
 
 <nav class="bottom" aria-label="التنقل الرئيسي">
-<button data-nav="home" class="active" onclick="go('home')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m4 11 8-7 8 7v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>الرئيسية</button>
-<button data-nav="explore" onclick="go('explore')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m9 4-5 2v14l5-2 6 2 5-2V4l-5 2-6-2ZM9 4v14M15 6v14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>استكشف</button>
-<button data-nav="contribute" onclick="go('contribute')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>ساهم</button>
-<button data-nav="saved" onclick="go('saved')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h12v18l-6-4.5L6 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>المحفوظة</button>
-<button data-nav="account" onclick="go('account')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4.5 21c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>حسابي</button>
+<button data-nav="home" class="active" onclick="go('home')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="m4 11 8-7 8 7v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>الشط</button>
+<button data-nav="explore" onclick="go('explore')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m9 4-5 2v14l5-2 6 2 5-2V4l-5 2-6-2ZM9 4v14M15 6v14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>دوّر</button>
+<button class="nav-center" data-nav="contribute" onclick="go('contribute')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>خبّرنا</button>
+<button data-nav="saved" onclick="go('saved')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h12v18l-6-4.5L6 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>عندي</button>
+<button data-nav="account" onclick="go('account')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4.5 21c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>أنا</button>
 </nav>
 </div>
 
@@ -426,16 +497,16 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <script>
 var CATS={
- pharmacy:{name:"صيدليات",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M12 4v16M4 12h16" stroke="COLOR" stroke-width="3.4" stroke-linecap="round"/>'},
- fuel:{name:"كازيات",soft:"#fdeeda",color:"#dd8a1d",grad:"linear-gradient(135deg,#e8a93d,#dd6b1d)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="COLOR"/>'},
- hospital:{name:"مشافٍ",soft:"#fbe4e3",color:"#e0524d",grad:"linear-gradient(135deg,#EF6F6C,#c94f5e)",icon:'<rect x="4" y="4" width="16" height="17" rx="2.5" stroke="COLOR" stroke-width="2"/><path d="M12 8v7M8.5 11.5h7" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/>'},
- emergency:{name:"أرقام هامة",soft:"#fde8e0",color:"#d64541",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
- transport:{name:"نقل ومرور",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
- bakery:{name:"أفران حكومية",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
- gov:{name:"دوائر حكومية",soft:"#e8ecf5",color:"#3d5a99",grad:"linear-gradient(135deg,#3d5a99,#073B4C)",icon:'<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M12 3 3 9h18Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
- university:{name:"جامعة اللاذقية",soft:"#e6f0e8",color:"#2e7d4f",grad:"linear-gradient(135deg,#2e7d4f,#0b6e8f)",icon:'<path d="m12 4 10 5-10 5L2 9Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
- events:{name:"أحداث قادمة",soft:"#f3e8f7",color:"#8e44ad",grad:"linear-gradient(135deg,#8e44ad,#5b2a86)",icon:'<rect x="3" y="5" width="18" height="16" rx="3" stroke="COLOR" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="COLOR" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="COLOR"/>'},
- sea:{name:"بحر",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<circle cx="17" cy="6" r="3" stroke="COLOR" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'}
+ pharmacy:{name:"دوا ومناوبة",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M12 4v16M4 12h16" stroke="COLOR" stroke-width="3.4" stroke-linecap="round"/>'},
+ fuel:{name:"بنزين ومازوت",soft:"#fdeeda",color:"#dd8a1d",grad:"linear-gradient(135deg,#e8a93d,#dd6b1d)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="COLOR"/>'},
+ hospital:{name:"إسعاف ومشافي",soft:"#fbe4e3",color:"#e0524d",grad:"linear-gradient(135deg,#EF6F6C,#c94f5e)",icon:'<rect x="4" y="4" width="16" height="17" rx="2.5" stroke="COLOR" stroke-width="2"/><path d="M12 8v7M8.5 11.5h7" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/>'},
+ emergency:{name:"أرقام بتنفعك",soft:"#fde8e0",color:"#d64541",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
+ transport:{name:"طريق وازدحام",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
+ bakery:{name:"خبز الفرن",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
+ gov:{name:"معاملات ودوائر",soft:"#e8ecf5",color:"#3d5a99",grad:"linear-gradient(135deg,#3d5a99,#073B4C)",icon:'<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M12 3 3 9h18Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
+ university:{name:"جامعتنا",soft:"#e6f0e8",color:"#2e7d4f",grad:"linear-gradient(135deg,#2e7d4f,#0b6e8f)",icon:'<path d="m12 4 10 5-10 5L2 9Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v6" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
+ events:{name:"مواعيد المحافظة",soft:"#f3e8f7",color:"#8e44ad",grad:"linear-gradient(135deg,#8e44ad,#5b2a86)",icon:'<rect x="3" y="5" width="18" height="16" rx="3" stroke="COLOR" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="COLOR" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="COLOR"/>'},
+ sea:{name:"البحر اليوم",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<circle cx="17" cy="6" r="3" stroke="COLOR" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'}
 };
 function catIcon(cat,size,color){if(!CATS[cat])cat="sea";return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none">'+CATS[cat].icon.split("COLOR").join(color||CATS[cat].color)+'</svg>';}
 
@@ -835,7 +906,7 @@ function renderAccount(){
  if(state.user){
   var u=state.user;
   $("accountBody").innerHTML=
-  '<div class="page-head"><h2>حسابي</h2><p>حساب تجريبي محفوظ محلياً على هذا الجهاز فقط — يُسترجع عند إعادة الفتح، ولا يُرسل إلى أي خادم.</p></div>'
+  '<div class="page-head"><h2>أنا وحسابي</h2><p>حساب تجريبي محفوظ محلياً على هذا الجهاز فقط — يُسترجع عند إعادة الفتح، ولا يُرسل إلى أي خادم.</p></div>'
   +'<section class="block"><div class="card" style="padding:20px;display:flex;gap:15px;align-items:center">'
   +'<span class="avatar">'+esc(u.name.charAt(0).toUpperCase())+'</span>'
   +'<span style="min-width:0"><h3 style="font-size:18px;line-height:1.5">'+esc(u.name)+'</h3>'
@@ -855,7 +926,7 @@ function renderAccount(){
   return;
  }
  $("accountBody").innerHTML=
- '<div class="page-head"><h2>حسابي</h2><p>تصفح كل شيء كزائر بلا حساب. الحساب يضيف مزامنة المفضلة والتنبيهات المخصصة ونقاط الثقة.</p></div>'
+ '<div class="page-head"><h2>أنا وحسابي</h2><p>تصفح كل شيء كزائر بلا حساب. الحساب يضيف مزامنة المفضلة والتنبيهات المخصصة ونقاط الثقة.</p></div>'
  +'<section class="block"><span class="demo-chip">إنشاء حساب تجريبي محلي — يُحفظ على هذا الجهاز فقط، بلا خادم</span></section>'
  +'<section class="block"><div class="card" style="padding:20px">'
  +'<button class="google-btn" onclick="googleDemo()">'
@@ -980,7 +1051,7 @@ function submitAccident(){
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.4";
+ var CONTENT_VERSION="2026-12-16.5";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
