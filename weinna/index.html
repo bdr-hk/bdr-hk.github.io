@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073B4C">
-<meta name="description" content="وينّا باللادقية؟ تطبيق اللاذقية الخدمي: أسعار حية، أرقام هامة، صيدليات وكازيات ومشافٍ وأفران وخبز وتبرع دم ومفقودات وأسواق ومياه وكهرباء وأحداث وبلاغات.">
+<meta name="description" content="وينّا باللادقية؟ تطبيق اللاذقية الخدمي: أسعار حية، أرقام هامة، صيدليات وكازيات ومشافٍ وأفران وخبز ومفقودات وأسواق ومياه وكهرباء وأحداث وبلاغات.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
@@ -274,6 +274,48 @@ nav.bottom button.nav-center .ic{width:54px;height:54px;margin:-26px auto 2px;bo
 nav.bottom button.nav-center.active{color:var(--coral)}
 nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--coral),#c94f5e);margin:-26px auto 2px}
 .demo-chip{border-radius:10px}
+
+/* فرز وتنسيق وأزرار وتبويبات أرتب */
+.block{padding:0 16px;margin:16px 0}
+.sec-head{margin-bottom:10px}.sec-head h2{font-size:18px}
+.sec-head button{min-height:40px;padding:6px 10px;border-radius:12px;font-weight:800}
+.sec-head button:active{background:var(--teal-soft)}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.985)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(17,138,178,.45);outline-offset:2px}
+.btn,.route-cta,.cta{min-height:52px;font-size:15px;font-weight:800;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover,.route-cta:hover,.cta:hover{filter:brightness(1.05)}
+.cat{min-height:66px;padding:11px 12px;transition:transform .15s,box-shadow .15s}
+.cat:hover{box-shadow:0 8px 20px rgba(7,59,76,.14)}
+.cat .ic{width:44px;height:48px}
+.cat span{font-size:13.5px;font-weight:800;line-height:1.45}
+.group-head{display:flex;align-items:center;gap:9px;margin:18px 2px 10px}
+.group-head:first-child{margin-top:2px}
+.group-head .gh-ic{width:34px;height:34px;border-radius:50% 50% 11px 11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;background:var(--teal-soft)}
+.group-head h3{font-size:15.5px;font-weight:800}
+.group-head p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.group-head::after{content:"";flex:1;height:2px;border-radius:99px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);opacity:.7}
+.group-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
+.group-tabs button{min-height:52px;border-radius:13px;font-size:12px;font-weight:800;color:var(--muted);padding:6px 2px;line-height:1.45;transition:all .18s;background:transparent;border:0;font-family:inherit}
+.group-tabs button .gt-ic{display:block;font-size:17px;margin-bottom:1px}
+.group-tabs button.on{background:linear-gradient(150deg,var(--navy),#0d6e8f);color:#fff;box-shadow:0 6px 16px rgba(7,59,76,.28)}
+html[data-theme="dark"] .group-tabs button.on{background:linear-gradient(150deg,#0d6e8f,var(--teal))}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;font-size:13px}
+.sortbar{display:flex;align-items:center;gap:9px;margin-top:4px;font-size:13px;font-weight:800;color:var(--muted)}
+.sortsel{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-weight:800;padding:8px 12px}
+.sortcount{font-size:12px;white-space:nowrap}
+.place{padding:14px;gap:12px;transition:transform .15s,box-shadow .15s}
+.place:hover{box-shadow:0 10px 24px rgba(7,59,76,.14)}
+.tcard{padding:15px 16px;min-height:76px}
+.pick .img{height:80px}
+nav.bottom button{min-height:56px;font-size:11.5px;border-radius:18px}
+nav.bottom button.active{font-weight:900}
+nav.bottom button.active .ic{box-shadow:inset 0 0 0 1.5px rgba(17,138,178,.35)}
+.act{min-height:72px;border-radius:16px}
+.field{min-height:52px;border-radius:16px}
+@media(max-width:380px){.group-tabs button{font-size:11px}.cats{gap:8px}.cat span{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -321,7 +363,7 @@ nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--
 <div class="ad">
 <span class="tag">مرسى الخدمات</span>
 <h3>كل خدمات<br>اللادقية بمرسى واحد</h3>
-<p>صيدليات وكازيات ومشافٍ وخبز ودم ومفقودات وأسواق وأحداث — تواصل واتجاهات، بلا حجز داخل التطبيق.</p>
+<p>صيدليات وكازيات ومشافٍ وخبز ومفقودات وأسواق وأحداث — تواصل واتجاهات، بلا حجز داخل التطبيق.</p>
 <button class="cta" onclick="openCat('all')">يلا، دوّر عخدمتك ‹</button>
 <svg class="art" width="122" height="100" viewBox="0 0 128 104" fill="none" aria-hidden="true"><circle cx="96" cy="26" r="17" fill="#F4C95D" opacity=".9"/><path d="M0 78c14-14 28-14 42 0s28 14 42 0 28-14 44-2v28H0Z" fill="#118AB2"/><path d="M0 90c14-12 28-12 42 0s28 12 42 0 28-12 44-2v16H0Z" fill="#0b6e8f"/><path d="M58 74 74 30l4 44Z" fill="#fff"/><path d="M74 30v44h26Z" fill="#F4E9D8"/><rect x="70" y="72" width="38" height="6" rx="3" fill="#073B4C"/></svg>
 </div>
@@ -329,7 +371,7 @@ nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--
 
 <section class="block rise">
 <div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
-<div class="cats" id="homeCats"></div>
+<div id="homeCats"></div>
 </section>
 
 <section class="block rise">
@@ -354,7 +396,7 @@ nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--
 <div class="picks">
 <button class="pick" onclick="go('accident')"><span class="img" style="background:linear-gradient(135deg,#EF6F6C,#c94f5e)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><path d="M32 6 58 46H6Z" fill="#fff" opacity=".92"/><path d="M32 20v13" stroke="#c94f5e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="40" r="3" fill="#c94f5e"/></svg></span><span class="body"><h4>بلّغ عن حادث طريق</h4><p>ثبّت الدبوس وحذّر غيرك</p></span></button>
 <button class="pick" onclick="openCat('sea')"><span class="img" style="background:linear-gradient(135deg,#118AB2,#073B4C)"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><circle cx="48" cy="13" r="8" fill="#F4C95D"/><path d="M0 36c8-8 16-8 24 0s16 8 24 0 12-6 16-3v19H0Z" fill="#0b6e8f"/></svg></span><span class="body"><h4>طقس البحر والموج</h4><p id="seaPick">طقس حي — جارٍ الجلب…</p></span></button>
-<button class="pick" onclick="openCat('blood')"><span class="img" style="background:linear-gradient(135deg,#d64541,#8e2f46)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="body"><h4>تبرّع دم عاجل</h4><p>نداءات موثقة بمراجعة قبل النشر</p></span></button>
+<button class="pick" onclick="openCat('bakery')"><span class="img" style="background:linear-gradient(135deg,#e8a93d,#b96a1b)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none"><path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span class="body"><h4>خبز الفرن</h4><p>أفران حكومية بمصادر موسومة</p></span></button>
 <button class="pick" onclick="openCat('lost')"><span class="img" style="background:linear-gradient(135deg,#e8a93d,#b96a1b)"><svg width="52" height="52" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="#fff" stroke-width="2"/><path d="m20 20-4-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="body"><h4>ضاع ولقينا</h4><p>مفقودات ولقيات بمراجعة وصلاحية</p></span></button>
 </div>
 </section>
@@ -369,9 +411,11 @@ nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--
 
 <!-- EXPLORE -->
 <main class="view" id="view-explore">
-<div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. قسم الأفران والأحداث بمصادر موسومة وبانتظار تحقق العناوين والأرقام، وأقسام الدم والمفقودات والأسواق والمياه والكهرباء والشكاوى إرشادية بانتظار مصادرها الموثقة، وبقية الأماكن <b>تجريبية موسومة</b>، عدا أرقام الطوارئ المؤكدة والأسعار الحية ومباراتي تشرين.</p></div>
+<div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. قسم الأفران والأحداث بمصادر موسومة وبانتظار تحقق العناوين والأرقام، وأقسام المفقودات والأسواق والمياه والكهرباء إرشادية بانتظار مصادرها الموثقة، وبقية الأماكن <b>تجريبية موسومة</b>، عدا أرقام الطوارئ المؤكدة والأسعار الحية ومباراتي تشرين.</p></div>
 <section class="block"><input class="field" id="q" type="search" placeholder="دوّر: فرن، صيدلية، كازية، موعد…" aria-label="بحث" oninput="renderResults()"></section>
-<section class="block"><div class="chips" id="chips"></div></section>
+<section class="block"><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></section>
+<section class="block"><div class="chips" id="chips"></div>
+<div class="sortbar"><span>رتّب:</span><select id="sortSel" class="sortsel" onchange="setSort(this.value)" aria-label="ترتيب النتائج"><option value="smart">الأهم هلق</option><option value="near">الأقرب</option><option value="open">المفتوح أولاً</option><option value="fresh">الأحدث تحديثاً</option></select><span class="sortcount" id="resultCount"></span></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
 <h3 style="font-size:16px;margin-bottom:6px">أرقام هامة مؤكدة — اتصال مباشر</h3>
@@ -401,9 +445,7 @@ nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--
 <option value="closed">مكان مغلق أو تغيّر دوامه</option>
 <option value="new">اقتراح مكان جديد</option>
 <option value="lost">مفقودات / لقيات</option>
-<option value="blood">نداء تبرع دم (للمراجعة والتحقق)</option>
 <option value="utility">انقطاع مياه / كهرباء</option>
-<option value="municipality">شكوى بلدية (حفرة، إنارة، نظافة)</option>
 <option value="market">سعر سوق اليوم</option>
 </select>
 <label class="lbl" for="repPlace">المكان</label>
@@ -511,13 +553,19 @@ var CATS={
  transport:{name:"طريق ومواقف",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
  bakery:{name:"خبز الفرن",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
  events:{name:"مواعيد المحافظة",soft:"#f3e8f7",color:"#8e44ad",grad:"linear-gradient(135deg,#8e44ad,#5b2a86)",icon:'<rect x="3" y="5" width="18" height="16" rx="3" stroke="COLOR" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="COLOR" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="COLOR"/>'},
- blood:{name:"تبرّع دم عاجل",soft:"#fbe4e3",color:"#c23b37",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
  lost:{name:"ضاع ولقينا",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<circle cx="11" cy="11" r="6.5" stroke="COLOR" stroke-width="2"/><path d="m20 20-4-4M11 8v3l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
  market:{name:"أسعار السوق",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M4 20V9M10 20V5M16 20v-8M22 20H2" stroke="COLOR" stroke-width="2.2" stroke-linecap="round"/>'},
  utilities:{name:"مي وكهربا",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<path d="M13 2 5 13h5l-1 9 8-11h-5Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
- municipality:{name:"شكوى بلدية",soft:"#e8ecf5",color:"#3d5a99",grad:"linear-gradient(135deg,#3d5a99,#073B4C)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h9l-2.5 4L16 11H7" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M3 21h18" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
  sea:{name:"البحر اليوم",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<circle cx="17" cy="6" r="3" stroke="COLOR" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'}
 };
+
+var GROUPS=[
+ {id:"all",name:"الكل",ic:"🌊",desc:"كل الخدمات",cats:["pharmacy","fuel","hospital","bakery","lost","market","utilities","events","emergency","transport","sea"]},
+ {id:"now",name:"هلق",ic:"⚡",desc:"عاجل واليوم",cats:["pharmacy","fuel","hospital","emergency"]},
+ {id:"daily",name:"يومي",ic:"🧺",desc:"خدمات كل يوم",cats:["bakery","market","utilities","lost"]},
+ {id:"road",name:"طريق وبحر",ic:"🧭",desc:"تنقل وطقس",cats:["transport","sea"]},
+ {id:"dates",name:"مواعيد",ic:"📅",desc:"أحداث وأرقام",cats:["events","emergency"]}];
+function groupById(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return GROUPS[0];}
 function catIcon(cat,size,color){if(!CATS[cat])cat="sea";return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none">'+CATS[cat].icon.split("COLOR").join(color||CATS[cat].color)+'</svg>';}
 
 var PLACES=[
@@ -553,18 +601,15 @@ var PLACES=[
 {id:"ev6",cat:"events",name:"مهرجان اللاذقية المسرحي الأول",area:"دار الثقافة، اللاذقية",dist:"—",status:"الثلاثاء 22 كانون الأول 2026",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"الثلاثاء 22 كانون الأول 2026",desc:"مهرجان مسرحي في دار الثقافة.",src:"روزنامة وزارة الثقافة السورية",car:"—",walk:"—",km:"—"},
 {id:"ev7",cat:"events",name:"عيد الميلاد — عطلة رسمية",area:"محافظة اللاذقية",dist:"—",status:"الجمعة 25 كانون الأول 2026",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"الجمعة 25 كانون الأول 2026",desc:"عطلة رسمية. برامج الاحتفالات تُعلن من الكنائس والجهات المنظمة.",src:"تقويم العطل الرسمية",car:"—",walk:"—",km:"—"},
 {id:"ev8",cat:"events",name:"رأس السنة الميلادية — عطلة رسمية",area:"محافظة اللاذقية",dist:"—",status:"الجمعة 1 كانون الثاني 2027",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"الجمعة 1 كانون الثاني 2027",desc:"عطلة رسمية.",src:"تقويم العطل الرسمية",car:"—",walk:"—",km:"—"},
-{id:"bl1",cat:"blood",name:"نداء تبرع دم — بمراجعة قبل النشر",area:"اللاذقية",dist:"—",status:"لا نداء منشور الآن",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"عند ورود نداء موثق من مشفى/بنك دم",desc:"قسم جاهز لنداءات التبرع العاجلة بعد مراجعة بشرية والتحقق من المشفى وزمرة الدم والمكان، حتى لا تنتشر نداءات قديمة أو خاطئة. لا رقم ولا نداء مخترع هنا.",src:"مراجعة بشرية + مصدر مشفى/بنك دم موثق",car:"—",walk:"—",km:"—"},
-{id:"bl2",cat:"blood",name:"كيف تتبرع بأمان؟",area:"إرشاد عام",dist:"—",status:"إرشاد",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"—",desc:"تبرع فقط في بنك دم/مشفى معتمد، واحمل هويتك، ولا تدفع أي مبلغ مقابل التبرع. التطبيق ينشر النداء الموثق فقط ولا يجمع بيانات صحية.",src:"إرشاد سلامة عام",car:"—",walk:"—",km:"—"},
 {id:"lo1",cat:"lost",name:"ضاع منك شي؟ انشر بلاغ",area:"اللاذقية",dist:"—",status:"بلاغات بمراجعة",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"بلاغ صالح 14 يوماً ثم ينتهي",desc:"مفقودات ولقيات: وثائق ومفاتيح وحقائب وحيوانات، بوصف ومكان تقريبي دون نشر رقمك علناً. كل بلاغ يمر بمراجعة وينتهي تلقائياً حتى لا تبقى بلاغات قديمة.",src:"بلاغات مستخدمين مراجعة (قيد البناء)",car:"—",walk:"—",km:"—"},
 {id:"lo2",cat:"lost",name:"لقيت شي مو إلك؟",area:"اللاذقية",dist:"—",status:"إرشاد أمان",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"—",desc:"لا تنشر صورة وثيقة كاملة ولا رقمها. صف الشيء ومكان العثور التقريبي، وسلّم الوثائق لأقرب مخفر/جهة رسمية إن أمكن.",src:"إرشاد سلامة عام",car:"—",walk:"—",km:"—"},
 {id:"mk1",cat:"market",name:"أسعار السوق اليومية",area:"أسواق اللاذقية",dist:"—",status:"بانتظار مصدر أسعار موثق",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"تحديث صباحي عند توفر المصدر",desc:"خضار وفواكه ومواد أساسية بسعر وتاريخ ومصدر واضح. لا أسعار منشورة هنا قبل مصدر يومي موثق، حتى لا نعرض رقماً قديماً كأنه اليوم.",src:"مصدر سوق/نشرة أسعار موثقة (مطلوب)",car:"—",walk:"—",km:"—"},
 {id:"ut1",cat:"utilities",name:"مياه وكهرباء — انقطاع وعودة",area:"أحياء اللاذقية",dist:"—",status:"بانتظار مصدر رسمي",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"عند ورود إعلان رسمي",desc:"تنبيهات انقطاع وعودة المياه والكهرباء حسب الحي، من إعلانات الجهات الرسمية فقط مع وقت البدء والانتهاء المتوقع. لا جداول مخترعة.",src:"إعلانات رسمية موثقة (مطلوبة)",car:"—",walk:"—",km:"—"},
-{id:"mu1",cat:"municipality",name:"شكوى بلدية — كيف وأين؟",area:"مدينة اللاذقية",dist:"—",status:"إرشاد رسمي بانتظار الرابط",st:"info",updated:"16 كانون الأول 2026",phone:null,hours:"—",desc:"حفرة، إنارة، نظافة، رصيف: صوّر المكان وثبّت موقعه واكتب وصفاً قصيراً، ثم قدّم عبر القناة الرسمية للبلدية عند تأكيد رابطها ورقمها. التطبيق يرشدك ولا يدّعي تقديم الشكوى عنك.",src:"قناة بلدية رسمية (تحقق قيد الانتظار)",car:"—",walk:"—",km:"—"},
 
 
 ];
 var EMERG=[["110","إسعاف"],["112","شرطة النجدة"],["113","إطفاء ودفاع مدني"],["115","مرور"],["119","تموين"]];
-var state={cat:"all",favs:{},user:null,place:null,mode:"car",reportState:"يوجد وقود",points:0,theme:null,quietFrom:"23:00",quietTo:"07:00",
+var state={cat:"all",group:"all",sort:"smart",favs:{},user:null,place:null,mode:"car",reportState:"يوجد وقود",points:0,theme:null,quietFrom:"23:00",quietTo:"07:00",
  alerts:{pharmacy:true,fuel:true,price:false,sea:true,tishreen:true,events:false}};
 var ALERT_TYPES=[
 ["pharmacy","صيدلية مناوبة قريبة","مساءً، حسب حيّك المفضل"],
@@ -654,9 +699,13 @@ if(state.theme){document.documentElement.setAttribute("data-theme",state.theme);
 else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}
 
 function renderHome(){
- var order=["pharmacy","fuel","hospital","bakery","blood","lost","market","utilities","municipality","events","emergency","transport","sea"],html="";
- order.forEach(function(c){
-  html+='<button class="cat" onclick="openCat(\''+c+'\')"><span class="ic" style="background:'+CATS[c].soft+'">'+catIcon(c,27)+'</span><span>'+CATS[c].name+'</span></button>';
+ var defs=[GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]],html="";
+ defs.forEach(function(g){
+  html+='<div class="group-head"><span class="gh-ic">'+g.ic+'</span><span><h3>'+g.name+'</h3><p>'+g.desc+'</p></span></div><div class="cats">';
+  g.cats.forEach(function(c){
+   html+='<button class="cat" onclick="openCat(\''+c+'\')"><span class="ic" style="background:'+CATS[c].soft+'">'+catIcon(c,26)+'</span><span>'+CATS[c].name+'</span></button>';
+  });
+  html+='</div>';
  });
  $("homeCats").innerHTML=html;
  var eh="";
@@ -669,33 +718,52 @@ function renderHome(){
  $("emergList").innerHTML=el;
 }
 function renderChips(){
- var order=["all","pharmacy","fuel","hospital","bakery","blood","lost","market","utilities","municipality","events","emergency","transport","sea"],html="";
- order.forEach(function(c){
-  var name=c==="all"?"الكل":CATS[c].name;
-  html+='<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+name+'</button>';
+ var gt="";
+ GROUPS.forEach(function(g){
+  gt+='<button role="tab" aria-selected="'+(state.group===g.id)+'" class="'+(state.group===g.id?"on":"")+'" onclick="setGroup(\''+g.id+'\')"><span class="gt-ic">'+g.ic+'</span>'+g.name+'</button>';
+ });
+ $("groupTabs").innerHTML=gt;
+ var cats=groupById(state.group).cats,html="";
+ html+='<button class="chip'+(state.cat==="all"?" on":"")+'" onclick="setCat(\'all\')">كل هالمجموعة</button>';
+ cats.forEach(function(c){
+  html+='<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+CATS[c].name+'</button>';
  });
  $("chips").innerHTML=html;
 }
+function setGroup(g){state.group=g;state.cat="all";renderChips();renderResults();}
+function setSort(v){state.sort=v;renderResults();}
 function setCat(c){state.cat=c;renderChips();renderResults();}
-function openCat(c){state.cat=c;renderChips();renderResults();go("explore");}
+function openCat(c){state.cat=c;state.group="all";for(var i=1;i<GROUPS.length;i++){if(GROUPS[i].cats.indexOf(c)>-1){state.group=GROUPS[i].id;break;}}renderChips();renderResults();go("explore");}
 function placeCard(p){
  return '<button class="place" onclick="openPlace(\''+p.id+'\')">'
  +'<span class="ic" style="background:'+CATS[p.cat].soft+'">'+catIcon(p.cat,27)+'</span>'
  +'<span style="flex:1;min-width:0"><h4>'+esc(p.name)+'</h4><p>'+esc(p.area)+' · '+(p.src?"مصدر موسوم":"بيانات تجريبية")+'</p><p>آخر تحديث: '+esc(p.updated)+'</p></span>'
  +'<span class="meta"><span class="dist">'+esc(p.dist)+'</span><br><span class="status st-'+p.st+'">'+esc(p.status)+'</span></span></button>';
 }
+function distNum(p){var n=parseFloat(String(p.dist||"").replace(/[^0-9.]/g,""));return isNaN(n)?999:n;}
 function renderResults(){
  var q=($("q").value||"").trim();
- $("emergBlock").style.display=(state.cat==="emergency"||state.cat==="all")?"block":"none";
+ var gcats=groupById(state.group).cats;
+ $("emergBlock").style.display=(state.cat==="emergency"||(state.cat==="all"&&gcats.indexOf("emergency")>-1))?"block":"none";
  var list=PLACES.filter(function(p){
+  if(gcats.indexOf(p.cat)===-1)return false;
   if(state.cat!=="all"&&state.cat!=="emergency"&&p.cat!==state.cat)return false;
   if(state.cat==="emergency")return false;
   if(q&&(p.name+" "+p.area+" "+CATS[p.cat].name).indexOf(q)===-1)return false;
   return true;
  });
- if(state.cat==="emergency"){$("results").innerHTML='<div class="empty"><span class="big-ic">☎️</span>الأرقام المؤكدة أعلاه. أرقام أخرى (مياه، كهرباء، بلدية) لا تُعرض قبل تحقق مباشر منها.</div>';return;}
+ var prio={pharmacy:0,fuel:1,hospital:2,emergency:3,bakery:4,utilities:5,market:6,transport:7,sea:8,events:9,lost:10};
+ var stScore={open:0,warn:1,info:2,closed:3};
+ list.sort(function(a,b){
+  if(state.sort==="near")return distNum(a)-distNum(b);
+  if(state.sort==="open")return (stScore[a.st]-stScore[b.st])||(distNum(a)-distNum(b));
+  if(state.sort==="fresh")return String(b.updated).localeCompare(String(a.updated),"ar");
+  return ((stScore[a.st]-stScore[b.st])*10)+((prio[a.cat]||9)-(prio[b.cat]||9))+(distNum(a)-distNum(b))/10;
+ });
+ var rc=$("resultCount");if(rc)rc.textContent=list.length?list.length+" نتيجة":"";
+ if(state.cat==="emergency"){$("results").innerHTML='<div class="empty"><span class="big-ic">☎️</span>الأرقام المؤكدة أعلاه. أرقام أخرى (مياه، كهرباء) لا تُعرض قبل تحقق مباشر منها.</div>';return;}
  $("results").innerHTML=list.length?list.map(placeCard).join("")
-  :'<div class="empty"><span class="big-ic">🌊</span>لا نتائج تجريبية مطابقة لبحثك.<br>جرّب كلمة أخرى أو قسماً آخر.</div>';
+  :'<div class="empty"><span class="big-ic">🌊</span>لا نتائج مطابقة لبحثك بهالمجموعة.<br>جرّب كلمة أخرى أو بدّل التبويب فوق.</div>';
 }
 
 function openPlace(id){
