@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073B4C">
-<meta name="description" content="وينّا بسوريا؟ أسعار وطنية حية وطقس وأذان، وخدمات حكومية وصحية وخدمية حسب محافظتك: دمشق وحلب وحماة وحمص واللاذقية وطرطوس وإدلب وكل سوريا.">
+<meta name="description" content="وينّا بسوريا؟ أسعار وطنية حية وطقس وأذان، وخدمات حكومية وصحية وخدمية حسب محافظتك: دمشق وريف دمشق وحلب وحماة وحمص واللاذقية وطرطوس وإدلب.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
@@ -912,6 +912,59 @@ body.gov-syria #homeCatsWrap,body.gov-syria #userPlacesWrap{display:none}
 .prov-card .st{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;background:#e0f4ec;color:#0e8a6d}
 .prov-card .st.wait{background:#fdf0dc;color:#b96a1b}
 @media(max-width:380px){.syria-actions{grid-template-columns:1fr}}
+
+/* ===== ثيمات المحافظات الرئيسية الثماني 2026-12-17.19 ===== */
+body{transition:background .7s ease}
+.app,.card,.prov-bar,.prov-chip,.prov-card,.cat,.place,.duty-card,.prayer-card,nav.bottom,.icon-btn,.city,.logo-mark{transition:background-color .6s ease,border-color .6s ease,color .6s ease,box-shadow .6s ease}
+.waves svg path{transition:fill .7s ease}
+body[data-gov="latakia"]{--navy:#073B4C;--navy2:#0d5a73;--teal:#118AB2;--teal-soft:#dff2f5;--sand:#F4E9D8;--coral:#EF6F6C;--bg:#f4efe2;--line:#eadfc9;--nav-bg:#073B4C;--wave1:#bfe0ea;--wave2:#8fc9da;--hero1:#0d5a73;--hero2:#118AB2;--hero-accent:#EF6F6C}
+body[data-gov="tartus"]{--navy:#064e4a;--navy2:#0a6b63;--teal:#12a594;--teal-soft:#dcf3ee;--sand:#f6ecd7;--coral:#e8836b;--bg:#f3efe1;--line:#e6dcc2;--nav-bg:#064e4a;--wave1:#bfe6dd;--wave2:#8fd2c4;--hero1:#0a6b63;--hero2:#12a594;--hero-accent:#e8b34b}
+body[data-gov="damascus"]{--navy:#2e4a34;--navy2:#3f6349;--teal:#5b8c5a;--teal-soft:#e7f0e2;--sand:#f7f1de;--coral:#c9a24b;--bg:#f8f3e4;--line:#e9dfc4;--nav-bg:#2e4a34;--wave1:#e3ecd4;--wave2:#cfe0bd;--hero1:#3f6349;--hero2:#7ba05b;--hero-accent:#f2e3b3}
+body[data-gov="rifdimashq"]{--navy:#33512e;--navy2:#456b3a;--teal:#6da34a;--teal-soft:#e9f3dc;--sand:#f8f0da;--coral:#d98a3d;--bg:#f6f3e2;--line:#e3dcba;--nav-bg:#33512e;--wave1:#e2efc9;--wave2:#c6dfa4;--hero1:#456b3a;--hero2:#7fb35a;--hero-accent:#f0b45a}
+body[data-gov="aleppo"]{--navy:#5a3d22;--navy2:#7a5327;--teal:#b07d3c;--teal-soft:#f5ead6;--sand:#f8efdb;--coral:#b45f36;--bg:#f8f1df;--line:#ecdcba;--nav-bg:#5a3d22;--wave1:#f0e2c4;--wave2:#e4cd9c;--hero1:#7a5327;--hero2:#b07d3c;--hero-accent:#e8c87a}
+body[data-gov="hama"]{--navy:#274d33;--navy2:#35663f;--teal:#4c9a5b;--teal-soft:#e2f2e2;--sand:#f3ecd8;--coral:#a9743f;--bg:#f2f3e4;--line:#dde5c4;--nav-bg:#274d33;--wave1:#d7ecd2;--wave2:#b5dbb0;--hero1:#35663f;--hero2:#5da86b;--hero-accent:#c9a86a}
+body[data-gov="homs"]{--navy:#3a3630;--navy2:#544c40;--teal:#a97e2f;--teal-soft:#f3ecd9;--sand:#f5efe0;--coral:#c07a2e;--bg:#f6f1e6;--line:#e7dcc2;--nav-bg:#3a3630;--wave1:#ece1c8;--wave2:#dcc99e;--hero1:#544c40;--hero2:#8a6d3b;--hero-accent:#e8b34b}
+body[data-gov="idlib"]{--navy:#3d4a22;--navy2:#55652e;--teal:#7d9b3a;--teal-soft:#eef3da;--sand:#f7efd8;--coral:#c2a13d;--bg:#f7f3e0;--line:#e6dfba;--nav-bg:#3d4a22;--wave1:#e8efc9;--wave2:#d3e0a2;--hero1:#55652e;--hero2:#8fa845;--hero-accent:#e6d27a}
+body[data-gov="syria"]{--hero1:#073B4C;--hero2:#118AB2;--hero-accent:#F4C95D;--wave1:#bfe0ea;--wave2:#8fc9da}
+html[data-theme="dark"] body[data-gov]{--bg:#0a1f28;--card:#102e3a;--ink:#f2f7f5;--muted:#b6c9cf;--line:#1e4552;--sand:#173c49;--teal-soft:#123847}
+body[data-gov] .waves svg.w1 path{fill:var(--wave1)}
+body[data-gov] .waves svg.w2 path{fill:var(--wave2)}
+#view-home.active{display:flex;flex-direction:column}
+#view-home>header{order:1}#view-home>.head-clock{order:2}#view-home>.prov-bar{order:3}#view-home>.prov-hero{order:4}
+#view-home>.syria-home{order:5}#view-home>#secSearch{order:6}
+.prov-hero{margin:12px 16px 0;border-radius:24px;overflow:hidden;position:relative;color:#fff;background:linear-gradient(125deg,var(--hero1,#073B4C),var(--hero2,#118AB2));box-shadow:0 14px 30px rgba(7,59,76,.28);min-height:118px;display:flex;align-items:stretch;transition:background .7s ease}
+.prov-hero .ph-txt{padding:16px 17px;position:relative;z-index:2;flex:1;min-width:0}
+.prov-hero .ph-tag{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.02em;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:3px 10px;border-radius:999px}
+.prov-hero h2{font-size:21px;font-weight:900;margin-top:8px;line-height:1.4}
+.prov-hero p{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.92);margin-top:3px;max-width:270px}
+.prov-hero .ph-art{flex:none;width:132px;position:relative;overflow:hidden}
+.prov-hero .ph-art svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:380px){.prov-hero .ph-art{width:104px}.prov-hero p{max-width:200px}}
+.prov-sweep{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 30%,var(--hero2,#118AB2) 50%,transparent 72%);transform:translateX(110%)}
+.prov-sweep.go{animation:provSweep .72s ease both}
+@keyframes provSweep{0%{opacity:0;transform:translateX(110%)}25%{opacity:.55}100%{opacity:0;transform:translateX(-110%)}}
+.app.prov-switching #view-home{animation:provIn .55s cubic-bezier(.2,.8,.25,1) both}
+@keyframes provIn{from{opacity:.25;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+.prov-chip .pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:1px;background:var(--pc,#118AB2)}
+.prov-chip.on{background:linear-gradient(135deg,var(--pc,#118AB2),var(--navy));border-color:transparent;color:#fff}
+.prov-card{position:relative;overflow:hidden;padding:0;text-align:start}
+.prov-card .pc-art{height:64px;position:relative;overflow:hidden;background:linear-gradient(125deg,var(--pc1),var(--pc2))}
+.prov-card .pc-art svg{position:absolute;inset:0;width:100%;height:100%}
+.prov-card .pc-body{display:block;padding:11px 13px 13px}
+.prov-opt{position:relative;overflow:hidden}
+.prov-opt .pc-art{height:44px;border-radius:11px;position:relative;overflow:hidden;margin-bottom:9px;background:linear-gradient(125deg,var(--pc1),var(--pc2))}
+.prov-opt .pc-art svg{position:absolute;inset:0;width:100%;height:100%}
+.prov-opt.on{border-color:var(--pc2,#118AB2);box-shadow:0 0 0 2px var(--pc2,#118AB2)}
+.art-drift{animation:artDrift 5s ease-in-out infinite alternate}
+@keyframes artDrift{from{transform:translateX(0)}to{transform:translateX(-7px)}}
+.art-spin{transform-origin:center;animation:artSpin 26s linear infinite}
+@keyframes artSpin{to{transform:rotate(360deg)}}
+.art-bob{animation:artBob 3.4s ease-in-out infinite alternate}
+@keyframes artBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.prov-sweep.go,.app.prov-switching #view-home,.art-drift,.art-spin,.art-bob{animation:none}}
+body[data-gov]{background:linear-gradient(180deg,var(--navy) 0,var(--hero1) 34%,var(--wave1) 100%)}
+html[data-theme="dark"] body[data-gov]{background:linear-gradient(180deg,#02161f,var(--navy) 60%,var(--hero1))}
+body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),var(--hero1) 55%,var(--hero2));border-bottom-color:var(--hero-accent);transition:background .7s ease,border-color .7s ease}
 </style>
 </head>
 <body>
@@ -940,23 +993,24 @@ body.gov-syria #homeCatsWrap,body.gov-syria #userPlacesWrap{display:none}
 </div>
 
 <div class="prov-bar" aria-label="اختيار المحافظة"><h2>المحافظة — بدّل وشوف خدماتها</h2><div class="prov-chips" id="provChips"></div><p class="prov-status" id="provStatus"></p></div>
-<section class="block rise syria-home" aria-label="سوريا كلها"><div class="card" style="padding:16px"><h2 style="font-size:18px;font-weight:900">وينّا بسوريا؟</h2><p class="hint" style="margin-top:5px">صفحة سوريا كلها: أسعار وطنية حية، طقس وأذان العاصمة دمشق، عطل رسمية وطنية، وأرقام طوارئ وطنية. اختر محافظتك لتشوف مناوبتها وأماكنها ومواعيدها وطقسها وأذانها.</p><div class="syria-actions"><button type="button" class="gps" onclick="detectProvince()">◎ حدد موقعي تلقائياً</button><button type="button" class="manual" onclick="openProvincePicker()">اختر محافظة يدوياً</button></div><p class="hint" id="gpsNote" style="margin-top:9px">الموقع لا يُطلب إلا بضغطك الزر، ويُستخدم هون بس لاختيار أقرب محافظة.</p></div>
-<div class="sec-head" style="margin-top:16px"><h2>المحافظات الأساسية</h2><button onclick="openProvincePicker()">كل سوريا ‹</button></div><div class="prov-cards" id="syriaProvCards"></div></section>
-<section class="block rise">
+<div class="prov-hero" id="provHero" aria-label="طابع المحافظة"></div><div class="prov-sweep" id="provSweep" aria-hidden="true"></div>
+<section class="block rise syria-home" aria-label="سوريا كلها"><div class="card" style="padding:16px"><h2 style="font-size:18px;font-weight:900">وينّا وين بسوريا؟</h2><p class="hint" style="margin-top:5px">بوابة المحافظات الرئيسية الثماني: أسعار وطنية حية، طقس وأذان العاصمة دمشق، عطل وأرقام طوارئ وطنية. حدد موقعك أو اختر محافظتك، وكل محافظة إلها طابعها وخدماتها.</p><div class="syria-actions"><button type="button" class="gps" onclick="detectProvince()">◎ حدد موقعي تلقائياً</button><button type="button" class="manual" onclick="openProvincePicker()">اختر محافظة يدوياً</button></div><p class="hint" id="gpsNote" style="margin-top:9px">الموقع لا يُطلب إلا بضغطك الزر، ويُستخدم هون بس لاختيار أقرب محافظة.</p></div>
+<div class="sec-head" style="margin-top:16px"><h2>المحافظات الرئيسية</h2><button onclick="detectProvince()">◎ موقعي</button></div><div class="prov-cards" id="syriaProvCards"></div></section>
+<section class="block rise" id="secSearch">
 <button class="searchbar" onclick="go('explore');setTimeout(function(){document.getElementById('q').focus()},90)">
 <span class="go"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2.4"/><path d="m20 20-3.8-3.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>
 <span class="txt">دوّر على فرن، صيدلية، مشفى، كازية، موعد…</span>
 <span class="mic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#073B4C"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#073B4C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 </button>
 </section>
-<section class="block rise" aria-label="مناوبة اليوم"><div class="duty-card"><h3><span class="inline-ic light"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span>مناوبة اليوم</h3><p id="dutyTodayNote">بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية — لا أسماء مناوبة منشورة قبل وصول النشرة الموثقة.</p><div class="duty-list" id="dutyTodayList"></div></div></section>
-<section class="block rise" aria-label="مواعيد الأذان"><div class="prayer-card" id="prayerCard"><div class="ramadan-decor" aria-hidden="true"><span class="lantern"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lantern l2"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+<section class="block rise" id="secDuty" aria-label="مناوبة اليوم"><div class="duty-card"><h3><span class="inline-ic light"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span>مناوبة اليوم</h3><p id="dutyTodayNote">بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية — لا أسماء مناوبة منشورة قبل وصول النشرة الموثقة.</p><div class="duty-list" id="dutyTodayList"></div></div></section>
+<section class="block rise" id="secPrayer" aria-label="مواعيد الأذان"><div class="prayer-card" id="prayerCard"><div class="ramadan-decor" aria-hidden="true"><span class="lantern"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lantern l2"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span></div>
 <div class="prayer-next"><span class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span><span><h3 id="nextPrayer">الأذان القادم…</h3><p id="nextPrayerNote">مواعيد الأذان اليوم</p></span><span class="prayer-count"><b id="prayerCountdown">--:--</b><span>بقي للأذان</span></span></div>
 <div class="prayer-grid" id="prayerGrid"></div>
 <div class="ramadan-box" id="ramadanBox"></div><div class="prayer-actions"><button type="button" id="prayerNotifyBtn" aria-pressed="false" onclick="togglePrayerNotify()">تنبيه عند الأذان</button></div><p class="prayer-src" id="prayerSrc">المصدر: Aladhan لإحداثيات عاصمة المحافظة، طريقة رابطة العالم الإسلامي، توقيت سوريا. قد تختلف دقائق عن أذان المسجد المحلي.</p>
 </div></section>
-<section class="block rise" aria-label="أسعار اليوم">
-<div class="sec-head"><h2>أسعار اليوم <span class="badge-chip" style="--bc:#1457a6">وطنية — كل سوريا</span></h2></div>
+<section class="block rise" id="secPrices" aria-label="أسعار اليوم">
+<div class="sec-head"><h2>أسعار اليوم <span class="badge-chip" style="--bc:#1457a6">وطنية</span></h2></div>
 <div class="prices-wrap">
 <div class="price-group" aria-label="أسعار العملات"><h3><span class="pg-ic" style="background:#1a9e6b">$</span>عملات — ل.س</h3><div class="price-rows">
 <div class="price-row"><span>دولار موازٍ<small>شراء / مبيع</small></span><b id="priceUsd">…</b></div>
@@ -979,19 +1033,19 @@ body.gov-syria #homeCatsWrap,body.gov-syria #userPlacesWrap{display:none}
 </div>
 <div class="note" id="priceNote">جارٍ جلب الأسعار الحية من Insighter+…</div>
 <button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-head"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b id="seaTitle">البحر والطقس اليوم</b><small id="seaSub">حرارة الهواء والماء، الرياح وارتفاع الموج على الشاطئ</small></span><span class="sea-chev">‹</span></span><span class="sea-grid" id="seaGrid"><span class="sea-chip wide"><b>جارٍ جلب طقس البحر الحي…</b></span></span><span class="sea-src" id="seaNote">المصدر: Open-Meteo — توقع لا ضمان سلامة. تحقق من حالة البحر قبل السباحة أو الإبحار.</span></button></section>
-<section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
+<section class="block rise" id="secAccident"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise" id="homeCatsWrap">
 <div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
 <div id="homeCats"></div>
 </section>
-<section class="block rise" aria-label="مواعيد المحافظة"><div class="sec-head"><h2>مواعيد المحافظة</h2><button onclick="openCat('events')">كل المواعيد ‹</button></div><div class="stack" id="liveMatches"></div><div class="stack events-stack"><div id="liveEvents"></div></div></section>
-<section class="block rise" style="margin-bottom:8px">
+<section class="block rise" id="secEvents" aria-label="مواعيد المحافظة"><div class="sec-head"><h2>مواعيد المحافظة</h2><button onclick="openCat('events')">كل المواعيد ‹</button></div><div class="stack" id="liveMatches"></div><div class="stack events-stack"><div id="liveEvents"></div></div></section>
+<section class="block rise" id="secEmerg" style="margin-bottom:8px">
 <div class="sec-head"><h2>أرقام بتنفعك — مؤكدة</h2><button onclick="openCat('emergency')">كلها ‹</button></div>
 <div class="emerg" id="homeEmerg"></div>
 <div class="note">اضغط الرقم للاتصال مباشرة. هذه الأرقام الخمسة مؤكدة، وما عداها من أماكن تجريبي موسوم بانتظار مصدر موثق.</div>
 </section>
 <section class="block rise" id="userPlacesWrap" aria-label="إضافات الناس"><div class="sec-head"><h2>إضافات الناس</h2><button onclick="openCat('userplaces')">شوفها ‹</button></div><div class="card" style="padding:15px"><p class="hint" style="margin:0 0 11px">المحلات والفعاليات الخاصة ليست محتوى رسمياً هنا. أي مكان خاص يضيفه مستخدم يبدأ بشارة رمادية «مسجّل من مستخدم»، ويرتقي فقط بتأكيد مستخدمين آخرين ثم بزيارة/مستند — ولا يساوي أبداً شارة الحكومية. وبمراجعة قبل الظهور العام في النسخة الحقيقية.</p><div id="userPlacesHome" class="stack"></div><button class="btn" style="margin-top:12px" onclick="go('contribute')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> أضف مكاناً من عندك</button></div></section>
-<section class="block rise"><details class="top-info"><summary><span class="badge-preview" id="badgePreviewSummary"></span><span>شارات التوثيق · التحديث التلقائي · حالة الأقسام</span><span class="chev">⌄</span></summary><div class="top-info-body"><button class="badge-legend" onclick="showBadgeInfo()"><span class="badge-preview" id="badgePreviewHome"></span><span><b>شارات التوثيق — لكل نوع لونه</b><p>حكومية زرقاء، مشفى عام خضراء، صحية ذهبية، ومحلات الناس بدرجات متدرجة. اضغط للشرح الكامل.</p></span></button>
+<section class="block rise" id="secInfo"><details class="top-info"><summary><span class="badge-preview" id="badgePreviewSummary"></span><span>شارات التوثيق · التحديث التلقائي · حالة الأقسام</span><span class="chev">⌄</span></summary><div class="top-info-body"><button class="badge-legend" onclick="showBadgeInfo()"><span class="badge-preview" id="badgePreviewHome"></span><span><b>شارات التوثيق — لكل نوع لونه</b><p>حكومية زرقاء، مشفى عام خضراء، صحية ذهبية، ومحلات الناس بدرجات متدرجة. اضغط للشرح الكامل.</p></span></button>
 <section aria-label="حالة التحديث التلقائي"><div class="card" style="padding:13px 15px;display:flex;gap:10px;align-items:center"><span class="inline-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5" stroke="#118AB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="flex:1;min-width:0"><b style="font-size:14px">التحديث التلقائي مفعّل</b><br><span id="autoUpdateNote" style="font-size:12.5px;opacity:.85">الأسعار وطقس البحر حيان، والأحداث تُحدّث أسبوعياً. آخر تحديث للبيانات: جارٍ الجلب…</span></span><button onclick="refreshWeinnaData(true)" style="border:0;border-radius:999px;padding:9px 13px;background:#118AB2;color:#fff;font-weight:800;cursor:pointer">حدّث</button></div></section>
 </main>
 
@@ -1403,33 +1457,73 @@ var PLACES=[
 {"id": "tartus16", "gov": "tartus", "cat": "bakery", "name": "مخبز صافيتا", "area": "صافيتا", "dist": "—", "status": "بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "ضمن خطة تأهيل مخابز المؤسسة السورية للمخابز، حالة التشغيل اليومية غير مؤكدة.", "src": "المؤسسة السورية للمخابز عبر عنب بلدي", "v": 0, "car": "—", "walk": "—", "km": "—"},
 {"id": "tartus17", "gov": "tartus", "cat": "fuel", "name": "محطة بانياس المتنقلة (محروقات)", "area": "بانياس", "dist": "—", "status": "محطة حكومية موثقة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "محطة حكومية عائدة لشركة محروقات في بانياس.", "src": "مصرف سورية المركزي cb.gov.sy", "v": 1, "car": "—", "walk": "—", "km": "—"},
 {"id": "tartus18", "gov": "tartus", "cat": "transport", "name": "كراج طرطوس الجديد", "area": "جنوب شرقي مركز طرطوس", "dist": "—", "status": "بانتظار توثيق رسمي", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "محطة وصول وسائل السفر بين المدن، لم يعثر على مصدر رسمي للرقم.", "src": "مراجعة سفر 2026", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "tartus19", "gov": "tartus", "cat": "transport", "name": "كراج الدريكيش", "area": "الدريكيش", "dist": "—", "status": "كراج موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "نقطة انطلاق نقل داخلي إلى طرطوس بالتعاون مع مديرية النقل الداخلي.", "src": "صحيفة الثورة thawra.sy", "v": 1, "car": "—", "walk": "—", "km": "—"}
+{"id": "tartus19", "gov": "tartus", "cat": "transport", "name": "كراج الدريكيش", "area": "الدريكيش", "dist": "—", "status": "كراج موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "نقطة انطلاق نقل داخلي إلى طرطوس بالتعاون مع مديرية النقل الداخلي.", "src": "صحيفة الثورة thawra.sy", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "rif1", "gov": "rifdimashq", "cat": "hospital", "name": "مشفى دوما الوطني", "area": "دوما، الغوطة الشرقية", "dist": "—", "status": "مشفى عام موثق — أعيد افتتاحه", "st": "info", "updated": "17 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "أعيد افتتاحه بعد التأهيل بدعم منظمة الصحة العالمية، ويخدم دوما والغوطة الشرقية بخدمات إسعاف وعناية مشددة وحواضن وغسيل كلية.", "src": "سانا sana.sy/governorates/2594604 ومنظمة الصحة العالمية", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "rif2", "gov": "rifdimashq", "cat": "hospital", "name": "مشفى حرستا الوطني", "area": "حرستا", "dist": "—", "status": "مشفى عام موثق", "st": "info", "updated": "17 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى وطني عامل في حرستا، ورد ضمن حملة وزارة الصحة ومديرية صحة ريف دمشق في كانون الأول 2026.", "src": "وزارة الصحة ومديرية صحة ريف دمشق عبر سانا، 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "rif3", "gov": "rifdimashq", "cat": "hospital", "name": "مشفى القطيفة الوطني", "area": "القطيفة", "dist": "—", "status": "مشفى عام موثق — دخل الخدمة بعد التأهيل", "st": "info", "updated": "17 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "دخل الخدمة بعد التأهيل في كانون الأول 2026، مجهز بطبقي محوري وأجهزة غسيل كلية وتصوير طبي بحسب محافظة ريف دمشق.", "src": "محافظة ريف دمشق، 6 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "rif4", "gov": "rifdimashq", "cat": "hospital", "name": "مركز جيرود الطبي", "area": "جيرود", "dist": "—", "status": "مركز طبي عام موثق — افتتح بعد التأهيل", "st": "info", "updated": "17 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "افتتح بعد أعمال التأهيل في كانون الأول 2026 بحسب محافظة ريف دمشق.", "src": "محافظة ريف دمشق، 6 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"}
 ];
 var EMERG=[["110","إسعاف"],["112","شرطة النجدة"],["113","إطفاء ودفاع مدني"],["115","مرور"],["119","تموين"]];
 var state={cat:"all",group:"all",sub:"all",sort:"smart",favs:{},user:null,place:null,mode:"car",reportState:"يوجد وقود",points:0,theme:null,quietFrom:"23:00",quietTo:"07:00",
  alerts:{pharmacy:true,fuel:true,price:false,sea:true,tishreen:true,events:false},gov:"syria"};
-/* ===== سوريا كلها: محافظات قابلة للتبديل =====
-   السبع الأساسية التي حددها بدر بارزة أولاً، وبقية المحافظات في «كل سوريا».
-   بيانات اللاذقية الموثقة كما هي؛ بقية المحافظات هيكل جاهز بلا أماكن مخترعة:
-   طقس وأذان حقيقيان بإحداثيات العاصمة، أرقام طوارئ وطنية، عطل رسمية وطنية،
-   وإضافات مستخدمين موسومة — حتى تُجمع بيانات موثقة لكل محافظة. */
+/* ===== المحافظات الرئيسية الثماني فقط (2026-12-17.19) =====
+   بوابة سوريا للاختيار فقط، بلا محافظات إضافية.
+   لكل محافظة ثيمة وطابع ورسمة وترتيب أقسام خاص، وبياناتها الموثقة كما هي. */
 var PROVINCES=[
- {id:"damascus",name:"دمشق",title:"بدمشق",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,main:true,ready:true},
- {id:"aleppo",name:"حلب",title:"بحلب",capital:"حلب",lat:36.2021,lon:37.1343,coast:false,main:true,ready:true},
- {id:"hama",name:"حماة",title:"بحماة",capital:"حماة",lat:35.1318,lon:36.7578,coast:false,main:true,ready:true},
- {id:"homs",name:"حمص",title:"بحمص",capital:"حمص",lat:34.7324,lon:36.7137,coast:false,main:true,ready:true},
- {id:"latakia",name:"اللاذقية",title:"باللادقية",capital:"اللاذقية",lat:35.5317,lon:35.7917,coast:true,main:true,ready:true},
- {id:"tartus",name:"طرطوس",title:"بطرطوس",capital:"طرطوس",lat:34.8950,lon:35.8860,coast:true,main:true,ready:true},
- {id:"idlib",name:"إدلب",title:"بإدلب",capital:"إدلب",lat:35.9306,lon:36.6339,coast:false,main:true,ready:true},
- {id:"rifdimashq",name:"ريف دمشق",title:"بريف دمشق",capital:"دوما",lat:33.5730,lon:36.4020,coast:false},
- {id:"daraa",name:"درعا",title:"بدرعا",capital:"درعا",lat:32.6189,lon:36.1021,coast:false},
- {id:"suwayda",name:"السويداء",title:"بالسويداء",capital:"السويداء",lat:32.7089,lon:36.5695,coast:false},
- {id:"quneitra",name:"القنيطرة",title:"بالقنيطرة",capital:"القنيطرة",lat:33.1250,lon:35.8240,coast:false},
- {id:"deirezzor",name:"دير الزور",title:"بدير الزور",capital:"دير الزور",lat:35.3359,lon:40.1408,coast:false},
- {id:"raqqa",name:"الرقة",title:"بالرقة",capital:"الرقة",lat:35.9594,lon:39.0104,coast:false},
- {id:"hasakah",name:"الحسكة",title:"بالحسكة",capital:"الحسكة",lat:36.5025,lon:40.7477,coast:false}
+ {id:"damascus",name:"دمشق",title:"بدمشق",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,main:true,ready:true,
+  tag:"ياسمين وحجر شامي",slogan:"من الياسمين… خدمتك قريبة",c1:"#3f6349",c2:"#7ba05b",
+  hero:"أقواس الشام القديمة وياسمينها: أذان ومواعيد وأماكن العاصمة بترتيب هادئ.",
+  order:["secPrayer","secEvents","secDuty","secPrices","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"rifdimashq",name:"ريف دمشق",title:"بريف دمشق",capital:"دوما",lat:33.5730,lon:36.4020,coast:false,main:true,ready:true,
+  tag:"غوطة وبساتين ومشمش",slogan:"من الغوطة… خدمتك قريبة",c1:"#456b3a",c2:"#7fb35a",
+  hero:"غوطة خضراء وبساتين مشمش وقاسيون من بعيد: مشافٍ وخدمات الريف بترتيب ريفي هادئ، وبياناته تُجمع موثقة تدريجياً.",
+  order:["secDuty","homeCatsWrap","secPrices","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"aleppo",name:"حلب",title:"بحلب",capital:"حلب",lat:36.2021,lon:37.1343,coast:false,main:true,ready:true,
+  tag:"قلعة وحجر وأسواق",slogan:"من القلعة… خدمتك قريبة",c1:"#7a5327",c2:"#b07d3c",
+  hero:"حجر القلعة وأسواقها العتيقة: مواعيد وأقسام المدينة أولاً، ثم الأسعار والمناوبة.",
+  order:["secEvents","homeCatsWrap","secPrices","secDuty","secPrayer","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"hama",name:"حماة",title:"بحماة",capital:"حماة",lat:35.1318,lon:36.7578,coast:false,main:true,ready:true,
+  tag:"نواعير وعاصي",slogan:"على مهل العاصي… خدمتك قريبة",c1:"#35663f",c2:"#5da86b",
+  hero:"نواعير تدور على مهل العاصي: أسعار ومناوبة وأقسام يومية بإيقاع النهر.",
+  order:["secPrices","secDuty","homeCatsWrap","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"homs",name:"حمص",title:"بحمص",capital:"حمص",lat:34.7324,lon:36.7137,coast:false,main:true,ready:true,
+  tag:"ساعة وحجر أسود",slogan:"من قلب حمص… خدمتك قريبة",c1:"#544c40",c2:"#8a6d3b",
+  hero:"ساعة حمص وحجرها الأسود: مناوبة وأقسام ومواعيد بترتيب واضح بلا ازدحام.",
+  order:["secDuty","homeCatsWrap","secEvents","secPrices","secPrayer","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"latakia",name:"اللاذقية",title:"باللادقية",capital:"اللاذقية",lat:35.5317,lon:35.7917,coast:true,main:true,ready:true,
+  tag:"بحر وموج",slogan:"على مهل البحر… خدمتك قريبة",c1:"#0d5a73",c2:"#118AB2",
+  hero:"بحر وموج وشاطئ: مناوبة الليلة وطقس البحر والأسعار أول ما بيوصلك.",
+  order:["secDuty","secPrices","secPrayer","secEvents","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"tartus",name:"طرطوس",title:"بطرطوس",capital:"طرطوس",lat:34.8950,lon:35.8860,coast:true,main:true,ready:true,
+  tag:"ساحل وميناء وجزر",slogan:"من الميناء… خدمتك قريبة",c1:"#0a6b63",c2:"#12a594",
+  hero:"ساحل وميناء وجزر قبالة الشاطئ: طقس البحر والمناوبة والأسعار بترتيب ساحلي.",
+  order:["secPrices","secDuty","secPrayer","homeCatsWrap","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+ {id:"idlib",name:"إدلب",title:"بإدلب",capital:"إدلب",lat:35.9306,lon:36.6339,coast:false,main:true,ready:true,
+  tag:"زيتون وريف",slogan:"من الزيتون… خدمتك قريبة",c1:"#55652e",c2:"#8fa845",
+  hero:"زيتون وريف أخضر: أقسام يومية ومناوبة وأسعار بترتيب ريفي هادئ.",
+  order:["homeCatsWrap","secDuty","secPrices","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]}
 ];
-var SYRIA={id:"syria",name:"سوريا",title:"بسوريا",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,national:true};
+var SYRIA={id:"syria",name:"سوريا",title:"بسوريا",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,national:true,
+ tag:"المحافظات الرئيسية الثماني",slogan:"خدمتك قريبة… وين ما كنت",c1:"#073B4C",c2:"#118AB2",
+ hero:"ثماني محافظات رئيسية، لكل وحدة طابعها. حدد موقعك أو اختر يدوياً وانتقل بانسياب.",
+ order:["secPrices","secPrayer","secEvents","secDuty","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]};
+/* رسومات SVG خفيفة خاصة بكل محافظة */
+function provArt(id){
+ var w='rgba(255,255,255,.92)',s='rgba(255,255,255,.55)',a='rgba(255,255,255,.30)';
+ if(id==="latakia")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="art-bob" cx="104" cy="30" r="13" fill="#F4C95D"/><path d="M62 74 62 38 84 74Z" fill="'+w+'"/><path d="M58 74 58 48 42 74Z" fill="'+s+'"/><path d="M38 78h52l-8 12H48Z" fill="#073B4C"/><g class="art-drift" fill="none" stroke="'+w+'" stroke-width="3.4" stroke-linecap="round"><path d="M-6 96c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0"/><path d="M-6 110c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0" opacity=".6"/></g></svg>';
+ if(id==="tartus")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M18 92c14-16 34-22 52-14 16 7 20 14 20 14Z" fill="'+s+'"/><path d="M96 92V34h10v58Z" fill="'+w+'"/><path d="M92 34h18l-4-12H96Z" fill="#e8b34b"/><circle cx="101" cy="40" r="4" fill="#F4C95D"/><path d="M101 40 140 26v26Z" fill="'+a+'"/><g class="art-drift" fill="none" stroke="'+w+'" stroke-width="3.2" stroke-linecap="round"><path d="M-6 102c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0"/></g></svg>';
+ if(id==="damascus")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M28 112V58c0-24 18-40 42-40s42 16 42 40v54h-16V60c0-15-11-26-26-26S44 45 44 60v52Z" fill="'+w+'"/><g fill="#fff"><circle cx="34" cy="34" r="5"/><circle cx="45" cy="26" r="4"/><circle cx="106" cy="30" r="5"/><circle cx="96" cy="21" r="4"/></g><g fill="#F4C95D"><circle cx="34" cy="34" r="1.8"/><circle cx="106" cy="30" r="1.8"/></g><path d="M14 112h112" stroke="'+s+'" stroke-width="5" stroke-linecap="round"/></svg>';
+ if(id==="rifdimashq")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 78 46 34l30 26 24-18 40 36v42H0Z" fill="'+a+'"/><path d="M0 96c26-14 52-16 78-6 22 8 42 6 62-4v34H0Z" fill="'+s+'"/><g><path d="M38 104V76M38 84c-8-2-13-8-14-16M38 80c8-3 12-9 13-17" stroke="'+w+'" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#f0a04b"><circle cx="24" cy="66" r="5"/><circle cx="52" cy="60" r="5"/><circle cx="38" cy="72" r="5"/></g><g fill="'+w+'"><ellipse cx="30" cy="56" rx="9" ry="4.4" transform="rotate(-30 30 56)"/><ellipse cx="48" cy="50" rx="9" ry="4.4" transform="rotate(24 48 50)"/></g></g><g><path d="M98 106V84M98 90c-7-2-11-7-12-14M98 87c7-2 10-8 11-14" stroke="'+w+'" stroke-width="3.6" fill="none" stroke-linecap="round"/><g fill="#f0a04b"><circle cx="86" cy="74" r="4.4"/><circle cx="110" cy="70" r="4.4"/></g></g></svg>';
+ if(id==="aleppo")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M8 112 44 62h52l36 50Z" fill="'+s+'"/><path d="M48 62V38h8v-8h10v8h8v-8h10v8h8v24Z" fill="'+w+'"/><rect x="64" y="44" width="12" height="18" rx="6" fill="#7a5327"/><path d="M70 62v50" stroke="'+w+'" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/><path d="M6 112h128" stroke="'+w+'" stroke-width="5" stroke-linecap="round"/></svg>';
+ if(id==="hama")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="art-spin" style="transform-origin:62px 58px"><circle cx="62" cy="58" r="36" fill="none" stroke="'+w+'" stroke-width="5"/><circle cx="62" cy="58" r="7" fill="#F4C95D"/><g stroke="'+w+'" stroke-width="4" stroke-linecap="round"><path d="M62 22v72M26 58h72M37 33l50 50M87 33 37 83"/></g></g><path d="M62 94v18M40 112h70" stroke="'+s+'" stroke-width="5" stroke-linecap="round"/><g class="art-drift" fill="none" stroke="'+w+'" stroke-width="3" stroke-linecap="round"><path d="M86 104c10-7 20-7 30 0s20 7 30 0"/></g></svg>';
+ if(id==="homs")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M58 112V34h24v78Z" fill="#2e2a24"/><path d="M52 34h36l-18-18Z" fill="'+w+'"/><circle cx="70" cy="52" r="13" fill="#fff"/><path d="M70 52V43M70 52l7 4" stroke="#3a3630" stroke-width="3" stroke-linecap="round"/><rect x="65" y="78" width="10" height="16" rx="5" fill="'+a+'"/><path d="M20 112h100" stroke="'+w+'" stroke-width="5" stroke-linecap="round"/><g fill="'+s+'"><rect x="24" y="92" width="20" height="20" rx="3"/><rect x="96" y="92" width="20" height="20" rx="3"/></g></svg>';
+ if(id==="idlib")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 96c24-20 48-24 72-12 22 11 44 10 68-4v40H0Z" fill="'+s+'"/><path d="M70 96c0-26 4-44 18-60" fill="none" stroke="'+w+'" stroke-width="4" stroke-linecap="round"/><g fill="'+w+'"><ellipse cx="76" cy="52" rx="11" ry="5" transform="rotate(-38 76 52)"/><ellipse cx="90" cy="42" rx="11" ry="5" transform="rotate(-20 90 42)"/><ellipse cx="66" cy="66" rx="11" ry="5" transform="rotate(24 66 66)"/></g><g fill="#3d4a22"><circle cx="84" cy="58" r="5"/><circle cx="72" cy="74" r="5"/><circle cx="96" cy="48" r="4.4"/></g></svg>';
+ return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="'+w+'" stroke-width="4" stroke-linecap="round"><path d="M18 96V54c0-18 12-30 26-30"/><path d="M52 96V44c0-16 10-26 22-26"/><path d="M86 96V54c0-18 12-30 26-30"/></g><circle cx="70" cy="26" r="8" fill="#F4C95D"/><path d="M8 104h124" stroke="'+s+'" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+function applySectionOrder(g){
+ var ord=g.order||SYRIA.order;
+ ord.forEach(function(id,i){var el=document.getElementById(id);if(el)el.style.order=String(10+i);});
+}
 function provById(id){if(id==="syria")return SYRIA;for(var i=0;i<PROVINCES.length;i++)if(PROVINCES[i].id===id)return PROVINCES[i];return SYRIA;}
 function curProv(){return provById(state.gov||"syria");}
 window.WEINNA_GOV=function(){return curProv();};
@@ -1437,38 +1531,42 @@ var ALL_PLACES=PLACES.slice();
 ALL_PLACES.forEach(function(p){if(!p.gov)p.gov="latakia";});
 function rebuildPlaces(){PLACES=ALL_PLACES.filter(function(p){return (p.gov||"latakia")===state.gov;});}
 function provStatusText(g){
- if(g.national)return "<b>سوريا كلها:</b> أسعار وطنية، طقس وأذان دمشق، عطل وأرقام طوارئ وطنية. حدد موقعك أو اختر محافظة يدوياً لخدماتها المحلية.";
+ if(g.national)return "<b>بوابة سوريا:</b> ثماني محافظات رئيسية فقط. حدد موقعك أو اختر محافظة يدوياً، وكل وحدة إلها طابعها وخدماتها.";
  if(g.ready)return "<b>"+g.name+":</b> بيانات موثقة جاهزة — صيدليات ومشافٍ وأفران ووقود ومواعيد، ومناوبة بانتظار نشرة النقابة.";
- return "<b>"+g.name+":</b> عم نجمع بيانات موثقة لهالمحافظة. هلق شغال فيها الطقس والأذان بإحداثيات "+g.capital+"، والأسعار الوطنية، وأرقام الطوارئ الوطنية، والعطل الرسمية — والأماكن بتظهر بس تتوثق، أو كإضافة منك بشارة مستخدم.";
+ return "<b>"+g.name+" — "+g.tag+":</b> بيانات موثقة جاهزة، والطقس والأذان بإحداثيات "+g.capital+".";
 }
 function renderProvChips(){
  var el=$("provChips");if(!el)return;
- var html='<button type="button" class="prov-chip'+(state.gov==="syria"?" on":"")+'" aria-pressed="'+(state.gov==="syria")+'" onclick="setProvince(\'syria\')">سوريا</button>';
- html+=PROVINCES.filter(function(g){return g.main;}).map(function(g){
-  return '<button type="button" class="prov-chip'+(state.gov===g.id?" on":"")+'" aria-pressed="'+(state.gov===g.id)+'" onclick="setProvince(\''+g.id+'\')">'+g.name+'</button>';
+ var html='<button type="button" class="prov-chip'+(state.gov==="syria"?" on":"")+'" style="--pc:#118AB2" aria-pressed="'+(state.gov==="syria")+'" onclick="setProvince(\'syria\')"><span class="pdot"></span>بوابة سوريا</button>';
+ html+=PROVINCES.map(function(g){
+  return '<button type="button" class="prov-chip'+(state.gov===g.id?" on":"")+'" style="--pc:'+g.c2+'" aria-pressed="'+(state.gov===g.id)+'" onclick="setProvince(\''+g.id+'\')"><span class="pdot"></span>'+g.name+'</button>';
  }).join("");
- html+='<button type="button" class="prov-chip all" onclick="openProvincePicker()">كل سوريا ▾</button>';
  el.innerHTML=html;
  var st=$("provStatus");if(st)st.innerHTML=provStatusText(curProv());
 }
 function openProvincePicker(){
  function opt(g){
-  return '<button type="button" class="prov-opt'+(state.gov===g.id?" on":"")+'" onclick="setProvince(\''+g.id+'\');closeModal()"><b>'+g.name+'</b><small>الطقس والأذان: '+g.capital+(g.national?" (العاصمة)":(g.coast?" · محافظة ساحلية":""))+'</small><span class="st'+((g.ready||g.national)?"":" wait")+'">'+(g.national?"صفحة وطنية":(g.ready?"بيانات موثقة جاهزة":"عم نجمع بيانات موثقة"))+'</span></button>';
+  return '<button type="button" class="prov-opt'+(state.gov===g.id?" on":"")+'" style="--pc1:'+g.c1+';--pc2:'+g.c2+'" onclick="setProvince(\''+g.id+'\');closeModal()"><span class="pc-art">'+provArt(g.id)+'</span><b>'+g.name+'</b><small>'+g.tag+' · طقس وأذان '+g.capital+(g.coast?" · ساحلية":"")+'</small><span class="st">'+(g.national?"بوابة الاختيار":"بيانات موثقة جاهزة")+'</span></button>';
  }
- openModal('<h3 style="text-align:center">وينّا وين بسوريا؟</h3><p style="text-align:center">اختر محافظتك، وكل المحتوى المحلي بيتبدل معها: أماكن ومناوبة ومواعيد وطقس وأذان. الأسعار وطنية لكل سوريا.</p>'
- +'<div class="prov-grid">'+opt(SYRIA)+'</div><h4 style="margin-top:14px">المحافظات الأساسية</h4><div class="prov-grid">'+PROVINCES.filter(function(g){return g.main;}).map(opt).join("")+'</div>'
- +'<h4 style="margin-top:16px">كل سوريا — بقية المحافظات</h4><div class="prov-grid">'+PROVINCES.filter(function(g){return !g.main;}).map(opt).join("")+'</div>'
- +'<button class="btn" style="margin-top:16px" onclick="closeModal()">إغلاق</button>');
+ openModal('<h3 style="text-align:center">وينّا وين بسوريا؟</h3><p style="text-align:center">ثماني محافظات رئيسية، لكل وحدة طابعها وثيمتها. اختر وانتقل بانسياب — الأماكن والمناوبة والمواعيد والطقس والأذان بيتبدلوا معها، والأسعار وطنية.</p>'
+ +'<div class="prov-grid">'+opt(SYRIA)+'</div><h4 style="margin-top:14px">المحافظات الرئيسية</h4><div class="prov-grid">'+PROVINCES.map(opt).join("")+'</div>'
+ +'<button class="btn" style="margin-top:16px" onclick="closeModal();detectProvince()">◎ حدد موقعي تلقائياً</button>'
+ +'<button class="btn" style="margin-top:9px" onclick="closeModal()">إغلاق</button>');
 }
 function applyProvinceChrome(){
  var g=curProv();
  document.body.classList.toggle("gov-syria",!!g.national);
+ document.body.setAttribute("data-gov",g.id);
+ var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",g.c1);
+ applySectionOrder(g);
+ var hero=$("provHero");
+ if(hero)hero.innerHTML='<div class="ph-txt"><span class="ph-tag">'+g.tag+'</span><h2>وينّا '+g.title+'؟</h2><p>'+g.hero+'</p></div><div class="ph-art">'+provArt(g.id)+'</div>';
  document.title="وينّا "+g.title+"؟ — دليل "+g.name+" اليومي";
  var t=$("appTitle");if(t)t.innerHTML="وينّا "+g.title+'<span class="q">؟</span>';
- var sl=$("appSlogan");if(sl)sl.textContent=g.national?"خدمتك قريبة… وين ما كنت بسوريا":(g.coast?"على مهل البحر… خدمتك قريبة":"خدمتك قريبة… وين ما كنت بسوريا");
+ var sl=$("appSlogan"); if(sl)sl.textContent=g.slogan;
  var cn=$("cityName");if(cn)cn.textContent=g.name;
  var cb=$("cityBtn");if(cb)cb.setAttribute("aria-label","المحافظة: "+g.name+" — اضغط للتبديل");
- var et=$("exploreTitle");if(et)et.textContent=g.national?"دوّر بسوريا — اختر محافظة أولاً":"دوّر "+g.title;
+  var et=$("exploreTitle");if(et)et.textContent=g.national?"دوّر — اختر محافظة أولاً":"دوّر "+g.title;
  var ci=$("contributeIntro");if(ci)ci.textContent="بلاغك يساعد أهل "+g.name+". في النسخة الكاملة يمر كل بلاغ بمراجعة بشرية قبل النشر، وتكسب نقاط ثقة عند اعتماده.";
  var seaT=$("seaTitle"),seaS=$("seaSub");
  if(seaT)seaT.textContent=g.national?"الطقس اليوم — دمشق (العاصمة)":(g.coast?"البحر والطقس اليوم — "+g.name:"الطقس اليوم — "+g.capital);
@@ -1476,12 +1574,20 @@ function applyProvinceChrome(){
  CATS.sea.name=(g.coast&&!g.national)?"البحر اليوم":"الطقس اليوم";
  renderProvChips();
  var spc=$("syriaProvCards");
- if(spc)spc.innerHTML=PROVINCES.filter(function(x){return x.main;}).map(function(x){
-  return '<button type="button" class="prov-card" onclick="setProvince(\''+x.id+'\')"><b>'+x.name+'</b><small>طقس وأذان '+x.capital+(x.coast?" · ساحلية":"")+'</small><span class="st'+(x.ready?"":" wait")+'">'+(x.ready?"بيانات موثقة جاهزة":"عم نجمع بيانات موثقة")+'</span></button>';
+ if(spc)spc.innerHTML=PROVINCES.map(function(x){
+  return '<button type="button" class="prov-card" style="--pc1:'+x.c1+';--pc2:'+x.c2+'" onclick="setProvince(\''+x.id+'\')" aria-label="انتقل إلى '+x.name+' — '+x.tag+'"><span class="pc-art">'+provArt(x.id)+'</span><span class="pc-body"><b>'+x.name+'</b><small>'+x.tag+' · طقس وأذان '+x.capital+'</small><span class="st">بيانات موثقة جاهزة</span></span></button>';
  }).join("");
 }
 function setProvince(id,quiet){
  var g=provById(id);if(!g)return;
+ var same=(state.gov===g.id);
+ if(!quiet&&!same){
+  var app=$("app"),sw=$("provSweep");
+  if(app){app.classList.remove("prov-switching");void app.offsetWidth;app.classList.add("prov-switching");
+   setTimeout(function(){app.classList.remove("prov-switching");},620);}
+  if(sw){sw.style.setProperty("--hero2",g.c2);sw.classList.remove("go");void sw.offsetWidth;sw.classList.add("go");}
+  try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}
+ }
  state.gov=g.id;state.cat="all";state.group="all";state.sub="all";state.place=null;
  try{localStorage.setItem("weinna-province-v2",g.id);}catch(e){}
  savePersisted();
@@ -1493,7 +1599,7 @@ function setProvince(id,quiet){
  if(window.__weinnaLoadWeather)window.__weinnaLoadWeather();
  if(window.loadPrayer)window.loadPrayer();
  if(window.updateClock)window.updateClock();
- if(!quiet)toast("وينّا "+g.title+"؟",g.national?"صفحة سوريا الوطنية: أسعار وطنية وطقس وأذان دمشق وعطل رسمية.":(g.ready?"بيانات "+g.name+" الموثقة جاهزة، والطقس والأذان بإحداثيات "+g.capital+".":"عم نجمع بيانات موثقة لـ"+g.name+" — الطقس والأذان والأسعار الوطنية وأرقام الطوارئ شغالة هلق."));
+ if(!quiet&&!same)toast("وينّا "+g.title+"؟",g.national?"بوابة المحافظات الرئيسية الثماني: حدد موقعك أو اختر يدوياً.":g.tag+" — بيانات "+g.name+" الموثقة جاهزة، والطقس والأذان بإحداثيات "+g.capital+".");
  go("home");
 }
 function detectProvince(){
@@ -1508,8 +1614,8 @@ function detectProvince(){
   });
   if(best){setProvince(best.id);toast("أقرب محافظة لموقعك: "+best.name,"اخترناها من إحداثياتك. فينك تبدلها يدوياً أي وقت من شريط المحافظة.");}
  },function(){
-  if(note)note.textContent="ما انعطى إذن الموقع — ضليت على صفحة سوريا، وفينك تختار محافظتك يدوياً.";
-  toast("ضليت على سوريا","ما انعطى إذن الموقع. اختر محافظتك يدوياً وقت بدك.");
+  if(note)note.textContent="ما انعطى إذن الموقع — ضليت على بوابة سوريا، وفينك تختار محافظتك يدوياً.";
+  toast("ضليت على البوابة","ما انعطى إذن الموقع. اختر محافظتك يدوياً وقت بدك.");
  },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
 }
 
@@ -2107,7 +2213,7 @@ function renderLiveData(data){
  var note=$("autoUpdateNote");
  if(note)note.textContent="الأسعار وطنية حية، والطقس والأذان بإحداثيات "+g.capital+"، والأحداث المحلية تُحدّث أسبوعياً. آخر تحديث للبيانات: "+(data.updated_at?new Date(data.updated_at).toLocaleString("ar-SY-u-nu-latn",{dateStyle:"medium",timeStyle:"short",hour12:true}):"غير معروف")+".";
  function card(e,place){return '<div class="card" style="padding:13px 15px;margin-bottom:9px"><b>'+esc(e.title)+'</b><p class="hint">'+esc(e.date)+(e.time?' · '+esc(e.time):'')+'<br>'+esc(place||e.place||"")+'<br>المصدر: '+esc(e.source||"")+'</p></div>';}
- var holidays=(data.holidays||[]).map(function(e){return card(e,g.national?"كل سوريا — عطلة رسمية وطنية":"محافظة "+g.name+" — عطلة رسمية وطنية");}).join("");
+ var holidays=(data.holidays||[]).map(function(e){return card(e,g.national?"عطلة رسمية وطنية":"محافظة "+g.name+" — عطلة رسمية وطنية");}).join("");
  var m=$("liveMatches"),ev=$("liveEvents");
  if(g.id==="latakia"){
   if(m&&Array.isArray(data.matches))m.innerHTML=data.matches.map(function(e){return card(e);}).join("");
@@ -2124,7 +2230,7 @@ function renderLiveData(data){
   if(g.id==="latakia"&&Array.isArray(data.sections)){
    sec.innerHTML=data.sections.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)"><span><b>'+esc(x.name)+'</b><br><small class="hint">'+esc(x.status)+'<br>المصدر: '+esc(x.source)+' · '+esc(x.schedule)+'</small></span><small class="hint" style="white-space:nowrap">'+esc(x.last_checked)+'</small></div>';}).join("");
   }else{
-   var rows=g.national?[["الأسعار","وطنية حية من Insighter+"],["الطقس والأذان","دمشق (العاصمة) — ولكل محافظة إحداثياتها"],["العطل الرسمية","وطنية لكل سوريا"],["أرقام الطوارئ","وطنية: 110، 112، 113، 115، 119"],["أماكن المحافظات","المحافظات السبع الأساسية ببيانات موثقة، وبقية المحافظات عم نجمع بياناتها"]]:
+   var rows=g.national?[["الأسعار","وطنية حية من Insighter+"],["الطقس والأذان","دمشق (العاصمة) — ولكل محافظة إحداثياتها"],["العطل الرسمية","وطنية"],["أرقام الطوارئ","وطنية: 110، 112، 113، 115، 119"],["أماكن المحافظات","المحافظات الرئيسية الثماني ببيانات موثقة، لكل وحدة طابعها"]]:
     [["الطقس والأذان",g.capital+" — حي بإحداثيات العاصمة"],["الأسعار","وطنية حية"],["العطل الرسمية","وطنية"],["أرقام الطوارئ","وطنية: 110، 112، 113، 115، 119"],["الأماكن","بيانات موثقة جاهزة — مشافٍ وأفران وخدمات بمصادرها"],["المناوبة","بانتظار نشرة نقابة صيادلة "+g.name]];
    sec.innerHTML=rows.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)"><span><b>'+esc(x[0])+'</b><br><small class="hint">'+esc(x[1])+'</small></span></div>';}).join("");
   }
