@@ -746,6 +746,107 @@ html[data-theme="dark"] .head-clock[data-daypart="morning"],html[data-theme="dar
 .price-row small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
 @media(max-width:380px){.price-rows{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sky-orb,.sky-cloud,.wx-layer i,.prayer-card .moon,.ramadan-decor .lantern{animation:none!important}}
+
+/* ===== رسومات أنعم وبلا تداخل 2026-12-16.15 ===== */
+/* الهيدر: موجات أخف، حلقة لوغو دائرية هادئة */
+.waves{height:150px;opacity:.55}
+.logo-ring{inset:-4px;border-radius:50%;border-color:rgba(244,201,93,.45);animation-duration:26s}
+.logo-mark{overflow:visible}
+header{padding-bottom:22px}
+/* الرزنامة: السماء خلفية ناعمة فقط، لا عناصر فوق النص */
+.head-clock{padding:14px 15px 30px;gap:10px}
+.sky-scene{opacity:.9}
+.sky-orb{width:24px;height:24px;top:7px;inset-inline-end:auto;left:7px;opacity:.55;box-shadow:0 0 0 5px rgba(244,201,93,.14),0 0 18px rgba(244,201,93,.4);opacity:.85}
+.head-clock[data-daypart="sunset"] .sky-orb{top:16px}
+.sky-cloud{width:46px;height:13px;opacity:.5;filter:blur(1px)}
+.sky-cloud::before{width:21px;height:21px;top:-10px}
+.sky-cloud::after{width:16px;height:16px;top:-7px}
+.sky-cloud.c1{top:10px;inset-inline-start:auto;left:40px;opacity:.35}
+.sky-cloud.c2{display:none}
+.wx-layer{opacity:.38}
+.daypart-label{bottom:7px;inset-inline-start:15px;background:rgba(255,255,255,.55);border:1px solid rgba(17,138,178,.22);border-radius:999px;padding:2px 10px;opacity:1;color:var(--navy);backdrop-filter:blur(2px)}
+.head-clock[data-daypart="night"] .daypart-label{background:rgba(255,255,255,.14);color:#eef8fa;border-color:rgba(255,255,255,.3)}
+.cal-main{gap:12px;min-width:0}
+.head-clock .dates{min-width:0}
+.head-clock .greg{white-space:normal;overflow-wrap:anywhere}
+.sy-flag{width:66px;height:42px;flex:none;margin-inline-start:2px}
+.flag-pole{height:50px;top:-5px}
+@media(max-width:380px){.sy-flag{width:56px;height:36px}.flag-pole{height:44px}.head-clock .clock{font-size:21px}.head-clock .greg{font-size:12px}}
+/* الأذان والمناوبة: توهج ركني خفيف لا يغطي العدّاد */
+.prayer-card::after{inset-inline-end:auto;left:-58px;top:-72px;width:128px;height:128px;opacity:.38;filter:blur(2px)}
+.duty-card::after{inset-inline-end:auto;left:-52px;top:-64px;width:116px;height:116px;opacity:.35;filter:blur(2px)}
+.prayer-count{position:relative;z-index:1;background:rgba(4,34,46,.28);backdrop-filter:blur(2px)}
+.prayer-next{gap:10px;min-width:0}
+.prayer-next>span:nth-child(2){min-width:0}
+.prayer-next h3{overflow-wrap:anywhere}
+.ramadan-decor .lantern{left:auto;inset-inline-end:12px;opacity:.9}
+.ramadan-decor .lantern.l2{left:auto;inset-inline-end:44px}
+/* البحث والليلي */
+.searchbar .txt{min-width:0;overflow-wrap:anywhere}
+html[data-theme="dark"] .searchbar .mic{background:#0e4256}
+html[data-theme="dark"] .searchbar .mic svg{filter:invert(.92) sepia(.2)}
+/* الأسعار: صفوف مدمجة مقروءة */
+.price-rows{gap:8px}
+.price-row{background:color-mix(in srgb,var(--teal-soft) 45%,var(--card));border:1px solid var(--line);border-radius:13px;padding:8px 11px;align-items:center}
+.price-row small{display:inline;margin-inline-start:5px}
+.price-row b{font-size:14.5px}
+html[data-theme="dark"] .price-row{background:#0d3d50}
+/* الشرائح والتصنيفات: تلفّ بدل أن تُقص */
+.chips,.subchips{flex-wrap:wrap;overflow:visible;padding:2px}
+.chip,.subchip{flex:none;max-width:100%;white-space:normal;text-align:center}
+.sortbar{flex-wrap:wrap}
+.sortsel{flex:1;min-width:150px}
+.group-tabs button{min-width:0}
+.group-tabs button span:last-child{overflow-wrap:anywhere}
+/* بطاقات الأماكن: شارات مرتبة بلا تكرار بصري */
+.place{grid-template-columns:52px minmax(0,1fr) 28px;padding:13px}
+.place .ic{width:52px;height:52px}
+.place-name{gap:6px}
+.place-tags{gap:5px}
+.place-meta{flex-wrap:wrap}
+.place-meta .status{white-space:normal}
+.vbadge{margin-inline-start:2px}
+/* مجموعات الأقسام: بطاقة وحيدة لا تترك فراغاً */
+.cats>.cat:only-child{grid-column:1/-1}
+/* الشريط السفلي والمحتوى */
+.app{padding-bottom:138px}
+nav.bottom button{min-width:0}
+nav.bottom button .ic{flex:none}
+/* تفاصيل وحساب وتنبيهات: لا قص */
+.detail-title h2,.fact span,.switch-row .txt,.alert-item>div{min-width:0;overflow-wrap:anywhere}
+.detail-actions{gap:8px}
+.act{min-width:0;padding:10px 4px}
+.field{min-width:0}
+.demo-chip{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:360px){.detail-actions{grid-template-columns:repeat(2,1fr)}.prayer-count{min-width:82px;padding:7px 8px}.prayer-next h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.logo-ring,.sky-orb,.sky-cloud,.sy-flag{animation:none!important}}
+
+/* ===== تجميل وترتيب قوائم 2026-12-16.15ب ===== */
+.sec-head h2{letter-spacing:0}
+.sec-head h2::after{content:"";display:block;width:44px;height:4px;border-radius:99px;margin-top:5px;background:linear-gradient(90deg,var(--gold) 0 34%,var(--teal) 34% 67%,var(--coral) 67%)}
+.group-head{align-items:center}
+.group-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.cat-group{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,#dff2f5),var(--card))}
+html[data-theme="dark"] .cat-group{background:linear-gradient(160deg,#0d3d50,#082f40)}
+.cat{box-shadow:0 8px 20px rgba(7,59,76,.08),inset 0 1px 0 rgba(255,255,255,.8)}
+.cat .ic{box-shadow:0 9px 18px color-mix(in srgb,var(--c) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+.logo-mark{background:linear-gradient(150deg,#1593b8,#073B4C 72%);border:1.5px solid rgba(244,201,93,.55)}
+.head-clock{box-shadow:0 14px 30px rgba(7,59,76,.16),inset 0 1px 0 rgba(255,255,255,.85)}
+.head-clock::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#118AB2,#7fc8dc 45%,#f4c95d);opacity:.75;z-index:1}
+.prayer-card{background:linear-gradient(155deg,#062f40,#0d6e8f 58%,#1593b8)}
+.duty-card{background:linear-gradient(155deg,#062f40,#0d6e8f 55%,#159a72)}
+.route-cta{clip-path:none;border-radius:18px}
+.hero-art{height:118px;border-radius:22px}
+.hero-art svg{width:170px;height:88px;align-self:flex-end}
+.detail-title{display:block}
+.detail-title h2{display:inline}
+.detail-title .vbadge{vertical-align:-4px;margin-inline-start:7px}
+.sortbar{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px 11px}
+.filter-panel>h3{letter-spacing:0}
+.page-head p{max-width:34em}
+nav.bottom{box-shadow:0 18px 42px rgba(7,59,76,.30),inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="dark"] nav.bottom{box-shadow:0 18px 42px rgba(0,0,0,.5)}
+.hero-art>span:last-child{bottom:12px!important;transform:scale(.92);transform-origin:bottom right}
 </style>
 </head>
 <body>
@@ -780,6 +881,7 @@ html[data-theme="dark"] .head-clock[data-daypart="morning"],html[data-theme="dar
 <span class="mic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#073B4C"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#073B4C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 </button>
 </section>
+<section class="block rise" aria-label="مناوبة اليوم"><div class="duty-card"><h3><span class="inline-ic light"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span>مناوبة اليوم</h3><p id="dutyTodayNote">بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية — لا أسماء مناوبة منشورة قبل وصول النشرة الموثقة.</p><div class="duty-list" id="dutyTodayList"></div></div></section>
 <section class="block rise" aria-label="مواعيد الأذان"><div class="prayer-card" id="prayerCard"><div class="ramadan-decor" aria-hidden="true"><span class="lantern"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lantern l2"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span></div>
 <div class="prayer-next"><span class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span><span><h3 id="nextPrayer">الأذان القادم…</h3><p id="nextPrayerNote">مواعيد اللاذقية اليوم</p></span><span class="prayer-count"><b id="prayerCountdown">--:--</b><span>بقي للأذان</span></span></div>
 <div class="prayer-grid" id="prayerGrid"></div>
@@ -809,7 +911,6 @@ html[data-theme="dark"] .head-clock[data-daypart="morning"],html[data-theme="dar
 </div>
 <div class="note" id="priceNote">جارٍ جلب الأسعار الحية من Insighter+…</div>
 <button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b>البحر والطقس اليوم</b><small id="seaNote">طقس حي من Open-Meteo</small></span><span class="sea-val" id="seaBig">جارٍ الجلب…</span><span class="sea-chev">‹</span></button></section>
-<section class="block rise" aria-label="مناوبة اليوم"><div class="duty-card"><h3><span class="inline-ic light"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span>مناوبة اليوم</h3><p id="dutyTodayNote">بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية — لا أسماء مناوبة منشورة قبل وصول النشرة الموثقة.</p><div class="duty-list" id="dutyTodayList"></div></div></section>
 <section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise">
 <div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
@@ -1389,7 +1490,7 @@ function openPlace(id){
  +'<span style="position:absolute;bottom:16px;inset-inline-start:16px;background:rgba(255,255,255,.94);width:60px;height:60px;border-radius:20px 20px 20px 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(0,0,0,.18)">'+catIcon(p.cat,32)+'</span>'
  +'</div></section>'
  +'<section class="block"><div class="detail-title"><h2 class="kufi" style="font-size:23px;font-weight:900;line-height:1.45">'+esc(p.name)+'</h2>'+goldBadge(p)+'</div>'
- +'<div class="place-tags">'+typeChip(p)+badgeChip(p)+'<span class="status st-'+p.st+'">'+esc(p.status)+'</span></div>'
+ +'<div class="place-tags">'+typeChip(p)+badgeChip(p)+(p.status&&p.status!==badgeOf(p).label?'<span class="status st-'+p.st+'">'+esc(p.status)+'</span>':'')+'</div>'
  +'<p style="font-size:14px;line-height:1.95;margin-top:11px">'+esc(p.desc)+'</p></section>'
  +'<section class="block"><button class="route-cta" onclick="openRoute(\''+p.id+'\')">'+uiIcon('pin',20,'#fff')+' الطريق إلى هنا</button></section>'
  +'<section class="block"><div class="detail-actions-panel"><h3>إجراءات</h3><div class="detail-actions">'
@@ -1740,7 +1841,7 @@ function refreshWeinnaData(manual){
 /* INIT */
 $("quietFrom").value=state.quietFrom;
 $("quietTo").value=state.quietTo;
-renderHome();(function(){var bp=$("badgePreviewHome");if(bp)bp.innerHTML=["gov","public","health","user2"];var bs=$("badgePreviewSummary");if(bs)bs.innerHTML=["gov","public","health"].map(function(k){return sealSvg(BADGES[k].color,22);}).join("").map(function(k){return sealSvg(BADGES[k].color,24);}).join("");})();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);setInterval(function(){refreshWeinnaData(false);},900000);
+renderHome();(function(){var bp=$("badgePreviewHome");if(bp)bp.innerHTML=["gov","public","health","user2"].map(function(k){return sealSvg(BADGES[k].color,24);}).join("");var bs=$("badgePreviewSummary");if(bs)bs.innerHTML=["gov","public","health"].map(function(k){return sealSvg(BADGES[k].color,22);}).join("");})();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);setInterval(function(){refreshWeinnaData(false);},900000);
 
 </script>
 <script>
