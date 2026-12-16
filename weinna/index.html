@@ -227,6 +227,7 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 
 <section class="block rise"><span class="demo-chip">نسخة نشطة — الأسعار وأرقام الطوارئ ومباراتا تشرين حقيقية، وأقسام الأفران والدوائر والجامعة والأحداث بمصادر موسومة، وبقية الأماكن تجريبية بانتظار المصادر</span></section>
 
+<section class="block rise" aria-label="حالة التحديث التلقائي"><div class="card" style="padding:13px 15px;display:flex;gap:10px;align-items:center"><span style="font-size:20px">🔄</span><span style="flex:1;min-width:0"><b style="font-size:14px">التحديث التلقائي مفعّل</b><br><span id="autoUpdateNote" style="font-size:12.5px;opacity:.85">الأسعار وطقس البحر حيان، والأحداث تُحدّث أسبوعياً. آخر تحديث للبيانات: جارٍ الجلب…</span></span><button onclick="refreshWeinnaData(true)" style="border:0;border-radius:999px;padding:9px 13px;background:#118AB2;color:#fff;font-weight:800;cursor:pointer">حدّث</button></div></section>
 <section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')">⚠️ بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise" aria-label="الأسعار">
 <div class="card prices">
@@ -263,35 +264,18 @@ html[data-theme="dark"] .map-wrap{background:#0a2c3a}
 <section class="block rise">
 <div class="sec-head"><h2>اليوم باللادقية</h2><button onclick="openCat('all')">التفاصيل ←</button></div>
 <div class="today">
-<button class="tcard" style="--soft:#e0f4ec;--c:#159a72" onclick="openCat('pharmacy')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="#159a72" stroke-width="3.4" stroke-linecap="round"/></svg></span><h4>صيدليات مناوبة</h4><p><span class="big">مناوبة اليوم</span><br>بانتظار نشرة النقابة — أماكن تجريبية موسومة</p></button>
+<button class="tcard" style="--soft:#e0f4ec;--c:#159a72" onclick="openCat('pharmacy')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="#159a72" stroke-width="3.4" stroke-linecap="round"/></svg></span><h4>صيدليات مناوبة</h4><p><span class="big">مناوبة اليوم</span><br><span id="pharmacyDutyNote">بانتظار نشرة النقابة — آخر فحص 16 كانون الأول</span></p></button>
 <button class="tcard" style="--soft:#fdeeda;--c:#dd8a1d" onclick="openCat('fuel')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="#dd8a1d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="#dd8a1d"/></svg></span><h4>الكازيات والوقود</h4><p><span class="big">توفر اليوم</span><br>بانتظار بلاغات موثقة — أماكن تجريبية موسومة</p></button>
 <button class="tcard" style="--soft:#dff2f5;--c:#0e8aa8" onclick="openCat('sea')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="17.5" cy="5.5" r="2.8" fill="#F4C95D"/><path d="M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 18.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طقس البحر والموج</h4><p><span class="big" id="seaBig">جارٍ الجلب…</span><br><span id="seaNote">طقس حي من Open-Meteo</span></p></button>
 <button class="tcard" style="--soft:#fbe4e3;--c:#e0524d" onclick="go('accident')"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#e0524d" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#e0524d" stroke-width="2" stroke-linecap="round"/></svg></span><h4>طريق ومرور</h4><p><span class="big">بلّغ وحذّر</span><br>حادث أو ازدحام أو طريق مقطوع</p></button>
 </div>
 </section>
 
-<section class="block rise">
-<button class="match" onclick="toast('تشرين × النواعير','الجمعة 18 كانون الأول 2026، الساعة 15:00، ملعب اللاذقية البلدي. فعّل تنبيه تشرين ليصلك تذكير.')">
-<span class="ball"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="m12 8 3 2.2-1.1 3.6h-3.8L9 10.2Z" fill="#fff"/><path d="M12 3v5M20.5 9 15 10.2M17.5 18.5l-3.6-4.7M6.5 18.5l3.6-4.7M3.5 9 9 10.2" stroke="#fff" stroke-width="1.6"/></svg></span>
-<span><h4>تشرين × النواعير</h4><p>الجمعة 18 كانون الأول · ملعب اللاذقية البلدي<br><span style="font-size:11px;opacity:.85">المصدر: جدول الاتحاد المسجّل في 14 كانون الأول 2026</span></p></span>
-<span class="when"><b>15:00</b><span>انطلاق المباراة</span></span>
-</button>
-</section>
-
-<section class="block rise">
-<button class="match" onclick="toast('تشرين × أهلي حلب','الثلاثاء 22 كانون الأول 2026، الساعة 19:00، ملعب الحمدانية بحلب (مباراة مؤجلة).')">
-<span class="ball"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="m12 8 3 2.2-1.1 3.6h-3.8L9 10.2Z" fill="#fff"/></svg></span>
-<span><h4>تشرين × أهلي حلب</h4><p>الثلاثاء 22 كانون الأول · ملعب الحمدانية، حلب<br><span style="font-size:11px;opacity:.85">مباراة مؤجلة — جدول الاتحاد المسجّل في 14 كانون الأول 2026</span></p></span>
-<span class="when"><b>19:00</b><span>انطلاق المباراة</span></span>
-</button>
-</section>
+<section class="block rise"><div class="stack" id="liveMatches"></div></section>
 
 <section class="block rise">
 <div class="sec-head"><h2>أحداث قادمة بالمحافظة</h2><button onclick="openCat('events')">كل الأحداث ←</button></div>
-<div class="stack">
-<button class="place" onclick="openCat('events')"><span class="ic" style="background:#f3e8f7">🎭</span><span style="flex:1;min-width:0"><h4>خيال الظل — دار الثقافة</h4><p>السبت 19 كانون الأول 2026 · عرض مسرحي</p><p>المصدر: روزنامة وزارة الثقافة</p></span><span class="meta"><span class="status st-info">قادم</span></span></button>
-<button class="place" onclick="openCat('events')"><span class="ic" style="background:#f3e8f7">🏛️</span><span style="flex:1;min-width:0"><h4>مهرجان اللاذقية المسرحي الأول</h4><p>الثلاثاء 22 كانون الأول 2026 · دار الثقافة</p><p>المصدر: روزنامة وزارة الثقافة</p></span><span class="meta"><span class="status st-info">قادم</span></span></button>
-</div>
+<div class="stack"><div id="liveEvents"></div></div>
 </section>
 
 <section class="block rise">
@@ -995,7 +979,7 @@ function submitAccident(){
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.2";
+ var CONTENT_VERSION="2026-12-16.3";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
