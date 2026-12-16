@@ -655,6 +655,97 @@ nav.bottom button .ic svg{width:22px;height:22px}
 .empty .big-ic{display:flex;justify-content:center;color:var(--teal)}
 @media(max-width:430px){section.block{padding:0 13px}.head-clock{margin-inline:13px}}
 @media(max-width:360px){.cats{gap:8px}.cat{padding:11px}.group-tabs button{font-size:11px}}
+
+/* ===== وقت وطقس وأذان ورمضان وشارات توثيق وأسعار ومجموعات منفصلة 2026-12-16.14 ===== */
+.head-clock{position:relative;overflow:hidden;isolation:isolate;padding-bottom:27px;transition:background 1.2s ease,color 1.2s ease}
+.head-clock>*{position:relative;z-index:2}
+.sky-scene{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+.sky-orb{position:absolute;inset-inline-end:86px;top:12px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff7cf,#f4c95d 58%,#e8a93d);box-shadow:0 0 0 7px rgba(244,201,93,.18),0 0 26px rgba(244,201,93,.55);animation:orbFloat 5s ease-in-out infinite;transition:all 1.2s ease}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.sky-cloud{position:absolute;width:64px;height:18px;border-radius:999px;background:rgba(255,255,255,.72);filter:blur(.4px);animation:cloudDrift 16s ease-in-out infinite alternate}
+.sky-cloud::before,.sky-cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.sky-cloud::before{width:30px;height:30px;top:-14px;inset-inline-start:10px}
+.sky-cloud::after{width:22px;height:22px;top:-9px;inset-inline-end:9px}
+.sky-cloud.c1{top:16px;inset-inline-start:38%}
+.sky-cloud.c2{top:34px;inset-inline-start:56%;transform:scale(.72);animation-duration:21s;opacity:.75}
+@keyframes cloudDrift{from{margin-inline-start:-8px}to{margin-inline-start:14px}}
+.sky-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#ffe9a8 1px,transparent 1.5px),radial-gradient(circle,#fff 1.2px,transparent 1.8px);background-size:74px 46px,112px 64px,156px 82px;background-position:8px 6px,42px 18px,90px 2px;animation:starsTwinkle 3.2s ease-in-out infinite}
+@keyframes starsTwinkle{0%,100%{filter:brightness(.82)}50%{filter:brightness(1.25)}}
+.daypart-label{position:absolute;bottom:8px;inset-inline-start:14px;font-size:10.5px;font-weight:900;opacity:.82}
+.wx-layer{position:absolute;inset:0;overflow:hidden}
+.wx-layer i{position:absolute;top:-14px;display:block;pointer-events:none}
+.wx-rain i{width:2px;height:13px;border-radius:99px;background:linear-gradient(rgba(90,180,230,0),#4aa8d8);transform:rotate(14deg);animation:wxFall .72s linear infinite}
+.wx-snow i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 5px rgba(255,255,255,.9);animation:wxSnow 3.4s linear infinite}
+.wx-wind i{top:auto;width:42px;height:2px;border-radius:99px;background:rgba(255,255,255,.75);animation:wxWind 1.9s ease-in-out infinite}
+.wx-fog i{top:auto;width:120px;height:10px;border-radius:999px;background:rgba(255,255,255,.55);filter:blur(4px);animation:wxWind 6s ease-in-out infinite alternate}
+.wx-thunder::after{content:"";position:absolute;inset:0;background:#fff8c9;opacity:0;animation:wxFlash 4.6s ease-in-out infinite}
+@keyframes wxFall{to{transform:translate(-9px,110px) rotate(14deg)}}
+@keyframes wxSnow{0%{transform:translate(0,-8px)}50%{transform:translate(-9px,46px)}100%{transform:translate(5px,104px)}}
+@keyframes wxWind{0%{transform:translateX(26px);opacity:0}35%{opacity:.9}100%{transform:translateX(-72px);opacity:0}}
+@keyframes wxFlash{0%,88%,94%,100%{opacity:0}90%,92%{opacity:.42}}
+.head-clock[data-daypart="dawn"]{background:linear-gradient(145deg,#ffe8d2,#ffd9c2 48%,#cfeaf2)}
+.head-clock[data-daypart="morning"]{background:linear-gradient(145deg,#fffdf4,#e2f4f8 58%,#cdeef5)}
+.head-clock[data-daypart="noon"]{background:linear-gradient(145deg,#ffffff,#dff5fb 55%,#bfe9f5)}
+.head-clock[data-daypart="afternoon"]{background:linear-gradient(145deg,#fff8df,#fdeec9 52%,#d7eef2)}
+.head-clock[data-daypart="sunset"]{background:linear-gradient(145deg,#ffe3c2,#ffc9a8 45%,#b8d9e8)}
+.head-clock[data-daypart="sunset"] .sky-orb{top:34px;background:radial-gradient(circle at 38% 34%,#fff0c9,#ff9d6c 60%,#ef6f6c);box-shadow:0 0 0 7px rgba(239,111,108,.16),0 0 28px rgba(239,111,108,.5)}
+.head-clock[data-daypart="night"]{background:linear-gradient(145deg,#0a2f47,#073b4c 58%,#0d5a73);color:#eef8fa;border-color:rgba(244,201,93,.4)}
+.head-clock[data-daypart="night"] .clock{color:#fff}
+.head-clock[data-daypart="night"] .hijri,.head-clock[data-daypart="night"] .ampm{color:#bfe0ea}
+.head-clock[data-daypart="night"] .dates{border-inline-start-color:rgba(255,255,255,.25)}
+.head-clock[data-daypart="night"] .sky-stars{opacity:.9}
+.head-clock[data-daypart="night"] .sky-orb{background:radial-gradient(circle at 68% 32%,transparent 0 13px,#f7ecd2 14px);box-shadow:0 0 22px rgba(247,236,210,.45)}
+.head-clock[data-daypart="night"] .sky-cloud{background:rgba(255,255,255,.16)}
+html[data-theme="dark"] .head-clock[data-daypart="morning"],html[data-theme="dark"] .head-clock[data-daypart="noon"]{color:var(--navy)}
+.prayer-card{transition:box-shadow .8s ease}
+.prayer-card.soon{box-shadow:0 0 0 3px rgba(244,201,93,.55),0 18px 38px rgba(7,59,76,.4)}
+.prayer-card.soon .moon{animation:prayerPulse 1.6s ease-in-out infinite}
+.prayer-card.now{box-shadow:0 0 0 4px rgba(244,201,93,.8),0 20px 42px rgba(7,59,76,.45)}
+.prayer-card.now .moon{animation:prayerPulse 1s ease-in-out infinite}
+@keyframes prayerPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(244,201,93,0))}50%{transform:scale(1.14);filter:drop-shadow(0 0 12px rgba(244,201,93,.95))}}
+.prayer-actions{position:relative;z-index:1;display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.prayer-actions button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.prayer-actions button[aria-pressed="true"]{background:#f4c95d;color:#073b4c;border-color:#f4c95d}
+.ramadan-decor{display:none;position:absolute;inset:0;z-index:0;pointer-events:none}
+.prayer-card.ramadan .ramadan-decor{display:block}
+.ramadan-decor .lantern{position:absolute;top:0;left:47%;animation:lanternSwing 4.2s ease-in-out infinite;transform-origin:top center}
+.ramadan-decor .lantern.l2{left:57%;transform:scale(.72);animation-delay:-1.6s;opacity:.85}
+@keyframes lanternSwing{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+.ramadan-box{display:none;position:relative;z-index:1;margin-top:12px;background:rgba(244,201,93,.16);border:1px solid rgba(244,201,93,.55);border-radius:15px;padding:10px 13px;font-size:13px;font-weight:800;line-height:1.8}
+.prayer-card.ramadan .ramadan-box{display:block}
+.ramadan-box b{color:#f4c95d;font-variant-numeric:tabular-nums}
+/* شارات توثيق مسننة */
+.vbadge{display:inline-flex;flex:none;vertical-align:-5px;margin-inline-start:5px;line-height:0;filter:drop-shadow(0 2px 4px rgba(7,59,76,.28))}
+.vbadge svg{display:block}
+.vbadge.big{vertical-align:-8px}
+.badge-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;color:var(--bc);background:color-mix(in srgb,var(--bc) 13%,var(--card));border:1px solid color-mix(in srgb,var(--bc) 42%,transparent)}
+.badge-legend-list{display:grid;gap:9px;margin-top:12px;text-align:start}
+.badge-legend-row{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.badge-legend-row b{font-size:13.5px}
+.badge-legend-row p{font-size:12px;color:var(--muted);line-height:1.75;margin-top:1px}
+.badge-preview{display:inline-flex;gap:3px;vertical-align:-6px;margin-inline-end:4px}
+/* مجموعات منفصلة بحدود واضحة */
+.cat-group{border:1.5px solid var(--line);border-radius:22px;padding:13px 12px 12px;margin:0 0 14px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.cat-group .group-head{margin:0 2px 11px}
+.cat-group .group-head::after{display:none}
+.filter-panel{border:1.5px solid var(--line);border-radius:20px;padding:11px 12px;margin-bottom:11px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.filter-panel>h3{font-size:12px;font-weight:900;color:var(--muted);margin:0 2px 8px}
+.filter-panel .group-tabs,.filter-panel .chips,.filter-panel .subchips{padding:0}
+.detail-actions-panel{border:1.5px solid var(--line);border-radius:20px;padding:12px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+.detail-actions-panel>h3,.facts-panel>h3{font-size:12px;font-weight:900;color:var(--muted);margin:0 2px 9px}
+.facts-panel{border:1.5px solid var(--line);border-radius:20px;padding:12px;background:color-mix(in srgb,var(--card) 72%,transparent)}
+/* أسعار منفصلة: عملات / ذهب / محروقات */
+.prices-wrap{display:grid;gap:11px}
+.price-group{border:1.5px solid var(--line);border-radius:20px;padding:12px 13px;background:var(--card);box-shadow:var(--shadow)}
+.price-group>h3{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900;margin-bottom:8px}
+.price-group>h3 .pg-ic{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex:none}
+.price-rows{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:5px 0;min-width:0}
+.price-row span{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.price-row b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-row small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+@media(max-width:380px){.price-rows{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sky-orb,.sky-cloud,.wx-layer i,.prayer-card .moon,.ramadan-decor .lantern{animation:none!important}}
 </style>
 </head>
 <body>
@@ -676,7 +767,7 @@ nav.bottom button .ic svg{width:22px;height:22px}
 <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع الليلي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="#F4E9D8"/></svg></button>
 </div>
 </header>
-<div class="head-clock" aria-label="الساعة والتاريخ">
+<div class="head-clock" id="headClock" data-daypart="morning" aria-label="الساعة والتاريخ"><div class="sky-scene" aria-hidden="true"><span class="sky-stars"></span><span class="sky-cloud c1"></span><span class="sky-cloud c2"></span><span class="sky-orb"></span><span class="wx-layer" id="wxLayer"></span><span class="daypart-label" id="daypartLabel"></span></div>
 <div class="cal-main"><div class="clock-wrap"><span class="clock" id="liveClock">--:--:--</span><span class="ampm" id="liveAmPm"></span></div>
 <div class="dates"><div class="greg" id="gregDate">جارٍ التاريخ…</div><div class="hijri" id="hijriDate"></div></div></div>
 <span class="sy-flag" role="img" aria-label="علم سوريا"><span class="flag-pole"></span><svg viewBox="0 0 72 44" aria-hidden="true"><defs><clipPath id="flagClip"><path d="M2 4 C16 0 28 8 42 4 C54 1 64 3 70 5 L70 36 C58 40 46 33 32 37 C20 40 10 39 2 37 Z"/></clipPath><linearGradient id="flagShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".28" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#000" stop-opacity=".10"/><stop offset=".8" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs><g clip-path="url(#flagClip)"><rect width="72" height="15" fill="#007a3d"/><rect y="14.5" width="72" height="15" fill="#ffffff"/><rect y="29" width="72" height="15" fill="#111111"/><g fill="#ce1126"><path transform="translate(22 22)" d="M0-3.4 1.1-1.1 3.5-1.1 1.6.5 2.3 3 0 1.5-2.3 3-1.6.5-3.5-1.1-1.1-1.1Z"/><path transform="translate(36 22)" d="M0-3.4 1.1-1.1 3.5-1.1 1.6.5 2.3 3 0 1.5-2.3 3-1.6.5-3.5-1.1-1.1-1.1Z"/><path transform="translate(50 22)" d="M0-3.4 1.1-1.1 3.5-1.1 1.6.5 2.3 3 0 1.5-2.3 3-1.6.5-3.5-1.1-1.1-1.1Z"/></g><rect width="72" height="44" fill="url(#flagShade)"/></g><path d="M2 4 C16 0 28 8 42 4 C54 1 64 3 70 5 L70 36 C58 40 46 33 32 37 C20 40 10 39 2 37 Z" fill="none" stroke="rgba(201,147,18,.65)" stroke-width="1.4"/></svg></span>
@@ -689,19 +780,35 @@ nav.bottom button .ic svg{width:22px;height:22px}
 <span class="mic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#073B4C"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#073B4C" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 </button>
 </section>
-<section class="block rise" aria-label="مواعيد الأذان"><div class="prayer-card">
+<section class="block rise" aria-label="مواعيد الأذان"><div class="prayer-card" id="prayerCard"><div class="ramadan-decor" aria-hidden="true"><span class="lantern"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span><span class="lantern l2"><svg width="26" height="46" viewBox="0 0 26 46" fill="none"><path d="M13 0v7" stroke="#F4C95D" stroke-width="2"/><path d="M8 10h10l2 5v14l-2 5H8l-2-5V15Z" stroke="#F4C95D" stroke-width="2" fill="rgba(244,201,93,.22)"/><circle cx="13" cy="22" r="4.5" fill="#F4C95D"/><path d="M9 38h8M13 38v6" stroke="#F4C95D" stroke-width="2" stroke-linecap="round"/></svg></span></div>
 <div class="prayer-next"><span class="moon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span><span><h3 id="nextPrayer">الأذان القادم…</h3><p id="nextPrayerNote">مواعيد اللاذقية اليوم</p></span><span class="prayer-count"><b id="prayerCountdown">--:--</b><span>بقي للأذان</span></span></div>
 <div class="prayer-grid" id="prayerGrid"></div>
-<p class="prayer-src" id="prayerSrc">المصدر: Aladhan لإحداثيات اللاذقية، طريقة رابطة العالم الإسلامي، توقيت سوريا. قد تختلف دقائق عن أذان المسجد المحلي.</p>
+<div class="ramadan-box" id="ramadanBox"></div><div class="prayer-actions"><button type="button" id="prayerNotifyBtn" aria-pressed="false" onclick="togglePrayerNotify()">تنبيه عند الأذان</button></div><p class="prayer-src" id="prayerSrc">المصدر: Aladhan لإحداثيات اللاذقية، طريقة رابطة العالم الإسلامي، توقيت سوريا. قد تختلف دقائق عن أذان المسجد المحلي.</p>
 </div></section>
-<section class="block rise" aria-label="الأسعار">
-<div class="card prices">
-<div class="price"><div class="ic" style="background:#1a9e6b">$</div><div class="val" id="priceUsd">…</div><div class="lbl">دولار</div></div>
-<div class="price"><div class="ic" style="background:#7b7fd4">€</div><div class="val" id="priceEur">…</div><div class="lbl">يورو</div></div>
-<div class="price"><div class="ic" style="background:#e8a93d">◆</div><div class="val" id="priceGold">…</div><div class="lbl">ذهب 21</div></div>
+<section class="block rise" aria-label="أسعار اليوم">
+<div class="sec-head"><h2>أسعار اليوم</h2></div>
+<div class="prices-wrap">
+<div class="price-group" aria-label="أسعار العملات"><h3><span class="pg-ic" style="background:#1a9e6b">$</span>عملات — ل.س</h3><div class="price-rows">
+<div class="price-row"><span>دولار موازٍ<small>شراء / مبيع</small></span><b id="priceUsd">…</b></div>
+<div class="price-row"><span>دولار رسمي<small>شراء / مبيع</small></span><b id="priceUsdOff">…</b></div>
+<div class="price-row"><span>يورو موازٍ<small>شراء / مبيع</small></span><b id="priceEur">…</b></div>
+<div class="price-row"><span>آخر تحديث</span><b id="priceTime" style="font-size:12.5px">جارٍ الجلب…</b></div>
+</div></div>
+<div class="price-group" aria-label="أسعار الذهب"><h3><span class="pg-ic" style="background:#e8a93d">◆</span>ذهب — غرام / ل.س</h3><div class="price-rows">
+<div class="price-row"><span>عيار 24<small>شراء / مبيع</small></span><b id="gold24">…</b></div>
+<div class="price-row"><span>عيار 21<small>شراء / مبيع</small></span><b id="gold21">…</b></div>
+<div class="price-row"><span>عيار 18<small>شراء / مبيع</small></span><b id="gold18">…</b></div>
+<div class="price-row"><span>عيار 14<small>شراء / مبيع</small></span><b id="gold14">…</b></div>
+</div></div>
+<div class="price-group" aria-label="أسعار المحروقات"><h3><span class="pg-ic" style="background:#dd8a1d"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>محروقات — ل.س</h3><div class="price-rows">
+<div class="price-row"><span>بنزين 95<small>للتر</small></span><b id="fuel95">…</b></div>
+<div class="price-row"><span>بنزين 90<small>للتر</small></span><b id="fuel90">…</b></div>
+<div class="price-row"><span>مازوت<small>للتر</small></span><b id="fuelDiesel">…</b></div>
+<div class="price-row"><span>غاز منزلي<small>للأسطوانة</small></span><b id="fuelGas">…</b></div>
+</div><div class="note" id="fuelNote" style="margin-top:8px">جارٍ جلب أسعار المحروقات…</div></div>
 </div>
 <div class="note" id="priceNote">جارٍ جلب الأسعار الحية من Insighter+…</div>
-<button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b>البحر اليوم</b><small id="seaNote">طقس حي من Open-Meteo</small></span><span class="sea-val" id="seaBig">جارٍ الجلب…</span><span class="sea-chev">‹</span></button></section>
+<button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b>البحر والطقس اليوم</b><small id="seaNote">طقس حي من Open-Meteo</small></span><span class="sea-val" id="seaBig">جارٍ الجلب…</span><span class="sea-chev">‹</span></button></section>
 <section class="block rise" aria-label="مناوبة اليوم"><div class="duty-card"><h3><span class="inline-ic light"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="#F4C95D" stroke-width="2" stroke-linejoin="round"/></svg></span>مناوبة اليوم</h3><p id="dutyTodayNote">بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية — لا أسماء مناوبة منشورة قبل وصول النشرة الموثقة.</p><div class="duty-list" id="dutyTodayList"></div></div></section>
 <section class="block rise"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
 <section class="block rise">
@@ -714,17 +821,18 @@ nav.bottom button .ic svg{width:22px;height:22px}
 <div class="emerg" id="homeEmerg"></div>
 <div class="note">اضغط الرقم للاتصال مباشرة. هذه الأرقام الخمسة مؤكدة، وما عداها من أماكن تجريبي موسوم بانتظار مصدر موثق.</div>
 </section>
-<section class="block rise" aria-label="إضافات الناس"><div class="sec-head"><h2>إضافات الناس</h2><button onclick="openCat('userplaces')">شوفها ‹</button></div><div class="card" style="padding:15px"><p class="hint" style="margin:0 0 11px">المحلات والفعاليات الخاصة ليست محتوى رسمياً هنا. أي مكان خاص يضيفه مستخدم يظهر بوسم «مضاف من مستخدم — بانتظار توثيق» وبلا صح ذهبية، وبمراجعة قبل الظهور العام في النسخة الحقيقية.</p><div id="userPlacesHome" class="stack"></div><button class="btn" style="margin-top:12px" onclick="go('contribute')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> أضف مكاناً من عندك</button></div></section>
-<section class="block rise"><details class="top-info"><summary><span class="gold-badge sm"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>الصح الذهبية · التحديث التلقائي · حالة الأقسام</span><span class="chev">⌄</span></summary><div class="top-info-body"><button class="badge-legend" onclick="showBadgeInfo()"><span class="gold-badge"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>الصح الذهبية = مكان موثّق وموجود فعلاً</b><p>تظهر فقط بمصدر رسمي/موثوق أو تحقق إداري. المضاف من الناس أو بانتظار التوثيق بلا صح ذهبية. اضغط للشرح.</p></span></button>
+<section class="block rise" aria-label="إضافات الناس"><div class="sec-head"><h2>إضافات الناس</h2><button onclick="openCat('userplaces')">شوفها ‹</button></div><div class="card" style="padding:15px"><p class="hint" style="margin:0 0 11px">المحلات والفعاليات الخاصة ليست محتوى رسمياً هنا. أي مكان خاص يضيفه مستخدم يبدأ بشارة رمادية «مسجّل من مستخدم»، ويرتقي فقط بتأكيد مستخدمين آخرين ثم بزيارة/مستند — ولا يساوي أبداً شارة الحكومية. وبمراجعة قبل الظهور العام في النسخة الحقيقية.</p><div id="userPlacesHome" class="stack"></div><button class="btn" style="margin-top:12px" onclick="go('contribute')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> أضف مكاناً من عندك</button></div></section>
+<section class="block rise"><details class="top-info"><summary><span class="badge-preview" id="badgePreviewSummary"></span><span>شارات التوثيق · التحديث التلقائي · حالة الأقسام</span><span class="chev">⌄</span></summary><div class="top-info-body"><button class="badge-legend" onclick="showBadgeInfo()"><span class="badge-preview" id="badgePreviewHome"></span><span><b>شارات التوثيق — لكل نوع لونه</b><p>حكومية زرقاء، مشفى عام خضراء، صحية ذهبية، ومحلات الناس بدرجات متدرجة. اضغط للشرح الكامل.</p></span></button>
 <section aria-label="حالة التحديث التلقائي"><div class="card" style="padding:13px 15px;display:flex;gap:10px;align-items:center"><span class="inline-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5" stroke="#118AB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="flex:1;min-width:0"><b style="font-size:14px">التحديث التلقائي مفعّل</b><br><span id="autoUpdateNote" style="font-size:12.5px;opacity:.85">الأسعار وطقس البحر حيان، والأحداث تُحدّث أسبوعياً. آخر تحديث للبيانات: جارٍ الجلب…</span></span><button onclick="refreshWeinnaData(true)" style="border:0;border-radius:999px;padding:9px 13px;background:#118AB2;color:#fff;font-weight:800;cursor:pointer">حدّث</button></div></section>
 </main>
 
 <!-- EXPLORE -->
 <main class="view" id="view-explore">
-<div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. <b>الصح الذهبية</b> تعني مكاناً موثقاً بمصدر رسمي/موثوق، وبلا صح يعني مضافاً من الناس أو بانتظار التوثيق. الأرقام لا تظهر إلا موثقة.</p></div>
+<div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. <b>شارة التوثيق</b> بجانب الاسم توضح نوع المصدر: حكومية، مشفى عام، صحية، خدمية، أو درجة توثيق محل من الناس. الأرقام لا تظهر إلا موثقة.</p></div>
 <section class="block"><input class="field" id="q" type="search" placeholder="دوّر: فرن، صيدلية، مشفى، كازية، موعد…" aria-label="بحث" oninput="renderResults()"></section>
-<section class="block"><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></section>
-<section class="block"><div class="chips" id="chips"></div><div class="subchips" id="subChips" aria-label="تصنيفات فرعية"></div>
+<section class="block"><div class="filter-panel"><h3>المجموعات</h3><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></div>
+<div class="filter-panel"><h3>الأقسام</h3><div class="chips" id="chips"></div></div>
+<div class="filter-panel" id="subPanel"><h3>التصنيفات الفرعية لهذا القسم</h3><div class="subchips" id="subChips" aria-label="تصنيفات فرعية"></div></div>
 <div class="sortbar"><span>رتّب:</span><select id="sortSel" class="sortsel" onchange="setSort(this.value)" aria-label="ترتيب النتائج"><option value="smart">الأهم هلق</option><option value="near">الأقرب</option><option value="open">المفتوح أولاً</option><option value="fresh">الأحدث تحديثاً</option></select><span class="sortcount" id="resultCount"></span></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
@@ -769,7 +877,7 @@ nav.bottom button .ic svg{width:22px;height:22px}
 <label class="lbl" for="repNote">ملاحظة (اختياري)</label>
 <textarea class="field" id="repNote" placeholder="اكتب ما رأيته بنفسك، ومتى…"></textarea>
 <div class="err" id="repErr"></div>
-<label class="lbl" for="userPlaceName">إضافة مكان خاص من عندك (محل/خدمة خاصة)</label><input class="field" id="userPlaceName" placeholder="اسم المكان"><label class="lbl" for="userPlaceArea">العنوان / المنطقة</label><input class="field" id="userPlaceArea" placeholder="الحي والشارع وأقرب علامة"><label class="lbl" for="userPlacePhone">رقم للتواصل (اختياري)</label><input class="field" id="userPlacePhone" inputmode="tel" placeholder="09xxxxxxxx"><p class="hint">يُحفظ محلياً في هذه النسخة بوسم «مضاف من مستخدم — بانتظار توثيق» وبلا صح ذهبية، ولا يُنشر علناً قبل مراجعة في النسخة الحقيقية.</p><button class="btn" type="button" style="margin-top:10px" onclick="addUserPlace()">حفظ الإضافة محلياً</button>
+<label class="lbl" for="userPlaceName">إضافة مكان خاص من عندك (محل/خدمة خاصة)</label><input class="field" id="userPlaceName" placeholder="اسم المكان"><label class="lbl" for="userPlaceArea">العنوان / المنطقة</label><input class="field" id="userPlaceArea" placeholder="الحي والشارع وأقرب علامة"><label class="lbl" for="userPlacePhone">رقم للتواصل (اختياري)</label><input class="field" id="userPlacePhone" inputmode="tel" placeholder="09xxxxxxxx"><p class="hint">يُحفظ محلياً في هذه النسخة بشارة «مسجّل من مستخدم» الرمادية فقط، ولا يرتقي تلقائياً ولا يُنشر علناً قبل مراجعة في النسخة الحقيقية.</p><button class="btn" type="button" style="margin-top:10px" onclick="addUserPlace()">حفظ الإضافة محلياً</button>
 <button class="btn coral" style="margin-top:14px" onclick="submitReport()">إرسال البلاغ التجريبي</button>
 <p class="hint">لا حجز ولا دفع في التطبيق — مساهمتك معلومة موثوقة بوقتها، وتنتهي صلاحية حالة الوقود تلقائياً بعد ساعات.</p>
 </div>
@@ -882,7 +990,7 @@ var GROUPS=[
  {id:"now",name:"هلق",ic:"bolt",desc:"عاجل واليوم",cats:["pharmacy","fuel","hospital","emergency"]},
  {id:"daily",name:"يومي",ic:"basket",desc:"خدمات كل يوم",cats:["bakery","utilities","lost","userplaces"]},
  {id:"road",name:"طريق وبحر",ic:"compass",desc:"تنقل وطقس",cats:["transport","sea"]},
- {id:"dates",name:"مواعيد",ic:"calendar",desc:"أحداث وأرقام",cats:["events","emergency"]}];
+ {id:"dates",name:"مواعيد",ic:"calendar",desc:"أحداث وعطل",cats:["events"]}];
 function groupById(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return GROUPS[0];}
 
 /* ===== أيقونات موحدة الأسلوب 2026-12-16.13: خط واحد 2px، بلا إيموجي في الواجهة ===== */
@@ -916,11 +1024,40 @@ function uiIcon(name,size,color){var p=UI_ICONS[name]||UI_ICONS.wave;return '<sv
 function catIcon(cat,size,color){if(!CATS[cat])cat="sea";return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none">'+CATS[cat].icon.split("COLOR").join(color||CATS[cat].color)+'</svg>';}
 
 
-function isVerified(p){return p.v===1||(p.v===undefined&&!!p.src);}
-function goldBadge(p){return isVerified(p)?'<span class="gold-badge" title="ختم التوثيق الذهبي: مكان موثّق وموجود فعلاً" aria-label="موثّق بالصح الذهبية"><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'<span class="pending-tag">بانتظار توثيق</span>';}
+var BADGES={
+ gov:{label:"حكومية رسمية",color:"#1457a6",desc:"جهة أو فعالية حكومية موثقة بمصدر رسمي منشور."},
+ public:{label:"مشفى عام موثق",color:"#0e8a6d",desc:"مشفى عام موثق بمصادر رسمية/موثوقة عن مشافي المحافظة."},
+ health:{label:"صحية موثقة",color:"#c99312",desc:"صيدلية أو مشفى خاص موثق بمصدر موثوق حديث (موقع رسمي أو شبكة طبية محدثة)."},
+ service:{label:"خدمي موثق",color:"#118ab2",desc:"خدمة أو موعد موثق بمصدر رسمي/منشور، وليس جهة حكومية بالضرورة."},
+ user1:{label:"مسجّل من مستخدم",color:"#8a93a6",desc:"محل خاص أضافه مستخدم واحد. لم يؤكده آخرون بعد، فتحقق بنفسك قبل الذهاب."},
+ user2:{label:"مؤكد من مستخدمين",color:"#7c4dbd",desc:"محل خاص أكّد وجوده أكثر من مستخدم مستقل بعد مراجعة، دون زيارة أو مستند رسمي."},
+ user3:{label:"موثق بزيارة/مستند",color:"#b7791f",desc:"محل خاص ثبت وجوده بزيارة تحقق أو مستند موثوق. أعلى درجات محلات الناس، ولا يساوي شارة الحكومية."},
+ pending:{label:"بانتظار توثيق",color:"#8a93a6",desc:"لا شارة بعد: المصدر قديم أو التحقق الحديث لم يكتمل."}
+};
+function badgeType(p){
+ if(!p)return "pending";
+ if(p.cat==="userplaces"){var t=Math.min(3,Math.max(1,p.vtier||1));return "user"+t;}
+ if(p.v===0)return "pending";
+ if(p.cat==="hospital"){if(/عام موثق/.test(p.status||""))return "public";return p.v===1?"health":"pending";}
+ if(p.cat==="pharmacy")return p.v===1?"health":"pending";
+ if(p.cat==="bakery")return p.v===1?"gov":"pending";
+ if(p.cat==="events"){if(/وزارة|عطل/.test(p.src||""))return "gov";if(p.src)return "service";return "pending";}
+ if(p.v===1)return "service";
+ return "pending";
+}
+function isVerified(p){var b=badgeType(p);return b==="gov"||b==="public"||b==="health"||b==="service";}
+function sealSvg(color,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12.00,0.80 14.43,2.92 17.60,2.30 18.65,5.35 21.70,6.40 21.08,9.57 23.20,12.00 21.08,14.43 21.70,17.60 18.65,18.65 17.60,21.70 14.43,21.08 12.00,23.20 9.57,21.08 6.40,21.70 5.35,18.65 2.30,17.60 2.92,14.43 0.80,12.00 2.92,9.57 2.30,6.40 5.35,5.35 6.40,2.30 9.57,2.92" fill="'+color+'"/><path d="m8.2 12.4 2.6 2.6 5-5.6" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+function badgeOf(p){return BADGES[badgeType(p)];}
+function goldBadge(p,big){var t=badgeType(p),b=BADGES[t];
+ if(t==="pending")return '<span class="pending-tag">بانتظار توثيق</span>';
+ return '<span class="vbadge'+(big?" big":"")+'" title="شارة توثيق: '+b.label+'" aria-label="شارة توثيق '+b.label+'">'+sealSvg(b.color,big?27:20)+'</span>';}
+function badgeChip(p){var b=badgeOf(p);return '<span class="badge-chip" style="--bc:'+b.color+'">'+esc(b.label)+'</span>';}
 function typeChip(p){var c=CATS[p.cat];return '<span class="type-chip" style="--c:'+c.color+';--soft:'+c.soft+'">'+catIcon(p.cat,15)+esc(c.name)+'</span>';}
-document.addEventListener('pointerdown',function(e){var b=e.target.closest('button,a.cat,.place,.chip');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove();},600);});
-function showBadgeInfo(){openModal('<div style="text-align:center"><span class="gold-badge" style="width:54px;height:54px"><svg viewBox="0 0 24 24" fill="none" style="width:32px;height:32px"><path d="m4.5 12.5 5 5 10-11" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3 style="text-align:center;margin-top:12px">الصح الذهبية</h3><p>تعني أن المكان موجود فعلاً وموثّق عندنا بمصدر رسمي أو موثوق أو تحقق إداري، وليس مضافاً من شخص فقط.</p><p style="margin-top:9px">المكان المضاف من الناس أو الذي ما زال بانتظار تحقق حديث يظهر بوسم «بانتظار توثيق» وبلا صح ذهبية، حتى يثبت بمصدر.</p><p style="margin-top:9px">الصح الذهبية توثّق وجود المكان ومصدره، ولا تضمن الدوام أو توفر خدمة اليوم — اتصل/تحقق قبل الذهاب.</p><button class="btn" style="margin-top:18px" onclick="closeModal()">فهمت</button>');}
+function showBadgeInfo(focus){
+ var rows=["gov","public","health","service","user1","user2","user3","pending"].map(function(k){var b=BADGES[k];
+  return '<div class="badge-legend-row">'+(k==="pending"?'<span class="pending-tag">بلا شارة</span>':'<span class="vbadge" style="margin:0">'+sealSvg(b.color,30)+'</span>')+'<span><b style="color:'+b.color+'">'+b.label+'</b><p>'+b.desc+'</p></span></div>';}).join("");
+ openModal('<h3 style="text-align:center">شارات التوثيق</h3><p style="text-align:center">ختم مسنّن بجانب الاسم، ولونه يوضح نوع المصدر ودرجته. محلات الناس لا تساوي الحكومية أبداً، وأعلى درجة لا تُمنح تلقائياً.</p><div class="badge-legend-list">'+rows+'</div><p style="margin-top:11px">الشارة توثّق الوجود والمصدر، ولا تضمن الدوام أو توفر خدمة اليوم — اتصل قبل الذهاب.</p><button class="btn" style="margin-top:16px" onclick="closeModal()">فهمت</button>');
+}
 
 var PLACES=[
 {id:"trn1",cat:"transport",name:"كراج/نقل تجريبي — نقطة أ",area:"مدخل تجريبي",dist:"2.2 كم",status:"حالة تجريبية",st:"info",updated:"بيانات تجريبية",phone:null,hours:"حسب الخطوط (تجريبي)",desc:"بطاقة تجريبية للنقل. الخطوط والمواعيد الحقيقية تُضاف من مصدر موثق فقط.",car:"8 دقائق",walk:"27 دقيقة",km:"2.2 كم"},
@@ -957,40 +1094,40 @@ var PLACES=[
 {"id": "hos5", "cat": "hospital", "name": "مستشفى جبلة الوطني", "area": "جبلة، الضاحية، المدخل الشمالي", "dist": "—", "status": "مشفى عام موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى عام يخدم جبلة وريفها بإسعاف واختصاصات.", "src": "مصادر رسمية/صحافة موثوقة عن مشافي المحافظة — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
 {"id": "hos6", "cat": "hospital", "name": "مستشفى القرداحة الوطني", "area": "القرداحة، طريق جوبة برغال", "dist": "—", "status": "مشفى عام موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى عام يخدم القرداحة وريفها.", "src": "مصادر رسمية/صحافة موثوقة عن مشافي المحافظة — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
 {"id": "hos7", "cat": "hospital", "name": "مشفى الحفة الوطني", "area": "الحفة، طريق صلنفة، قرب المخبز الآلي", "dist": "—", "status": "مشفى عام موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى عام يخدم الحفة وريفها.", "src": "مصادر رسمية/صحافة موثوقة عن مشافي المحافظة — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp1", "cat": "hospital", "name": "مشفى بحرو الجراحي/النسائي", "area": "مشروع الصليبة، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح الصح الذهبية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp2", "cat": "hospital", "name": "مشفى الندى الخاص", "area": "الشيخ ضاهر، شارع غسان حرفوش، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp3", "cat": "hospital", "name": "مشفى الدراج الخاص", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح الصح الذهبية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp4", "cat": "hospital", "name": "مشفى الصوفي (مركز الشفاء الطبي)", "area": "شارع بغداد، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172757440", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp5", "cat": "hospital", "name": "المشفى الأهلي الجديد", "area": "اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح الصح الذهبية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp6", "cat": "hospital", "name": "المشفى السوري الخاص", "area": "شارع يوسف العظمة، الشيخ ضاهر، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172236171", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp7", "cat": "hospital", "name": "المشفى المركزي", "area": "شارع 8 آذار، ساحة الأوقاف، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0952834322", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp8", "cat": "hospital", "name": "مشفى الرازي الجراحي الحديث", "area": "شارع بغداد/عبد القادر الجزائري، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح الصح الذهبية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp9", "cat": "hospital", "name": "مشفى السيدة الجراحي", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp10", "cat": "hospital", "name": "مشفى الدكتور يوسف علي", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp11", "cat": "hospital", "name": "مشفى الطابيات الجراحي", "area": "مشروع الصليبة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp12", "cat": "hospital", "name": "مشفى العثمان الجراحي", "area": "ضاحية تشرين، آخر أوتوستراد الضاحية، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0955628000", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp13", "cat": "hospital", "name": "مشفى سويد", "area": "أوتوستراد الأزهري، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0947110110", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp14", "cat": "hospital", "name": "مشفى الدكتور هارون", "area": "شارع 8 آذار، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172586083", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp15", "cat": "hospital", "name": "مشفى الأسعد الجراحي", "area": "جبلة", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح الصح الذهبية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp16", "cat": "hospital", "name": "مشفى الحكمة", "area": "النقعة، جبلة", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0178807937", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "hosp17", "cat": "hospital", "name": "مشفى النور التخصصي", "area": "بسيسين، أوتوستراد جبلة", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0178838301", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop1", "cat": "pharmacy", "name": "صيدلية رفيق حمودي", "area": "مشروع الزراعة، مقابل مركز خدمة MTN", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": "+963986666034", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "https://hammoudi-pharmacy.com/", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop2", "cat": "pharmacy", "name": "صيدلية الدكتور علي حلاق", "area": "دوار الزراعة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0944623532", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "موقع الصيدلية المنشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop3", "cat": "pharmacy", "name": "صيدلية الزيتونة", "area": "ضاحية الزيتونة، الأوتستراد العام", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل صيدليات منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop4", "cat": "pharmacy", "name": "صيدلية جوى", "area": "الأميركان، شارع مدرسة جابر بن حيان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop5", "cat": "pharmacy", "name": "الصيدلية العمالية (1)", "area": "شارع 8 آذار، بناء الأوقاف", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop6", "cat": "pharmacy", "name": "صيدلية الإسكان", "area": "الصليبة، شارع الإسكان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop7", "cat": "pharmacy", "name": "صيدلية النور", "area": "شارع الجمهورية، مقابل حلويات مرعش", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop8", "cat": "pharmacy", "name": "صيدلية فارما كير", "area": "سقوبين، جانب مؤسسة المياه", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop9", "cat": "pharmacy", "name": "صيدلية الغدير", "area": "حي الفارس، شارع معمل الثلج", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop10", "cat": "pharmacy", "name": "صيدلية محمد وليد", "area": "الأميركان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop11", "cat": "pharmacy", "name": "صيدلية سيزا", "area": "الأميركان، شارع المتنبي", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop12", "cat": "pharmacy", "name": "صيدلية رانيا هيلان", "area": "شارع المثنى بن حارثة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل أماكن منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop13", "cat": "pharmacy", "name": "صيدلية هبة فضلية", "area": "شارع المثنى بن حارثة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل أماكن منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop23", "cat": "fuel", "name": "محطة راجح خدام", "area": "سقوبين", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop24", "cat": "fuel", "name": "محطة جمال شحرور", "area": "دمسرخو", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop25", "cat": "fuel", "name": "محطة الجامع", "area": "أوتستراد اللاذقية–جبلة", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
-{"id": "shop26", "cat": "fuel", "name": "محطة العادل", "area": "أوتستراد اللاذقية–جبلة", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل الصح الذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp1", "cat": "hospital", "name": "مشفى بحرو الجراحي/النسائي", "area": "مشروع الصليبة، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح شارة التوثيق الصحية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp2", "cat": "hospital", "name": "مشفى الندى الخاص", "area": "الشيخ ضاهر، شارع غسان حرفوش، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp3", "cat": "hospital", "name": "مشفى الدراج الخاص", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح شارة التوثيق الصحية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp4", "cat": "hospital", "name": "مشفى الصوفي (مركز الشفاء الطبي)", "area": "شارع بغداد، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172757440", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp5", "cat": "hospital", "name": "المشفى الأهلي الجديد", "area": "اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح شارة التوثيق الصحية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp6", "cat": "hospital", "name": "المشفى السوري الخاص", "area": "شارع يوسف العظمة، الشيخ ضاهر، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172236171", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp7", "cat": "hospital", "name": "المشفى المركزي", "area": "شارع 8 آذار، ساحة الأوقاف، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0952834322", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp8", "cat": "hospital", "name": "مشفى الرازي الجراحي الحديث", "area": "شارع بغداد/عبد القادر الجزائري، اللاذقية", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح شارة التوثيق الصحية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp9", "cat": "hospital", "name": "مشفى السيدة الجراحي", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp10", "cat": "hospital", "name": "مشفى الدكتور يوسف علي", "area": "الزراعة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp11", "cat": "hospital", "name": "مشفى الطابيات الجراحي", "area": "مشروع الصليبة، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp12", "cat": "hospital", "name": "مشفى العثمان الجراحي", "area": "ضاحية تشرين، آخر أوتوستراد الضاحية، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0955628000", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp13", "cat": "hospital", "name": "مشفى سويد", "area": "أوتوستراد الأزهري، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0947110110", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp14", "cat": "hospital", "name": "مشفى الدكتور هارون", "area": "شارع 8 آذار، اللاذقية", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0172586083", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp15", "cat": "hospital", "name": "مشفى الأسعد الجراحي", "area": "جبلة", "dist": "—", "status": "مشفى خاص — بانتظار تحقق حديث", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص ورد في قوائم القطاع الخاص/أدلة طبية منشورة. وجوده موثق تاريخياً، لكن حالته الحالية ورقمه وساعاته بانتظار تحقق حديث قبل منح شارة التوثيق الصحية. للطوارئ اتصل 110.", "src": "قوائم قطاع خاص وأدلة طبية منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp16", "cat": "hospital", "name": "مشفى الحكمة", "area": "النقعة، جبلة", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0178807937", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "hosp17", "cat": "hospital", "name": "مشفى النور التخصصي", "area": "بسيسين، أوتوستراد جبلة", "dist": "—", "status": "مشفى خاص موثق", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0178838301", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مشفى خاص موثق في شبكة تأمين طبية محدثة 2026 أو موقع رسمي، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب. للطوارئ اتصل 110.", "src": "شبكة تأمين طبية محدثة 2026 / موقع رسمي — تحقق 16 كانون الأول 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop1", "cat": "pharmacy", "name": "صيدلية رفيق حمودي", "area": "مشروع الزراعة، مقابل مركز خدمة MTN", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": "+963986666034", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "https://hammoudi-pharmacy.com/", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop2", "cat": "pharmacy", "name": "صيدلية الدكتور علي حلاق", "area": "دوار الزراعة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": "0944623532", "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "موقع الصيدلية المنشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop3", "cat": "pharmacy", "name": "صيدلية الزيتونة", "area": "ضاحية الزيتونة، الأوتستراد العام", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل صيدليات منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop4", "cat": "pharmacy", "name": "صيدلية جوى", "area": "الأميركان، شارع مدرسة جابر بن حيان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop5", "cat": "pharmacy", "name": "الصيدلية العمالية (1)", "area": "شارع 8 آذار، بناء الأوقاف", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop6", "cat": "pharmacy", "name": "صيدلية الإسكان", "area": "الصليبة، شارع الإسكان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop7", "cat": "pharmacy", "name": "صيدلية النور", "area": "شارع الجمهورية، مقابل حلويات مرعش", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop8", "cat": "pharmacy", "name": "صيدلية فارما كير", "area": "سقوبين، جانب مؤسسة المياه", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop9", "cat": "pharmacy", "name": "صيدلية الغدير", "area": "حي الفارس، شارع معمل الثلج", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop10", "cat": "pharmacy", "name": "صيدلية محمد وليد", "area": "الأميركان", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop11", "cat": "pharmacy", "name": "صيدلية سيزا", "area": "الأميركان، شارع المتنبي", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "شبكة تأمين طبية منشورة 2026", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop12", "cat": "pharmacy", "name": "صيدلية رانيا هيلان", "area": "شارع المثنى بن حارثة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل أماكن منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop13", "cat": "pharmacy", "name": "صيدلية هبة فضلية", "area": "شارع المثنى بن حارثة", "dist": "—", "status": "صيدلية موثقة — المناوبة بنشرة النقابة", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "دليل أماكن منشور", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop23", "cat": "fuel", "name": "محطة راجح خدام", "area": "سقوبين", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop24", "cat": "fuel", "name": "محطة جمال شحرور", "area": "دمسرخو", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop25", "cat": "fuel", "name": "محطة الجامع", "area": "أوتستراد اللاذقية–جبلة", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
+{"id": "shop26", "cat": "fuel", "name": "محطة العادل", "area": "أوتستراد اللاذقية–جبلة", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "info", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان موجود وموثق بمصدر منشور، لذلك يحمل شارة صحية ذهبية. اتصل/تحقق من الدوام قبل الذهاب.", "src": "قرار محافظة منشور بتسمية المحطة", "v": 1, "car": "—", "walk": "—", "km": "—"},
 {"id": "shop27", "cat": "fuel", "name": "محطة الشاطئ للوقود", "area": "مدينة اللاذقية", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان ورد في دليل منشور لكنه بانتظار تحقق حديث، لذلك لا يحمل الصح الذهبية بعد.", "src": "قاعدة أماكن منشورة — بانتظار تحقق حديث", "v": 0, "car": "—", "walk": "—", "km": "—"},
 {"id": "shop28", "cat": "fuel", "name": "محطة الحورية", "area": "مدينة اللاذقية", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان ورد في دليل منشور لكنه بانتظار تحقق حديث، لذلك لا يحمل الصح الذهبية بعد.", "src": "قاعدة أماكن منشورة — بانتظار تحقق حديث", "v": 0, "car": "—", "walk": "—", "km": "—"},
 {"id": "shop29", "cat": "fuel", "name": "محطة بغداد", "area": "مدينة اللاذقية", "dist": "—", "status": "لا معلومة وقود اليوم", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق من الدوام قبل الذهاب", "desc": "مكان ورد في دليل منشور لكنه بانتظار تحقق حديث، لذلك لا يحمل الصح الذهبية بعد.", "src": "قاعدة أماكن منشورة — بانتظار تحقق حديث", "v": 0, "car": "—", "walk": "—", "km": "—"},
@@ -1089,13 +1226,13 @@ else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").mat
 function renderHome(){
  var defs=[GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]],html="";
  defs.forEach(function(g){
-  html+='<div class="group-head"><span class="gh-ic">'+uiIcon(g.ic,18)+'</span><span><h3>'+g.name+'</h3><p>'+g.desc+'</p></span></div><div class="cats">';
+  html+='<div class="cat-group"><div class="group-head"><span class="gh-ic">'+uiIcon(g.ic,18)+'</span><span><h3>'+g.name+'</h3><p>'+g.desc+'</p></span></div><div class="cats">';
   g.cats.forEach(function(c){
    var cnt=PLACES.filter(function(p){return p.cat===c;}).length;
-   var desc={pharmacy:"مناوبة الليلة ودواء",fuel:"حالة الوقود اليوم",hospital:"عام وخاص ومتخصص",emergency:"اتصال مباشر",bakery:"أفران حكومية",lost:"مفقودات ولقيات",utilities:"انقطاع وعودة",events:"رياضة وثقافة وعطل",transport:"كراجات وازدحام",sea:"موج وسباحة",userplaces:"من الناس، بلا ختم"}[c]||"خدمة يومية";
+   var desc={pharmacy:"مناوبة الليلة ودواء",fuel:"حالة الوقود اليوم",hospital:"عام وخاص ومتخصص",emergency:"اتصال مباشر",bakery:"أفران حكومية",lost:"مفقودات ولقيات",utilities:"انقطاع وعودة",events:"رياضة وثقافة وعطل",transport:"كراجات وازدحام",sea:"موج وسباحة",userplaces:"من الناس، بشارة متدرجة"}[c]||"خدمة يومية";
    html+='<button class="cat" style="--c:'+CATS[c].color+';--soft:'+CATS[c].soft+'" onclick="openCat(\''+c+'\')" aria-label="'+CATS[c].name+'"><span class="cat-top"><span class="ic">'+catIcon(c,24,"#fff")+'</span><span class="cat-count">'+(cnt?cnt:"خدمة")+'</span></span><span class="cat-txt"><b>'+CATS[c].name+'</b><small>'+desc+'</small></span></button>';
   });
-  html+='</div>';
+  html+='</div></div>';
  });
  $("homeCats").innerHTML=html;
  var eh="";
@@ -1110,36 +1247,32 @@ function renderHome(){
 
 /* ===== Subcategories: deeper classification for every section ===== */
 var SUBCATS={
- events:[["sport","رياضية · تشرين"],["culture","ثقافية"],["official","رسمية وعامة"],["holiday","عطل ومناسبات"]],
- pharmacy:[["duty","مناوبة اليوم"],["verified","موثقة بالصح الذهبية"],["pending","بانتظار توثيق"]],
- hospital:[["public","مشافٍ عامة"],["private","مشافٍ خاصة"],["specialized","متخصصة"]],
- bakery:[["latakia","اللاذقية"],["jableh","جبلة"],["countryside","القرداحة والحفة والريف"]],
- fuel:[["info","فيها معلومة اليوم"],["waiting","بانتظار بلاغ"]],
+ events:[["sport","رياضية · تشرين"],["culture","ثقافية"],["official","رسمية وعامة"],["holiday","عطل ومناسبات"],["gov","شارة حكومية"],["service","خدمي موثق"]],
+ pharmacy:[["duty","مناوبة اليوم"],["verified","صحية موثقة"],["pending","بانتظار توثيق"]],
+ hospital:[["public","مشافٍ عامة"],["private","مشافٍ خاصة"],["specialized","متخصصة"],["badge-public","شارة مشفى عام"],["badge-health","شارة صحية"],["pending","بانتظار توثيق"]],
+ bakery:[["latakia","اللاذقية"],["jableh","جبلة"],["countryside","القرداحة والحفة والريف"],["gov","شارة حكومية"],["pending","حكومية بانتظار تحقق"]],
+ fuel:[["info","فيها معلومة اليوم"],["waiting","بانتظار بلاغ"],["verified","خدمي موثق"],["pending","بانتظار توثيق"]],
  utilities:[["water","مياه"],["electric","كهرباء"]],
  transport:[["transit","نقل وكراجات"],["road","طريق وازدحام"],["parking","مواقف"]],
  sea:[["weather","طقس وموج"],["beach","شواطئ وسباحة"]],
  lost:[["lost","ضاع مني"],["found","لقيت شي"]],
- userplaces:[["pending","بانتظار توثيق"]]
+ userplaces:[["user1","مسجّل من مستخدم"],["user2","مؤكد من مستخدمين"],["user3","موثق بزيارة/مستند"]]
 };
 function placeSubs(p){
  var t=(p.name+" "+(p.status||"")+" "+(p.area||""));
  switch(p.cat){
   case "events":
-   if(/تشرين|مباراة|ملعب/.test(t))return["sport"];
-   if(/عطلة|عيد|رأس السنة/.test(t))return["holiday"];
-   if(/ثقاف|مسرح|كورال|رسومي|خيال الظل/.test(t))return["culture"];
-   return["official"];
+   var ev=/تشرين|مباراة|ملعب/.test(t)?"sport":(/عطلة|عيد|رأس السنة/.test(t)?"holiday":(/ثقاف|مسرح|كورال|رسومي|خيال الظل/.test(t)?"culture":"official"));
+   return[ev,badgeType(p)];
   case "pharmacy":
    var r=[isVerified(p)?"verified":"pending"]; if(p.duty===1)r.push("duty"); return r;
   case "hospital":
-   if(/قلب|توليد|أطفال|تخصصي/.test(t))return["specialized"];
-   if(/عام|وطني|جامعي/.test(t))return["public"];
-   return["private"];
+   var hc=/قلب|توليد|أطفال|تخصصي/.test(t)?"specialized":(/عام موثق|وطني|جامعي/.test(t)?"public":"private");
+   var hb=badgeType(p);return[hc,hb==="public"?"badge-public":(hb==="health"?"badge-health":"pending")];
   case "bakery":
-   if(/جبلة|بيت ياشوط/.test(p.area))return["jableh"];
-   if(/قرداحة|حفة|بهلولية|مزيرعة|خربة/.test(p.area))return["countryside"];
-   return["latakia"];
-  case "fuel": return /لا معلومة/.test(p.status||"")?["waiting"]:["info"];
+   var bc=/جبلة|بيت ياشوط/.test(p.area)?"jableh":(/قرداحة|حفة|بهلولية|مزيرعة|خربة/.test(p.area)?"countryside":"latakia");
+   return[bc,badgeType(p)==="gov"?"gov":"pending"];
+  case "fuel": return [/لا معلومة/.test(p.status||"")?"waiting":"info",isVerified(p)?"verified":"pending"];
   case "utilities": return["water","electric"];
   case "transport":
    if(/موقف|مواقف/.test(t))return["parking"];
@@ -1147,7 +1280,7 @@ function placeSubs(p){
    return["transit"];
   case "sea": return /شاطئ|سباحة/.test(t)?["beach"]:["weather"];
   case "lost": return /لقيت/.test(t)?["found"]:["lost"];
-  case "userplaces": return["pending"];
+  case "userplaces": return[badgeType(p)];
   default: return[];
  }
 }
@@ -1178,7 +1311,7 @@ function renderChips(){
    });
   }
  }
- $("subChips").innerHTML=sh;
+ $("subChips").innerHTML=sh;var sp=$("subPanel");if(sp)sp.style.display=sh?"block":"none";
 }
 function setGroup(g){state.group=g;state.cat="all";state.sub="all";renderChips();renderResults();}
 function setSort(v){state.sort=v;renderResults();}
@@ -1189,12 +1322,12 @@ function placeCard(p){
  +'<span class="ic" style="background:'+CATS[p.cat].soft+'">'+catIcon(p.cat,28)+'</span>'
  +'<span class="place-main"><span class="place-name"><h4>'+esc(p.name)+'</h4>'+goldBadge(p)+'</span>'
  +'<span class="place-addr">'+esc(p.area)+'</span>'
- +'<span class="place-tags">'+typeChip(p)+(p.phone?'<span class="type-chip" style="--c:#159a72;--soft:#e0f4ec">رقم موثق</span>':'')+'</span></span>'
+ +'<span class="place-tags">'+typeChip(p)+badgeChip(p)+(p.phone?'<span class="type-chip" style="--c:#159a72;--soft:#e0f4ec">رقم موثق</span>':'')+'</span></span>'
  +'<span class="place-chev">‹</span>'
  +'<span class="place-meta"><span class="status st-'+p.st+'">'+esc(shortStatus(p))+'</span><span>آخر تحديث: '+esc(p.updated)+'</span></span></button>';
 }
 function shortStatus(p){
- if(p.cat==="pharmacy")return isVerified(p)?"موثقة · المناوبة بالنشرة":"بانتظار توثيق";
+ if(p.cat==="pharmacy")return isVerified(p)?"صحية موثقة · المناوبة بالنشرة":"بانتظار توثيق";
  return p.status.length>34?p.status.slice(0,34)+"…":p.status;
 }
 function distNum(p){var n=parseFloat(String(p.dist||"").replace(/[^0-9.]/g,""));return isNaN(n)?999:n;}
@@ -1207,7 +1340,7 @@ function renderResults(){
   if(state.cat!=="all"&&state.cat!=="emergency"&&p.cat!==state.cat)return false;
   if(state.cat==="emergency")return false;
   if(state.sub!=="all"&&state.cat!=="all"&&placeSubs(p).indexOf(state.sub)===-1)return false;
-  if(q&&(p.name+" "+p.area+" "+CATS[p.cat].name+" "+placeSubs(p).map(function(s){return subName(p.cat,s);}).join(" ")).indexOf(q)===-1)return false;
+  if(q&&(p.name+" "+p.area+" "+CATS[p.cat].name+" "+badgeOf(p).label+" "+placeSubs(p).map(function(s){return subName(p.cat,s);}).join(" ")).indexOf(q)===-1)return false;
   return true;
  });
  var prio={pharmacy:0,fuel:1,hospital:2,emergency:3,bakery:4,supermarket:5,restaurant:6,clothes:7,repair:8,telecom:9,bookstore:10,utilities:11,market:12,transport:13,sea:14,events:15,lost:16};
@@ -1251,21 +1384,21 @@ function openPlace(id){
  $("detailBody").innerHTML=
  '<div class="page-head"><button class="back" onclick="go(\'explore\')">→ عودة إلى النتائج</button></div>'
  +'<section class="block" style="margin-top:4px"><div class="hero-art" style="background:'+CATS[p.cat].grad+'">'
- +'<span class="demo-tag">'+(isVerified(p)?"✓ ختم ذهبي موثّق":"بانتظار توثيق")+'</span>'
+ +'<span class="demo-tag">'+badgeOf(p).label+'</span>'
  +'<svg width="150" height="104" viewBox="0 0 150 104" fill="none" aria-hidden="true"><circle cx="112" cy="24" r="15" fill="#F4C95D"/><path d="M0 72c16-15 32-15 48 0s32 15 48 0 32-15 54-3v35H0Z" fill="rgba(255,255,255,.22)"/><path d="M0 86c16-13 32-13 48 0s32 13 48 0 32-13 54-3v21H0Z" fill="rgba(255,255,255,.3)"/></svg>'
  +'<span style="position:absolute;bottom:16px;inset-inline-start:16px;background:rgba(255,255,255,.94);width:60px;height:60px;border-radius:20px 20px 20px 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(0,0,0,.18)">'+catIcon(p.cat,32)+'</span>'
  +'</div></section>'
  +'<section class="block"><div class="detail-title"><h2 class="kufi" style="font-size:23px;font-weight:900;line-height:1.45">'+esc(p.name)+'</h2>'+goldBadge(p)+'</div>'
- +'<div class="place-tags">'+typeChip(p)+'<span class="status st-'+p.st+'">'+esc(p.status)+'</span></div>'
+ +'<div class="place-tags">'+typeChip(p)+badgeChip(p)+'<span class="status st-'+p.st+'">'+esc(p.status)+'</span></div>'
  +'<p style="font-size:14px;line-height:1.95;margin-top:11px">'+esc(p.desc)+'</p></section>'
  +'<section class="block"><button class="route-cta" onclick="openRoute(\''+p.id+'\')">'+uiIcon('pin',20,'#fff')+' الطريق إلى هنا</button></section>'
- +'<section class="block"><div class="detail-actions">'
+ +'<section class="block"><div class="detail-actions-panel"><h3>إجراءات</h3><div class="detail-actions">'
  +'<button class="act" onclick="demoCall()"><span class="ic">'+uiIcon('phone',23)+'</span>اتصال</button>'
  +'<button class="act" onclick="demoWhats()"><span class="ic">'+uiIcon('chat',23)+'</span>واتساب</button>'
  +'<button class="act'+(fav?" fav-on":"")+'" id="favBtn" onclick="toggleFav(\''+p.id+'\')"><span class="ic">'+uiIcon('heart',23)+'</span>'+(fav?"محفوظ":"حفظ")+'</button>'
  +'<button class="act" onclick="sharePlace()"><span class="ic">'+uiIcon('share',23)+'</span>مشاركة</button>'
- +'</div></section>'
- +'<section class="block"><div class="sec-head"><h2>كل التفاصيل</h2></div><div class="detail-grid">'
+ +'</div></div></section>'
+ +'<section class="block"><div class="facts-panel"><h3>كل التفاصيل</h3><div class="detail-grid">'
  +fact(uiIcon("user",15)+" "+ownerLabel(p),owner?esc(owner)+(x.ownerNote?'<br><small>'+esc(x.ownerNote)+'</small>':''):"غير مؤكد بعد",false,!owner)
  +fact(uiIcon("phone",15)+" رقم الهاتف",phoneHtml,false,!p.phone)
  +fact(uiIcon("chat",15)+" واتساب",whatsHtml,false,!isMobile)
@@ -1276,10 +1409,10 @@ function openPlace(id){
  +fact(uiIcon("clock",15)+" أوقات الدوام",esc(hours),false,/تحقق|بانتظار/.test(hours))
  +(p.cat==="pharmacy"?fact(uiIcon("moon",15)+" أوقات المناوبة وأيامها",esc(dutyHtml),true,true):"")
  +fact(uiIcon("tools",15)+" الخدمات",esc(x.services||defaultServices(p)),true,false)
- +fact(uiIcon("check",15)+" حالة التوثيق",isVerified(p)?"موثّق وموجود فعلاً — ختم ذهبي":"بانتظار توثيق — بلا ختم ذهبي",false,!isVerified(p))
+ +fact(uiIcon("check",15)+" حالة التوثيق",badgeOf(p).label+" — "+badgeOf(p).desc,false,badgeType(p)==="pending")
  +fact(uiIcon("calendar",15)+" آخر تحديث / تحقق",esc(p.updated),false,false)
  +fact(uiIcon("search",15)+" المصدر",srcHtml,true,false)
- +'</div></section>'
+ +'</div></div></section>'
  +'<section class="block" style="margin-bottom:8px"><button class="btn ghost" onclick="reportPlace(\''+p.id+'\')">بلّغ عن حالة أو صحّح معلومة</button>'
  +'<p class="hint" style="text-align:center">اتصل للتأكد قبل الذهاب — التطبيق دليل ووصول، بلا أي حجز.</p></section>';
  go("detail");
@@ -1349,7 +1482,7 @@ function renderRoute(){
  +'<circle cx="132" cy="292" r="17" fill="#118AB2" opacity=".25"><animate attributeName="r" values="12;22;12" dur="1.8s" repeatCount="indefinite"/></circle>'
  +'<circle cx="132" cy="292" r="8" fill="#118AB2" stroke="#fff" stroke-width="3"/>'
  +'<text x="132" y="322" font-size="12" fill="#073B4C" font-weight="700" text-anchor="middle">أنت هنا (تجريبي)</text>'
- +'<g><path d="M390 38c13 0 22 9 22 20 0 15-22 30-22 30s-22-15-22-30c0-11 9-20 22-20Z" fill="#EF6F6C"/><circle cx="390" cy="58" r="8" fill="#fff"/></g><text x="390" y="108" font-size="12" fill="#073B4C" font-weight="800" text-anchor="middle">'+esc(CATS[p.cat].name)+(isVerified(p)?' ✓':'')+'</text>'
+ +'<g><path d="M390 38c13 0 22 9 22 20 0 15-22 30-22 30s-22-15-22-30c0-11 9-20 22-20Z" fill="#EF6F6C"/><circle cx="390" cy="58" r="8" fill="#fff"/></g><text x="390" y="108" font-size="12" fill="#073B4C" font-weight="800" text-anchor="middle">'+esc(CATS[p.cat].name)+' · '+esc(badgeOf(p).label)+'</text>'
  +'<circle id="traveller" cx="132" cy="292" r="10" fill="#F4C95D" stroke="#073B4C" stroke-width="3" style="display:none"/>'
  +'</svg></div></section>'
  +'<section class="block"><div class="seg" role="group" aria-label="وسيلة الوصول">'
@@ -1546,7 +1679,7 @@ function googleDemo(){
 function userPlaces(){try{return JSON.parse(localStorage.getItem("weinna-user-places")||"[]");}catch(e){return[];}}
 function loadUserPlaces(){
  userPlaces().forEach(function(u){
-  if(!placeById(u.id))PLACES.push({id:u.id,cat:"userplaces",name:u.name,area:u.area,dist:"—",status:"مضاف من مستخدم — بانتظار توثيق",st:"warn",updated:u.updated,phone:u.phone||null,hours:"غير مؤكدة بعد — اسأل صاحب المكان",desc:"مكان خاص أضافه مستخدم. ليس محتوى رسمياً ولا يحمل الصح الذهبية، ويحتاج مراجعة وتوثيقاً قبل أي اعتماد.",src:"إضافة مستخدم محلية — بانتظار مراجعة",v:0,car:"—",walk:"—",km:"—"});
+  if(!placeById(u.id))PLACES.push({id:u.id,cat:"userplaces",name:u.name,area:u.area,dist:"—",status:"مسجّل من مستخدم — بانتظار مراجعة",st:"warn",updated:u.updated,phone:u.phone||null,vtier:u.vtier||1,hours:"غير مؤكدة بعد — اسأل صاحب المكان",desc:"مكان خاص أضافه مستخدم بشارة مسجّل من مستخدم. ليس محتوى رسمياً، ويرتقي فقط بتأكيد آخرين ثم زيارة/مستند بعد مراجعة.",src:"إضافة مستخدم محلية — بانتظار مراجعة",v:0,car:"—",walk:"—",km:"—"});
  });
 }
 function renderUserPlacesHome(){
@@ -1560,7 +1693,7 @@ function addUserPlace(){
  var list=userPlaces();list.unshift({id:"user"+Date.now(),name:name.slice(0,80),area:area.slice(0,140),phone:phone?phone.slice(0,24):null,updated:new Date().toLocaleDateString("ar-SY-u-nu-latn",{dateStyle:"medium"})});
  try{localStorage.setItem("weinna-user-places",JSON.stringify(list.slice(0,50)));}catch(e){}
  loadUserPlaces();loadUserPlaces();renderHome();renderUserPlacesHome();renderChips();renderResults();renderUserPlacesHome();
- toast("انحفظت إضافتك محلياً","بوسم مضاف من مستخدم وبلا صح ذهبية، وبانتظار مراجعة قبل أي ظهور عام.");
+ toast("انحفظت إضافتك محلياً","بشارة مسجّل من مستخدم الرمادية، وبانتظار مراجعة قبل أي ظهور عام أو ترقية توثيق.");
  go("home");
 }
 function renderDutyToday(data){
@@ -1607,7 +1740,7 @@ function refreshWeinnaData(manual){
 /* INIT */
 $("quietFrom").value=state.quietFrom;
 $("quietTo").value=state.quietTo;
-renderHome();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);setInterval(function(){refreshWeinnaData(false);},900000);
+renderHome();(function(){var bp=$("badgePreviewHome");if(bp)bp.innerHTML=["gov","public","health","user2"];var bs=$("badgePreviewSummary");if(bs)bs.innerHTML=["gov","public","health"].map(function(k){return sealSvg(BADGES[k].color,22);}).join("").map(function(k){return sealSvg(BADGES[k].color,24);}).join("");})();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);setInterval(function(){refreshWeinnaData(false);},900000);
 
 </script>
 <script>
@@ -1649,32 +1782,53 @@ function submitAccident(){
 </script>
 <script>
 (function(){
- function fmt(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
- fetch("https://insighterplus.github.io/data/live.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
-  var s=d.syria||{},eur=(s.currencies||[]).filter(function(c){return c.code==="EUR";})[0]||{};
-  document.getElementById("priceUsd").textContent=fmt(s.usd.parallel_sell,2);
-  document.getElementById("priceEur").textContent=fmt(eur.parallel_sell,2);
-  document.getElementById("priceGold").textContent=fmt(s.gold21k.sell,0);
-  var t=d.fetched_at?new Date(d.fetched_at):null;
-  document.getElementById("priceNote").textContent="أسعار حية من Insighter+ (بيع موازٍ، ل.س)"+(t?" — آخر تحديث "+t.toLocaleString("ar-SY-u-nu-latn",{dateStyle:"medium",timeStyle:"short",hour12:true}):"")+".";
- }).catch(function(){
-  document.getElementById("priceUsd").textContent="—";document.getElementById("priceEur").textContent="—";document.getElementById("priceGold").textContent="—";
-  document.getElementById("priceNote").textContent="تعذر جلب أسعار Insighter+ الحية الآن — لا أرقام بديلة مخترعة. أعد المحاولة بعد قليل.";
- });
+ function fmt(n,d){return n==null||isNaN(Number(n))?"—":Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+ function pair(o,a,b,d){if(!o||o[a]==null||o[b]==null)return "—";return fmt(o[a],d)+" / "+fmt(o[b],d);}
+ function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+ function loadPrices(){
+  fetch("https://insighterplus.github.io/data/live.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+   var s=d.syria||{},eur=(s.currencies||[]).filter(function(c){return c.code==="EUR";})[0]||{};
+   set("priceUsd",pair(s.usd,"parallel_buy","parallel_sell",2));
+   set("priceUsdOff",pair(s.usd,"central_buy","central_sell",0));
+   set("priceEur",pair(eur,"parallel_buy","parallel_sell",2));
+   var k=(s.gold&&s.gold.karats)||{};
+   set("gold24",pair(k["24"]||s.gold24k,"buy","sell",0));
+   set("gold21",pair(k["21"]||s.gold21k,"buy","sell",0));
+   set("gold18",pair(k["18"]||s.gold18k,"buy","sell",0));
+   set("gold14",pair(k["14"],"buy","sell",0));
+   var t=d.fetched_at?new Date(d.fetched_at):null;
+   set("priceTime",t?t.toLocaleString("ar-SY-u-nu-latn",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):"—");
+   document.getElementById("priceNote").textContent="عملات وذهب حيان من Insighter+، شراء / مبيع بالليرة السورية"+(t?" — آخر تحديث "+t.toLocaleString("ar-SY-u-nu-latn",{dateStyle:"medium",timeStyle:"short",hour12:true}):"")+".";
+  }).catch(function(){
+   ["priceUsd","priceUsdOff","priceEur","gold24","gold21","gold18","gold14"].forEach(function(id){set(id,"—");});
+   set("priceTime","تعذر الجلب");
+   document.getElementById("priceNote").textContent="تعذر جلب أسعار العملات والذهب الحية الآن — لا أرقام بديلة مخترعة. أعد المحاولة بعد قليل.";
+  });
+  fetch("https://insighterplus.github.io/data/fuel.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+   var by={};(j.items||[]).forEach(function(i){by[i.id]=i.price;});
+   set("fuel95",fmt(by.petrol95,0));set("fuel90",fmt(by.petrol90,0));
+   set("fuelDiesel",fmt(by.diesel1,0));set("fuelGas",fmt(by.gas_home,0));
+   document.getElementById("fuelNote").textContent="نشرة رسمية"+(j.bulletin_date?" بتاريخ "+j.bulletin_date:"")+" — "+(j.source_ar||"Insighter+")+".";
+  }).catch(function(){
+   ["fuel95","fuel90","fuelDiesel","fuelGas"].forEach(function(id){set(id,"—");});
+   document.getElementById("fuelNote").textContent="تعذر جلب أسعار المحروقات الآن — لا أرقام بديلة مخترعة.";
+  });
+ }
+ loadPrices();setInterval(loadPrices,900000);
 })();
 </script>
 
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.12";
+ var CONTENT_VERSION="2026-12-16.14";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
  }
  function sea(txt,note){var a=document.getElementById("seaBig"),b=document.getElementById("seaNote"),c=document.getElementById("seaPick");
   if(a)a.textContent=txt; if(b)b.textContent=note; if(c)c.textContent=txt+" — "+note;}
- var wUrl="https://api.open-meteo.com/v1/forecast?latitude=35.53&longitude=35.78&current=temperature_2m,wind_speed_10m&timezone=Asia%2FDamascus";
+ var wUrl="https://api.open-meteo.com/v1/forecast?latitude=35.53&longitude=35.78&current=temperature_2m,wind_speed_10m,weather_code,is_day,precipitation,rain,snowfall,cloud_cover&timezone=Asia%2FDamascus";
  var mUrl="https://marine-api.open-meteo.com/v1/marine?latitude=35.53&longitude=35.78&current=wave_height,sea_surface_temperature&timezone=Asia%2FDamascus";
  Promise.all([fetch(wUrl).then(function(r){return r.json();}),fetch(mUrl).then(function(r){return r.json();}).catch(function(){return null;})])
  .then(function(res){
@@ -1683,8 +1837,8 @@ function submitAccident(){
   var parts=[Math.round(w.temperature_2m)+"° هواء","رياح "+Math.round(w.wind_speed_10m)+" كم/س"];
   if(m&&m.wave_height!=null)parts.push("موج "+Number(m.wave_height).toFixed(1)+"م");
   if(m&&m.sea_surface_temperature!=null)parts.push("ماء "+Math.round(m.sea_surface_temperature)+"°");
-  sea(parts.join(" · "),"حي الآن من Open-Meteo — توقع لا ضمان سلامة");
- }).catch(function(){sea("تعذر جلب الطقس","تحقق من الشبكة — لا أرقام بديلة مخترعة");});
+  sea(parts.join(" · "),"حي الآن من Open-Meteo — توقع لا ضمان سلامة");if(window.__weinnaWeather)window.__weinnaWeather(w);
+ }).catch(function(){sea("تعذر جلب الطقس","تحقق من الشبكة — لا أرقام بديلة مخترعة");if(window.__weinnaWeather)window.__weinnaWeather(null);});
  /* App update notice: native wrapper injects window.WeinnaAndroid.versionCode */
  fetch("version.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){
   var cur=0;try{cur=(window.WeinnaAndroid&&(window.WeinnaAndroid.versionCode||window.WeinnaAndroid.getVersionCode()))||0;}catch(e){}
@@ -1701,20 +1855,84 @@ var prayerTimes=null,prayerDateKey="";
 function syriaNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Damascus"}));}
 function pad2(n){return String(n).padStart(2,"0");}
 function fmt12(t){var p=String(t).split(":");var hh=+p[0],mm=p[1]||"00";var ap=hh<12?"صباحاً":"مساءً";var h12=hh%12;if(h12===0)h12=12;return h12+":"+mm+" "+ap;}
+var __preview=new URLSearchParams(location.search);
+function daypartOf(hour){if(hour>=4.5&&hour<6.5)return["dawn","فجر اللادقية"];if(hour>=6.5&&hour<11)return["morning","صباح اللادقية"];if(hour>=11&&hour<15)return["noon","ظهر اللادقية"];if(hour>=15&&hour<18)return["afternoon","عصر اللادقية"];if(hour>=18&&hour<20)return["sunset","مغرب اللادقية"];return["night","ليل اللادقية"];}
+function hijriMonth(){try{var parts=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",timeZone:"Asia/Damascus"}).formatToParts(new Date());for(var i=0;i<parts.length;i++)if(parts[i].type==="month")return parseInt(parts[i].value,10);}catch(e){}return 0;}
+function isRamadan(){return __preview.get("previewRamadan")==="1"||hijriMonth()===9;}
+var __wxKind="none";
+function setWeatherAnim(kind,label){
+ __wxKind=kind;var layer=$("wxLayer");if(!layer)return;
+ layer.className="wx-layer"+(kind!=="none"?" wx-"+kind:"");layer.innerHTML="";
+ var n=kind==="rain"||kind==="thunder"?22:(kind==="snow"?20:(kind==="wind"||kind==="fog"?6:0));
+ for(var i=0;i<n;i++){var d=document.createElement("i");d.style.insetInlineStart=(3+((i*37)%92))+"%";d.style.animationDelay=(-(i%9)*0.37)+"s";if(kind==="wind"||kind==="fog")d.style.top=(14+(i*13)%58)+"%";layer.appendChild(d);}
+ var dl=$("daypartLabel");if(dl&&label)dl.dataset.wx=label;
+}
+window.__weinnaWeather=function(w){
+ if(__preview.get("previewWeather")){var pk=__preview.get("previewWeather");setWeatherAnim(pk,"معاينة طقس");return;}
+ if(!w){setWeatherAnim("none","");return;}
+ var code=w.weather_code,wind=w.wind_speed_10m||0,kind="none",label="صافي";
+ if(code>=95){kind="thunder";label="رعد ومطر";}
+ else if((code>=71&&code<=77)||code===85||code===86||(w.snowfall||0)>0){kind="snow";label="ثلج";}
+ else if((code>=51&&code<=67)||(code>=80&&code<=82)||(w.rain||0)>0){kind="rain";label="مطر";}
+ else if(code===45||code===48){kind="fog";label="ضباب";}
+ else if(wind>=32){kind="wind";label="رياح قوية";}
+ else if(code>=2){kind="none";label="غيوم";}
+ setWeatherAnim(kind,label);
+ var sn=$("seaNote");if(sn)sn.textContent="طقس حي من Open-Meteo: "+label+" — توقع لا ضمان سلامة";
+};
 function updateClock(){var n=syriaNow();var c=$("liveClock"),ap=$("liveAmPm");var hh=n.getHours(),h12=hh%12;if(h12===0)h12=12;if(c)c.textContent=h12+":"+pad2(n.getMinutes())+":"+pad2(n.getSeconds());if(ap)ap.textContent=hh<12?"صباحاً":"مساءً";
  var g=$("gregDate"),hj=$("hijriDate");
  if(g)g.textContent=new Intl.DateTimeFormat("ar-SY-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Damascus"}).format(new Date());
- if(hj)try{hj.textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Damascus"}).format(new Date())+" هجري";}catch(e){hj.textContent="";}
+ if(hj)try{hj.textContent=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Damascus"}).format(new Date())+" هجري"+(isRamadan()?" · رمضان كريم":"");}catch(e){hj.textContent="";}
+ var dp=daypartOf(hh+n.getMinutes()/60),pv=__preview.get("previewDaypart");
+ if(pv&&["dawn","morning","noon","afternoon","sunset","night"].indexOf(pv)>-1)dp=[pv,daypartOf({dawn:5,morning:9,noon:13,afternoon:16,sunset:19,night:23}[pv])[1]];
+ var hc=$("headClock");if(hc)hc.dataset.daypart=dp[0];
+ var dl=$("daypartLabel");if(dl)dl.textContent=dp[1]+(dl.dataset.wx?" · "+dl.dataset.wx:"")+((pv||__preview.get("previewWeather")||__preview.get("previewRamadan"))?" · معاينة":"");
+ if(__preview.get("previewWeather")&&__wxKind==="none")window.__weinnaWeather(null);
  updatePrayerCountdown();}
 function prayerList(){if(!prayerTimes)return[];return [["الفجر",prayerTimes.Fajr],["الشروق",prayerTimes.Sunrise],["الظهر",prayerTimes.Dhuhr],["العصر",prayerTimes.Asr],["المغرب",prayerTimes.Maghrib],["العشاء",prayerTimes.Isha]].filter(function(x){return x[1];});}
 function renderPrayer(){var list=prayerList(),grid=$("prayerGrid");if(!grid||!list.length)return;var n=syriaNow(),mins=n.getHours()*60+n.getMinutes(),nextIdx=list.findIndex(function(x){var p=x[1].split(":");return (+p[0]*60+ +p[1])>mins;});
- grid.innerHTML=list.map(function(x,i){return '<div class="'+(i===nextIdx?'next':'')+'"><span>'+x[0]+'</span><b>'+x[1].slice(0,5)+'</b></div>';}).join("");
+ grid.innerHTML=list.map(function(x,i){return '<div class="'+(i===nextIdx?'next':'')+'"><span>'+x[0]+'</span><b>'+fmt12(x[1])+'</b></div>';}).join("");
  var next=nextIdx>=0?list[nextIdx]:list[0];$("nextPrayer").textContent="الأذان القادم: "+next[0]+" "+fmt12(next[1]);
  $("nextPrayerNote").textContent=nextIdx>=0?"مواعيد أذان اليوم في اللاذقية":"فجر الغد في اللاذقية";updatePrayerCountdown();}
-function updatePrayerCountdown(){var el=$("prayerCountdown");if(!el||!prayerTimes)return;var list=prayerList(),n=syriaNow(),cur=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),target=null;
- for(var i=0;i<list.length;i++){var p=list[i][1].split(":");var t=(+p[0])*3600+(+p[1])*60;if(t>cur){target=t;break;}}
- if(target===null){var f=list[0][1].split(":");target=(+f[0])*3600+(+f[1])*60+86400;}
- var d=target-cur;el.textContent=Math.floor(d/3600)+":"+pad2(Math.floor(d%3600/60))+":"+pad2(d%60);}
+var __prayerNotified={};
+function prayerNotifyOn(){try{return localStorage.getItem("weinna-prayer-notify")==="1";}catch(e){return false;}}
+function togglePrayerNotify(){
+ var on=!prayerNotifyOn();
+ try{localStorage.setItem("weinna-prayer-notify",on?"1":"0");}catch(e){}
+ var b=$("prayerNotifyBtn");if(b)b.setAttribute("aria-pressed",on?"true":"false");
+ if(on&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission();
+ toast(on?"تنبيه الأذان مفعّل":"تنبيه الأذان متوقف",on?"سننبهك داخل الصفحة عند دخول الوقت، وبإشعار متصفح إن سمحت به.":"لن تصلك تنبيهات أذان من هذه الصفحة.");
+}
+function updatePrayerCountdown(){var card=$("prayerCard"),btn=$("prayerNotifyBtn");
+ if(btn)btn.setAttribute("aria-pressed",prayerNotifyOn()?"true":"false");
+ if(card)card.classList.toggle("ramadan",isRamadan());
+ var el=$("prayerCountdown");if(!el)return;if(!prayerTimes){var rb0=$("ramadanBox");if(rb0&&isRamadan())rb0.textContent="رمضان كريم · عدّاد الإفطار/السحور يظهر عند جلب مواعيد الأذان.";return;}var list=prayerList(),n=syriaNow(),cur=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),target=null,nextName="";
+ for(var i=0;i<list.length;i++){var p=list[i][1].split(":");var t=(+p[0])*3600+(+p[1])*60;if(t>cur){target=t;nextName=list[i][0];break;}}
+ if(target===null){var f=list[0][1].split(":");target=(+f[0])*3600+(+f[1])*60+86400;nextName=list[0][0];}
+ var d=target-cur;el.textContent=Math.floor(d/3600)+":"+pad2(Math.floor(d%3600/60))+":"+pad2(d%60);
+ var nowName="",pv=__preview.get("previewPrayer");
+ list.forEach(function(x){var pp=x[1].split(":");var tt=(+pp[0])*3600+(+pp[1])*60;if(cur>=tt&&cur<tt+120&&x[0]!=="الشروق")nowName=x[0];});
+ if(pv==="now")nowName=nextName;
+ if(card){card.classList.toggle("now",!!nowName);card.classList.toggle("soon",!nowName&&(d<=900||pv==="soon"));}
+ var note=$("nextPrayerNote");
+ if(note&&nowName)note.textContent="حان الآن وقت أذان "+nowName+" في اللاذقية";
+ else if(note&&(d<=900||pv==="soon"))note.textContent="قرب أذان "+nextName+" — بقي أقل من 15 دقيقة";
+ if(nowName&&prayerNotifyOn()){
+  var key=new Date().toDateString()+"-"+nowName;
+  if(!__prayerNotified[key]){__prayerNotified[key]=1;toast("حان وقت أذان "+nowName,"مواعيد اللاذقية — قد تختلف دقائق عن مسجدك المحلي.");
+   if("Notification" in window&&Notification.permission==="granted"){try{new Notification("أذان "+nowName+" — اللاذقية",{body:"حان وقت الأذان. قد تختلف دقائق عن المسجد المحلي."});}catch(e){}}}
+ }
+ var rb=$("ramadanBox");
+ if(rb&&isRamadan()){
+  function sec(t){var q=String(t||"").split(":");return (+q[0])*3600+(+q[1]||0)*60;}
+  var fajr=sec(prayerTimes.Fajr),magh=sec(prayerTimes.Maghrib),label,tt2;
+  if(cur<fajr){label="بقي للسحور (الفجر "+fmt12(prayerTimes.Fajr)+")";tt2=fajr-cur;}
+  else if(cur<magh){label="بقي للإفطار (المغرب "+fmt12(prayerTimes.Maghrib)+")";tt2=magh-cur;}
+  else{label="بقي لسحور الغد (الفجر "+fmt12(prayerTimes.Fajr)+")";tt2=fajr+86400-cur;}
+  rb.innerHTML="رمضان كريم · "+label+": <b>"+Math.floor(tt2/3600)+":"+pad2(Math.floor(tt2%3600/60))+":"+pad2(tt2%60)+"</b>";
+ }
+}
 function loadPrayer(){var n=syriaNow(),key=n.getFullYear()+"-"+pad2(n.getMonth()+1)+"-"+pad2(n.getDate());
  try{var cached=JSON.parse(localStorage.getItem("weinna-prayer")||"null");if(cached&&cached.date===key){prayerTimes=cached.times;renderPrayer();}}catch(e){}
  var url="https://api.aladhan.com/v1/timings/"+pad2(n.getDate())+"-"+pad2(n.getMonth()+1)+"-"+n.getFullYear()+"?latitude=35.5317&longitude=35.7917&method=3&school=0&timezonestring=Asia/Damascus";
