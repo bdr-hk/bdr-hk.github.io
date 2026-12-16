@@ -973,6 +973,63 @@ body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),v
 .filter-panel h3{font-size:13px;font-weight:900;color:var(--muted);margin-bottom:9px}
 #secWeather .sea-strip{margin-top:0}
 @media(max-width:380px){.group-tabs button{font-size:11.5px}}
+
+/* ===== أنيميشن خاص بكل محافظة 2026-12-17.21 ===== */
+.prov-hero .ph-art .prov-anim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pa-boat{animation:paBoat 7s ease-in-out infinite alternate}
+@keyframes paBoat{from{transform:translate(-14px,2px) rotate(-2deg)}to{transform:translate(20px,-2px) rotate(2.5deg)}}
+.pa-wave{animation:paWave 3.2s linear infinite}
+@keyframes paWave{from{transform:translateX(0)}to{transform:translateX(-24px)}}
+.pa-beam{transform-origin:101px 40px;animation:paBeam 6s ease-in-out infinite alternate}
+@keyframes paBeam{from{transform:rotate(-16deg);opacity:.35}to{transform:rotate(20deg);opacity:.75}}
+.pa-ship{animation:paShip 9s ease-in-out infinite alternate}
+@keyframes paShip{from{transform:translate(-8px,0)}to{transform:translate(16px,-2px)}}
+.pa-petal{animation:paPetal 5.5s ease-in infinite}
+.pa-petal.p2{animation-delay:1.4s}.pa-petal.p3{animation-delay:2.7s}.pa-petal.p4{animation-delay:3.9s}
+@keyframes paPetal{0%{transform:translate(0,-6px) rotate(0);opacity:0}18%{opacity:.95}100%{transform:translate(-16px,58px) rotate(160deg);opacity:0}}
+.pa-bloom{transform-box:fill-box;transform-origin:center;animation:paBloom 3.6s ease-in-out infinite alternate}
+@keyframes paBloom{from{transform:scale(.82)}to{transform:scale(1.14)}}
+.pa-leaf{animation:paLeaf 6s ease-in-out infinite}
+.pa-leaf.l2{animation-delay:1.8s}.pa-leaf.l3{animation-delay:3.4s}
+@keyframes paLeaf{0%{transform:translate(0,0) rotate(0);opacity:0}20%{opacity:.9}100%{transform:translate(-34px,16px) rotate(-120deg);opacity:0}}
+.pa-sway{transform-box:fill-box;transform-origin:bottom center;animation:paSway 4.4s ease-in-out infinite alternate}
+@keyframes paSway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.pa-flag{transform-box:fill-box;transform-origin:left center;animation:paFlag 1.15s ease-in-out infinite alternate}
+.pa-flag.f2{animation-delay:.35s}
+@keyframes paFlag{from{transform:skewY(-7deg) scaleX(.94)}to{transform:skewY(7deg) scaleX(1.05)}}
+.pa-flow{stroke-dasharray:7 9;animation:paFlow 1.15s linear infinite}
+@keyframes paFlow{to{stroke-dashoffset:-32}}
+.pa-drop{animation:paDrop 1.9s ease-in infinite}
+.pa-drop.d2{animation-delay:.6s}.pa-drop.d3{animation-delay:1.2s}
+@keyframes paDrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:.95}100%{transform:translateY(26px);opacity:0}}
+.pa-hand-m{transform-origin:70px 52px;animation:paHand 14s linear infinite}
+.pa-hand-h{transform-origin:70px 52px;animation:paHand 84s linear infinite}
+@keyframes paHand{to{transform:rotate(360deg)}}
+.pa-olive{animation:paOlive 3s ease-in-out infinite alternate}
+.pa-olive.o2{animation-delay:.7s}.pa-olive.o3{animation-delay:1.3s}
+@keyframes paOlive{from{transform:translateY(0)}to{transform:translateY(3.5px)}}
+@media(prefers-reduced-motion:reduce){.pa-boat,.pa-wave,.pa-beam,.pa-ship,.pa-petal,.pa-bloom,.pa-leaf,.pa-sway,.pa-flag,.pa-flow,.pa-drop,.pa-hand-m,.pa-hand-h,.pa-olive{animation:none}}
+
+/* ===== أزرار موحدة 2026-12-17.21: أحجام ومسافات ومحاذاة وحالات واحدة ===== */
+:root{--btn-r:16px;--btn-h:48px}
+button{font-family:inherit}
+.prov-chips{display:flex;flex-wrap:wrap;gap:8px}
+.prov-chip{min-height:42px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;transition:transform .16s,box-shadow .16s,background .25s}
+.prov-chip:active,.chip:active,.subchip:active,.cat:active,.group-tabs button:active{transform:scale(.96)}
+.chips,.subchips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.subchip{min-height:44px;padding:10px 15px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:transform .16s,background .2s,color .2s}
+.chip.on,.subchip.on{background:linear-gradient(145deg,var(--hero2,var(--teal)),var(--navy));color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(7,59,76,.24)}
+.group-tabs button{min-height:54px}
+.group-tabs button.on{background:linear-gradient(145deg,var(--hero2,var(--teal)),var(--navy))}
+.cats{gap:10px}
+.cat{min-height:112px;border-radius:var(--btn-r)}
+.btn,.route-cta{min-height:54px;border-radius:var(--btn-r);display:flex;align-items:center;justify-content:center;gap:8px}
+.act{min-height:76px;border-radius:var(--btn-r)}
+nav.bottom button{min-height:56px;border-radius:14px}
+nav.bottom button.active{color:#fff}
+.syria-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.syria-actions button{min-height:52px;border-radius:var(--btn-r);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+@media(max-width:360px){.prov-chip{padding:8px 11px;font-size:12.5px}.chip,.subchip{padding:9px 12px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1536,6 +1593,20 @@ function provArt(id){
  if(id==="idlib")return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 96c24-20 48-24 72-12 22 11 44 10 68-4v40H0Z" fill="'+s+'"/><path d="M70 96c0-26 4-44 18-60" fill="none" stroke="'+w+'" stroke-width="4" stroke-linecap="round"/><g fill="'+w+'"><ellipse cx="76" cy="52" rx="11" ry="5" transform="rotate(-38 76 52)"/><ellipse cx="90" cy="42" rx="11" ry="5" transform="rotate(-20 90 42)"/><ellipse cx="66" cy="66" rx="11" ry="5" transform="rotate(24 66 66)"/></g><g fill="#3d4a22"><circle cx="84" cy="58" r="5"/><circle cx="72" cy="74" r="5"/><circle cx="96" cy="48" r="4.4"/></g></svg>';
  return '<svg viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="'+w+'" stroke-width="4" stroke-linecap="round"><path d="M18 96V54c0-18 12-30 26-30"/><path d="M52 96V44c0-16 10-26 22-26"/><path d="M86 96V54c0-18 12-30 26-30"/></g><circle cx="70" cy="26" r="8" fill="#F4C95D"/><path d="M8 104h124" stroke="'+s+'" stroke-width="5" stroke-linecap="round"/></svg>';
 }
+
+/* طبقة أنيميشن حية خاصة بكل محافظة فوق رسمتها */
+function provAnim(id){
+ var w='rgba(255,255,255,.92)';
+ if(id==="latakia")return '<g class="pa-wave" fill="none" stroke="'+w+'" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M-24 100c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0"/></g><g class="pa-boat"><path d="M96 84 96 60l15 24Z" fill="#fff"/><path d="M93 84 93 66 82 84Z" fill="rgba(255,255,255,.65)"/><path d="M78 88h38l-6 9H86Z" fill="#073B4C"/></g>';
+ if(id==="tartus")return '<path class="pa-beam" d="M101 40 140 24v30Z" fill="rgba(244,201,93,.5)"/><g class="pa-ship"><path d="M22 98h34l-5 8H29Z" fill="#073B4C"/><rect x="34" y="88" width="12" height="10" rx="2" fill="#fff"/><path d="M40 88V76" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><g class="pa-wave" fill="none" stroke="'+w+'" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M-24 112c12-9 24-9 36 0s24 9 36 0 24-9 36 0 24 9 36 0 24-9 36 0"/></g>';
+ if(id==="damascus")return '<g fill="#fff"><g class="pa-bloom"><circle cx="118" cy="26" r="5"/><circle cx="118" cy="26" r="2" fill="#F4C95D"/></g><g class="pa-bloom"><circle cx="22" cy="44" r="4.4"/><circle cx="22" cy="44" r="1.8" fill="#F4C95D"/></g><ellipse class="pa-petal" cx="108" cy="34" rx="5" ry="3" fill="rgba(255,255,255,.95)"/><ellipse class="pa-petal p2" cx="88" cy="22" rx="4.4" ry="2.6" fill="rgba(255,255,255,.9)"/><ellipse class="pa-petal p3" cx="124" cy="48" rx="4.6" ry="2.8" fill="rgba(255,255,255,.92)"/><ellipse class="pa-petal p4" cx="34" cy="30" rx="4.2" ry="2.5" fill="rgba(255,255,255,.9)"/></g>';
+ if(id==="rifdimashq")return '<g fill="rgba(255,255,255,.9)"><ellipse class="pa-leaf" cx="122" cy="30" rx="7" ry="3.4" transform="rotate(-24 122 30)"/><ellipse class="pa-leaf l2" cx="104" cy="48" rx="6" ry="3" transform="rotate(18 104 48)"/><ellipse class="pa-leaf l3" cx="130" cy="58" rx="6.4" ry="3.1" transform="rotate(-12 130 58)"/></g><g class="pa-sway"><path d="M118 112V84M118 92c-7-2-11-7-12-14M118 89c7-2 10-8 11-14" stroke="'+w+'" stroke-width="3.6" fill="none" stroke-linecap="round"/><g fill="#f0a04b"><circle cx="106" cy="76" r="4.4"/><circle cx="130" cy="72" r="4.4"/><circle cx="118" cy="82" r="4.4"/></g></g>';
+ if(id==="aleppo")return '<path d="M70 30V12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path class="pa-flag" d="M70 12h24l-6 6 6 6H70Z" fill="#ce1126"/><path d="M50 38V24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path class="pa-flag f2" d="M50 24h17l-4.5 4.5L67 33H50Z" fill="#007a3d"/><path d="M92 38V24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path class="pa-flag" d="M92 24h17l-4.5 4.5L109 33H92Z" fill="#111"/>';
+ if(id==="hama")return '<path class="pa-flow" d="M92 96c14-6 28-6 42 0" fill="none" stroke="#bfe6f2" stroke-width="4" stroke-linecap="round"/><path class="pa-flow" d="M86 108c16-7 32-7 48 0" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3.4" stroke-linecap="round"/><g fill="#dff4fb"><circle class="pa-drop" cx="98" cy="72" r="3.2"/><circle class="pa-drop d2" cx="86" cy="80" r="2.8"/><circle class="pa-drop d3" cx="110" cy="78" r="3"/></g>';
+ if(id==="homs")return '<line class="pa-hand-h" x1="70" y1="52" x2="70" y2="45" stroke="#3a3630" stroke-width="3.4" stroke-linecap="round"/><line class="pa-hand-m" x1="70" y1="52" x2="70" y2="42" stroke="#c07a2e" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="52" r="2.4" fill="#3a3630"/>';
+ if(id==="idlib")return '<g class="pa-sway"><path d="M112 112c0-22 3-38 14-52" fill="none" stroke="'+w+'" stroke-width="4" stroke-linecap="round"/><g fill="'+w+'"><ellipse cx="116" cy="76" rx="10" ry="4.6" transform="rotate(-36 116 76)"/><ellipse cx="128" cy="66" rx="10" ry="4.6" transform="rotate(-18 128 66)"/></g><g fill="#3d4a22"><circle class="pa-olive" cx="122" cy="82" r="4.6"/><circle class="pa-olive o2" cx="112" cy="90" r="4.6"/><circle class="pa-olive o3" cx="132" cy="74" r="4.2"/></g></g>';
+ return '';
+}
 function applySectionOrder(g){
  var ord=g.order||SYRIA.order;
  ord.forEach(function(id,i){var el=document.getElementById(id);if(el)el.style.order=String(10+i);});
@@ -1576,7 +1647,7 @@ function applyProvinceChrome(){
  var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",g.c1);
  applySectionOrder(g);
  var hero=$("provHero");
- if(hero)hero.innerHTML='<div class="ph-txt"><span class="ph-tag">'+g.tag+'</span><h2>وينّا '+g.title+'؟</h2><p>'+g.hero+'</p></div><div class="ph-art">'+provArt(g.id)+'</div>';
+ if(hero)hero.innerHTML='<div class="ph-txt"><span class="ph-tag">'+g.tag+'</span><h2>وينّا '+g.title+'؟</h2><p>'+g.hero+'</p></div><div class="ph-art">'+provArt(g.id)+'<svg class="prov-anim" viewBox="0 0 140 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+provAnim(g.id)+'</svg></div>';
  document.title="وينّا "+g.title+"؟ — دليل "+g.name+" اليومي";
  var t=$("appTitle");if(t)t.innerHTML="وينّا "+g.title+'<span class="q">؟</span>';
  var sl=$("appSlogan"); if(sl)sl.textContent=g.slogan;
