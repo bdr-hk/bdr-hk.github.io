@@ -551,6 +551,47 @@ html[data-theme="dark"] .place{background:linear-gradient(150deg,#0d3d50,#082f40
 .fact .unknown{color:var(--muted);font-weight:700}
 .detail-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 @media(max-width:380px){.detail-grid{grid-template-columns:1fr}.detail-actions{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Clean buttons + bottom nav + subcategories 2026-12-16.12 ===== */
+.app{padding-bottom:132px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:start;min-height:112px;padding:13px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(7,59,76,.07);overflow:hidden;transition:transform .16s cubic-bezier(.2,.9,.3,1.35),box-shadow .18s}
+.cat::before,.cat::after{content:none!important}
+.cat:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(7,59,76,.12)}
+.cat:active{transform:scale(.965)}
+.cat .cat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat .ic{width:44px;height:44px;flex:none;margin:0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 62%,#073B4C))!important;box-shadow:0 7px 15px color-mix(in srgb,var(--c) 38%,transparent);animation:none}
+.cat .cat-count{position:static;display:inline-flex;flex:none;width:auto;align-items:center;justify-content:center;background:var(--soft);color:var(--c);border:0;font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px;line-height:1.5;white-space:nowrap}
+html[data-theme="dark"] .cat .cat-count{background:color-mix(in srgb,var(--c) 26%,transparent);color:#fff}
+.cat .cat-txt{display:block;min-width:0}
+.cat .cat-txt b{display:block;font-size:15px;font-weight:900;line-height:1.5;color:var(--ink)}
+.cat .cat-txt small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.6;margin-top:1px;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.group-head{margin:20px 2px 11px}
+.group-head .gh-ic{width:32px;height:32px;font-size:15px;border-radius:11px}
+.group-head h3{font-size:16px}
+.group-head p{font-size:11.5px}
+nav.bottom{bottom:10px;left:50%;transform:translateX(-50%);margin:0;width:calc(100% - 20px);max-width:460px;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px rgba(7,59,76,.28);display:flex;align-items:flex-end;gap:2px}
+@media(min-width:720px){nav.bottom{bottom:18px;border-radius:24px}}
+nav.bottom{overflow:visible}nav.bottom button{overflow:visible;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:16px;color:var(--muted);font-size:11px;font-weight:800;line-height:1.4;background:transparent;border:0;font-family:inherit;transition:color .18s,transform .15s}
+nav.bottom button:active{transform:scale(.94)}
+nav.bottom button .ic{display:flex;align-items:center;justify-content:center;width:38px;height:27px;margin:0;border-radius:999px;transition:background .18s,transform .18s}
+nav.bottom button.active{color:var(--navy)}
+html[data-theme="dark"] nav.bottom button.active{color:#fff}
+nav.bottom button.active .ic{background:var(--teal-soft);margin:0;transform:translateY(-1px)}
+nav.bottom button.nav-center{color:var(--coral)}
+nav.bottom button.nav-center .ic{width:50px;height:50px;margin:-24px 0 1px;border-radius:50%;background:linear-gradient(150deg,var(--coral),#c94f5e);color:#fff;border:4px solid var(--card);box-shadow:0 12px 24px rgba(201,79,94,.42)}
+nav.bottom button.nav-center.active{color:var(--coral)}
+nav.bottom button.nav-center.active .ic{background:linear-gradient(150deg,var(--coral),#c94f5e);margin:-24px 0 1px}
+.subchips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subchips::-webkit-scrollbar{display:none}
+.subchips:empty{display:none;padding:0}
+.subchip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:999px;background:var(--card);border:1.5px dashed color-mix(in srgb,var(--teal) 45%,transparent);color:var(--ink);font-size:12.5px;font-weight:800;font-family:inherit;transition:all .16s}
+.subchip .n{background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:1px 7px;font-size:11px;font-weight:900}
+.subchip.on{background:linear-gradient(145deg,var(--teal),var(--navy));border-style:solid;border-color:transparent;color:#fff;box-shadow:0 7px 16px rgba(17,138,178,.34)}
+.subchip.on .n{background:rgba(255,255,255,.24);color:#fff}
+.subchip:active{transform:scale(.95)}
+@media(max-width:360px){.cats{gap:8px}.cat{padding:11px 12px;min-height:106px}.cat .cat-txt b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cat,nav.bottom button,.subchip{transition:none}}
 </style>
 </head>
 <body>
@@ -662,7 +703,7 @@ html[data-theme="dark"] .place{background:linear-gradient(150deg,#0d3d50,#082f40
 <div class="page-head"><h2>دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. <b>الصح الذهبية</b> تعني مكاناً موثقاً بمصدر رسمي/موثوق، وبلا صح يعني مضافاً من الناس أو بانتظار التوثيق. الأرقام لا تظهر إلا موثقة.</p></div>
 <section class="block"><input class="field" id="q" type="search" placeholder="دوّر: فرن، صيدلية، مشفى، كازية، موعد…" aria-label="بحث" oninput="renderResults()"></section>
 <section class="block"><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></section>
-<section class="block"><div class="chips" id="chips"></div>
+<section class="block"><div class="chips" id="chips"></div><div class="subchips" id="subChips" aria-label="تصنيفات فرعية"></div>
 <div class="sortbar"><span>رتّب:</span><select id="sortSel" class="sortsel" onchange="setSort(this.value)" aria-label="ترتيب النتائج"><option value="smart">الأهم هلق</option><option value="near">الأقرب</option><option value="open">المفتوح أولاً</option><option value="fresh">الأحدث تحديثاً</option></select><span class="sortcount" id="resultCount"></span></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
@@ -907,7 +948,7 @@ var PLACES=[
 {"id": "hosp18", "cat": "hospital", "name": "مشفى الياسمين الإسعافي", "area": "بيت ياشوط، جبلة", "dist": "—", "status": "بانتظار تحقق", "st": "warn", "updated": "16 كانون الأول 2026", "phone": null, "hours": "تحقق قبل الذهاب", "desc": "وارد في الخرائط فقط وطبيعته بانتظار تحقق، لذلك لا يحمل الصح الذهبية بعد.", "src": "خرائط منشورة — تحقق حديث مطلوب", "v": 0, "car": "—", "walk": "—", "km": "—"}
 ];
 var EMERG=[["110","إسعاف"],["112","شرطة النجدة"],["113","إطفاء ودفاع مدني"],["115","مرور"],["119","تموين"]];
-var state={cat:"all",group:"all",sort:"smart",favs:{},user:null,place:null,mode:"car",reportState:"يوجد وقود",points:0,theme:null,quietFrom:"23:00",quietTo:"07:00",
+var state={cat:"all",group:"all",sub:"all",sort:"smart",favs:{},user:null,place:null,mode:"car",reportState:"يوجد وقود",points:0,theme:null,quietFrom:"23:00",quietTo:"07:00",
  alerts:{pharmacy:true,fuel:true,price:false,sea:true,tishreen:true,events:false}};
 var ALERT_TYPES=[
 ["pharmacy","صيدلية مناوبة قريبة","مساءً، حسب حيّك المفضل"],
@@ -1002,8 +1043,8 @@ function renderHome(){
   html+='<div class="group-head"><span class="gh-ic">'+g.ic+'</span><span><h3>'+g.name+'</h3><p>'+g.desc+'</p></span></div><div class="cats">';
   g.cats.forEach(function(c){
    var cnt=PLACES.filter(function(p){return p.cat===c;}).length;
-   var desc={pharmacy:"مناوبة ودواء",fuel:"بنزين ومازوت",hospital:"إسعاف وعلاج",emergency:"اتصال مباشر",bakery:"أفران حكومية",supermarket:"مواد يومية",restaurant:"أكل وقهوة",clothes:"أسواق وألبسة",repair:"ورش وحرف",telecom:"هواتف وخدمة",bookstore:"كتب وقرطاسية",lost:"مفقودات ولقيات",market:"أسعار يومية",utilities:"مي وكهربا",events:"مواعيد قادمة",transport:"طريق ومواقف",sea:"موج وطقس",userplaces:"من الناس، بلا ختم ذهبي"}[c]||"خدمة يومية";
-   html+='<button class="cat" style="--c:'+CATS[c].color+';--soft:'+CATS[c].soft+'" onclick="openCat(\''+c+'\')" aria-label="'+CATS[c].name+'"><span class="cat-count">'+(cnt?cnt+" مكان":"خدمة")+'</span><span class="ic">'+catIcon(c,28,"#fff")+'</span><span class="cat-txt"><b>'+CATS[c].name+'</b><small>'+desc+'</small></span></button>';
+   var desc={pharmacy:"مناوبة الليلة ودواء",fuel:"حالة الوقود اليوم",hospital:"عام وخاص ومتخصص",emergency:"اتصال مباشر",bakery:"أفران حكومية",lost:"مفقودات ولقيات",utilities:"انقطاع وعودة",events:"رياضة وثقافة وعطل",transport:"كراجات وازدحام",sea:"موج وسباحة",userplaces:"من الناس، بلا ختم"}[c]||"خدمة يومية";
+   html+='<button class="cat" style="--c:'+CATS[c].color+';--soft:'+CATS[c].soft+'" onclick="openCat(\''+c+'\')" aria-label="'+CATS[c].name+'"><span class="cat-top"><span class="ic">'+catIcon(c,24,"#fff")+'</span><span class="cat-count">'+(cnt?cnt:"خدمة")+'</span></span><span class="cat-txt"><b>'+CATS[c].name+'</b><small>'+desc+'</small></span></button>';
   });
   html+='</div>';
  });
@@ -1017,6 +1058,52 @@ function renderHome(){
  });
  $("emergList").innerHTML=el;
 }
+
+/* ===== Subcategories: deeper classification for every section ===== */
+var SUBCATS={
+ events:[["sport","رياضية · تشرين"],["culture","ثقافية"],["official","رسمية وعامة"],["holiday","عطل ومناسبات"]],
+ pharmacy:[["duty","مناوبة اليوم"],["verified","موثقة بالصح الذهبية"],["pending","بانتظار توثيق"]],
+ hospital:[["public","مشافٍ عامة"],["private","مشافٍ خاصة"],["specialized","متخصصة"]],
+ bakery:[["latakia","اللاذقية"],["jableh","جبلة"],["countryside","القرداحة والحفة والريف"]],
+ fuel:[["info","فيها معلومة اليوم"],["waiting","بانتظار بلاغ"]],
+ utilities:[["water","مياه"],["electric","كهرباء"]],
+ transport:[["transit","نقل وكراجات"],["road","طريق وازدحام"],["parking","مواقف"]],
+ sea:[["weather","طقس وموج"],["beach","شواطئ وسباحة"]],
+ lost:[["lost","ضاع مني"],["found","لقيت شي"]],
+ userplaces:[["pending","بانتظار توثيق"]]
+};
+function placeSubs(p){
+ var t=(p.name+" "+(p.status||"")+" "+(p.area||""));
+ switch(p.cat){
+  case "events":
+   if(/تشرين|مباراة|ملعب/.test(t))return["sport"];
+   if(/عطلة|عيد|رأس السنة/.test(t))return["holiday"];
+   if(/ثقاف|مسرح|كورال|رسومي|خيال الظل/.test(t))return["culture"];
+   return["official"];
+  case "pharmacy":
+   var r=[isVerified(p)?"verified":"pending"]; if(p.duty===1)r.push("duty"); return r;
+  case "hospital":
+   if(/قلب|توليد|أطفال|تخصصي/.test(t))return["specialized"];
+   if(/عام|وطني|جامعي/.test(t))return["public"];
+   return["private"];
+  case "bakery":
+   if(/جبلة|بيت ياشوط/.test(p.area))return["jableh"];
+   if(/قرداحة|حفة|بهلولية|مزيرعة|خربة/.test(p.area))return["countryside"];
+   return["latakia"];
+  case "fuel": return /لا معلومة/.test(p.status||"")?["waiting"]:["info"];
+  case "utilities": return["water","electric"];
+  case "transport":
+   if(/موقف|مواقف/.test(t))return["parking"];
+   if(/طريق|ازدحام|مرور/.test(t))return["road"];
+   return["transit"];
+  case "sea": return /شاطئ|سباحة/.test(t)?["beach"]:["weather"];
+  case "lost": return /لقيت/.test(t)?["found"]:["lost"];
+  case "userplaces": return["pending"];
+  default: return[];
+ }
+}
+function subName(cat,id){var s=SUBCATS[cat]||[];for(var i=0;i<s.length;i++)if(s[i][0]===id)return s[i][1];return "";}
+function setSub(s){state.sub=s;renderChips();renderResults();}
 function renderChips(){
  var gt="";
  GROUPS.forEach(function(g){
@@ -1029,11 +1116,25 @@ function renderChips(){
   html+='<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+CATS[c].name+'</button>';
  });
  $("chips").innerHTML=html;
+ var sh="";
+ if(state.cat!=="all"&&SUBCATS[state.cat]){
+  var subs=SUBCATS[state.cat].map(function(s){
+   return {id:s[0],name:s[1],n:PLACES.filter(function(p){return p.cat===state.cat&&placeSubs(p).indexOf(s[0])>-1;}).length};
+  }).filter(function(s){return s.n>0||s.id==="duty";});
+  if(subs.length){
+   var total=PLACES.filter(function(p){return p.cat===state.cat;}).length;
+   sh+='<button class="subchip'+(state.sub==="all"?" on":"")+'" onclick="setSub(\'all\')">الكل<span class="n">'+total+'</span></button>';
+   subs.forEach(function(s){
+    sh+='<button class="subchip'+(state.sub===s.id?" on":"")+'" onclick="setSub(\''+s.id+'\')">'+s.name+'<span class="n">'+s.n+'</span></button>';
+   });
+  }
+ }
+ $("subChips").innerHTML=sh;
 }
-function setGroup(g){state.group=g;state.cat="all";renderChips();renderResults();}
+function setGroup(g){state.group=g;state.cat="all";state.sub="all";renderChips();renderResults();}
 function setSort(v){state.sort=v;renderResults();}
-function setCat(c){state.cat=c;renderChips();renderResults();}
-function openCat(c){state.cat=c;state.group="all";for(var i=1;i<GROUPS.length;i++){if(GROUPS[i].cats.indexOf(c)>-1){state.group=GROUPS[i].id;break;}}renderChips();renderResults();go("explore");}
+function setCat(c){state.cat=c;state.sub="all";renderChips();renderResults();}
+function openCat(c){state.cat=c;state.sub="all";state.group="all";for(var i=1;i<GROUPS.length;i++){if(GROUPS[i].cats.indexOf(c)>-1){state.group=GROUPS[i].id;break;}}renderChips();renderResults();go("explore");}
 function placeCard(p){
  return '<button class="place" onclick="openPlace(\''+p.id+'\')" aria-label="تفاصيل '+esc(p.name)+'">'
  +'<span class="ic" style="background:'+CATS[p.cat].soft+'">'+catIcon(p.cat,28)+'</span>'
@@ -1056,7 +1157,8 @@ function renderResults(){
   if(gcats.indexOf(p.cat)===-1)return false;
   if(state.cat!=="all"&&state.cat!=="emergency"&&p.cat!==state.cat)return false;
   if(state.cat==="emergency")return false;
-  if(q&&(p.name+" "+p.area+" "+CATS[p.cat].name).indexOf(q)===-1)return false;
+  if(state.sub!=="all"&&state.cat!=="all"&&placeSubs(p).indexOf(state.sub)===-1)return false;
+  if(q&&(p.name+" "+p.area+" "+CATS[p.cat].name+" "+placeSubs(p).map(function(s){return subName(p.cat,s);}).join(" ")).indexOf(q)===-1)return false;
   return true;
  });
  var prio={pharmacy:0,fuel:1,hospital:2,emergency:3,bakery:4,supermarket:5,restaurant:6,clothes:7,repair:8,telecom:9,bookstore:10,utilities:11,market:12,transport:13,sea:14,events:15,lost:16};
@@ -1070,7 +1172,8 @@ function renderResults(){
  var rc=$("resultCount");if(rc)rc.textContent=list.length?list.length+" نتيجة":"";
  if(state.cat==="emergency"){$("results").innerHTML='<div class="empty"><span class="big-ic">☎️</span>الأرقام المؤكدة أعلاه. أرقام أخرى (مياه، كهرباء) لا تُعرض قبل تحقق مباشر منها.</div>';return;}
  $("results").innerHTML=list.length?list.map(placeCard).join("")
-  :'<div class="empty"><span class="big-ic">🌊</span>لا نتائج مطابقة لبحثك بهالمجموعة.<br>جرّب كلمة أخرى أو بدّل التبويب فوق.</div>';
+  :(state.cat==="pharmacy"&&state.sub==="duty"?'<div class="empty"><span class="big-ic">💊</span>مناوبة اليوم بانتظار نشرة نقابة صيادلة اللاذقية الأسبوعية.<br>ما مننشر أسماء مناوبة بلا مصدر موثق — شوف «الكل» للاتصال بالصيدليات الموثقة.</div>'
+  :'<div class="empty"><span class="big-ic">🌊</span>لا نتائج مطابقة لبحثك بهالمجموعة.<br>جرّب كلمة أخرى أو بدّل التبويب فوق.</div>');
 }
 
 
@@ -1515,7 +1618,7 @@ function submitAccident(){
 <script>
 /* AUTO-UPDATE: live content, sea weather, app version check, offline cache */
 (function(){
- var CONTENT_VERSION="2026-12-16.11";
+ var CONTENT_VERSION="2026-12-16.12";
  try{localStorage.setItem("weinna-last-open",new Date().toISOString());}catch(e){}
  if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});
