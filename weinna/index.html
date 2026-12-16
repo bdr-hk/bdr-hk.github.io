@@ -965,6 +965,14 @@ body[data-gov] .waves svg.w2 path{fill:var(--wave2)}
 body[data-gov]{background:linear-gradient(180deg,var(--navy) 0,var(--hero1) 34%,var(--wave1) 100%)}
 html[data-theme="dark"] body[data-gov]{background:linear-gradient(180deg,#02161f,var(--navy) 60%,var(--hero1))}
 body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),var(--hero1) 55%,var(--hero2));border-bottom-color:var(--hero-accent);transition:background .7s ease,border-color .7s ease}
+
+/* ===== تنظيم موحد 2026-12-17.20 ===== */
+.group-tabs{grid-template-columns:repeat(3,1fr)}
+.cat-group{margin-bottom:12px}
+.cat-group .group-head h3{font-size:16px;font-weight:900}
+.filter-panel h3{font-size:13px;font-weight:900;color:var(--muted);margin-bottom:9px}
+#secWeather .sea-strip{margin-top:0}
+@media(max-width:380px){.group-tabs button{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -1032,10 +1040,10 @@ body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),v
 </div><div class="note" id="fuelNote" style="margin-top:8px">جارٍ جلب أسعار المحروقات…</div></div>
 </div>
 <div class="note" id="priceNote">جارٍ جلب الأسعار الحية من Insighter+…</div>
-<button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-head"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b id="seaTitle">البحر والطقس اليوم</b><small id="seaSub">حرارة الهواء والماء، الرياح وارتفاع الموج على الشاطئ</small></span><span class="sea-chev">‹</span></span><span class="sea-grid" id="seaGrid"><span class="sea-chip wide"><b>جارٍ جلب طقس البحر الحي…</b></span></span><span class="sea-src" id="seaNote">المصدر: Open-Meteo — توقع لا ضمان سلامة. تحقق من حالة البحر قبل السباحة أو الإبحار.</span></button></section>
-<section class="block rise" id="secAccident"><button class="route-cta" style="background:linear-gradient(120deg,#EF6F6C,#c94f5e);box-shadow:0 12px 26px rgba(239,111,108,.35)" onclick="go('accident')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="#fff"/></svg> بلّغ عن حادث طريق — ثبّت المكان</button><div class="note">للطوارئ اتصل فوراً 112 أو 110. لا تستخدم الهاتف أثناء القيادة.</div></section>
+</section>
+<section class="block rise" id="secWeather" aria-label="الطقس والبحر"><button class="sea-strip" onclick="openCat('sea')" aria-label="طقس البحر والموج"><span class="sea-head"><span class="sea-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="17" cy="6" r="3" stroke="#0e8aa8" stroke-width="2"/><path d="M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1M2 19.5c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.4 5-1" stroke="#0e8aa8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="sea-txt"><b id="seaTitle">البحر والطقس اليوم</b><small id="seaSub">حرارة الهواء والماء، الرياح وارتفاع الموج على الشاطئ</small></span><span class="sea-chev">‹</span></span><span class="sea-grid" id="seaGrid"><span class="sea-chip wide"><b>جارٍ جلب طقس البحر الحي…</b></span></span><span class="sea-src" id="seaNote">المصدر: Open-Meteo — توقع لا ضمان سلامة. تحقق من حالة البحر قبل السباحة أو الإبحار.</span></button></section>
 <section class="block rise" id="homeCatsWrap">
-<div class="sec-head"><h2>لوين رايح؟</h2><button onclick="openCat('all')">كل المراسي ‹</button></div>
+<div class="sec-head"><h2>أقسام المحافظة</h2><button onclick="openCat('all')">دوّر بالكل ‹</button></div><p class="hint" style="margin:-4px 2px 12px">خمس مجموعات ثابتة بكل محافظة، وكل قسم بمكانه الصحيح بس: صحي، خدمي يومي، طريق وطقس، مواعيد، إضافات الناس.</p>
 <div id="homeCats"></div>
 </section>
 <section class="block rise" id="secEvents" aria-label="مواعيد المحافظة"><div class="sec-head"><h2>مواعيد المحافظة</h2><button onclick="openCat('events')">كل المواعيد ‹</button></div><div class="stack" id="liveMatches"></div><div class="stack events-stack"><div id="liveEvents"></div></div></section>
@@ -1051,11 +1059,11 @@ body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),v
 
 <!-- EXPLORE -->
 <main class="view" id="view-explore">
-<div class="page-head"><h2 id="exploreTitle">دوّر باللادقية</h2><p>ابحث وفلتر حسب القسم. <b>شارة التوثيق</b> بجانب الاسم توضح نوع المصدر: حكومية، مشفى عام، صحية، خدمية، أو درجة توثيق محل من الناس. الأرقام لا تظهر إلا موثقة.</p></div>
+<div class="page-head"><h2 id="exploreTitle">دوّر باللادقية</h2><p>نفس تصنيف الرئيسية حرفياً: مجموعة، ثم قسم، ثم تصنيف فرعي. ابحث وفلتر حسب القسم. <b>شارة التوثيق</b> بجانب الاسم توضح نوع المصدر: حكومية، مشفى عام، صحية، خدمية، أو درجة توثيق محل من الناس. الأرقام لا تظهر إلا موثقة.</p></div>
 <section class="block"><input class="field" id="q" type="search" placeholder="دوّر: فرن، صيدلية، مشفى، كازية، موعد…" aria-label="بحث" oninput="renderResults()"></section>
-<section class="block"><div class="filter-panel"><h3>المجموعات</h3><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></div>
-<div class="filter-panel"><h3>الأقسام</h3><div class="chips" id="chips"></div></div>
-<div class="filter-panel" id="subPanel"><h3>التصنيفات الفرعية لهذا القسم</h3><div class="subchips" id="subChips" aria-label="تصنيفات فرعية"></div></div>
+<section class="block"><div class="filter-panel"><h3>1 · المجموعة</h3><div class="group-tabs" id="groupTabs" role="tablist" aria-label="مجموعات الخدمات"></div></div>
+<div class="filter-panel"><h3>2 · القسم</h3><div class="chips" id="chips"></div></div>
+<div class="filter-panel" id="subPanel"><h3>3 · تصنيف فرعي</h3><div class="subchips" id="subChips" aria-label="تصنيفات فرعية"></div></div>
 <div class="sortbar"><span>رتّب:</span><select id="sortSel" class="sortsel" onchange="setSort(this.value)" aria-label="ترتيب النتائج"><option value="smart">الأهم هلق</option><option value="near">الأقرب</option><option value="open">المفتوح أولاً</option><option value="fresh">الأحدث تحديثاً</option></select><span class="sortcount" id="resultCount"></span></div></section>
 <section class="block" id="emergBlock" style="display:none">
 <div class="card" style="padding:17px">
@@ -1187,13 +1195,13 @@ body[data-gov] #view-home header{background:linear-gradient(150deg,var(--navy),v
 
 <script>
 var CATS={
- pharmacy:{name:"دوا ومناوبة",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M12 4v16M4 12h16" stroke="COLOR" stroke-width="3.4" stroke-linecap="round"/>'},
- fuel:{name:"بنزين ومازوت",soft:"#fdeeda",color:"#dd8a1d",grad:"linear-gradient(135deg,#e8a93d,#dd6b1d)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="COLOR"/>'},
- hospital:{name:"إسعاف ومشافي",soft:"#fbe4e3",color:"#e0524d",grad:"linear-gradient(135deg,#EF6F6C,#c94f5e)",icon:'<rect x="4" y="4" width="16" height="17" rx="2.5" stroke="COLOR" stroke-width="2"/><path d="M12 8v7M8.5 11.5h7" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/>'},
- emergency:{name:"أرقام بتنفعك",soft:"#fde8e0",color:"#d64541",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
- transport:{name:"طريق ومواقف",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
- bakery:{name:"خبز الفرن",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
- events:{name:"مواعيد المحافظة",soft:"#f3e8f7",color:"#8e44ad",grad:"linear-gradient(135deg,#8e44ad,#5b2a86)",icon:'<rect x="3" y="5" width="18" height="16" rx="3" stroke="COLOR" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="COLOR" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="COLOR"/>'},
+ pharmacy:{name:"صيدليات ومناوبة",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M12 4v16M4 12h16" stroke="COLOR" stroke-width="3.4" stroke-linecap="round"/>'},
+ fuel:{name:"وقود وكازيات",soft:"#fdeeda",color:"#dd8a1d",grad:"linear-gradient(135deg,#e8a93d,#dd6b1d)",icon:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9l3 2.5V17a2 2 0 0 0 4 0V9.5L19 6" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="6" width="4" height="4" rx="1" fill="COLOR"/>'},
+ hospital:{name:"مشافٍ وإسعاف",soft:"#fbe4e3",color:"#e0524d",grad:"linear-gradient(135deg,#EF6F6C,#c94f5e)",icon:'<rect x="4" y="4" width="16" height="17" rx="2.5" stroke="COLOR" stroke-width="2"/><path d="M12 8v7M8.5 11.5h7" stroke="COLOR" stroke-width="2.4" stroke-linecap="round"/>'},
+ emergency:{name:"أرقام طوارئ",soft:"#fde8e0",color:"#d64541",grad:"linear-gradient(135deg,#d64541,#8e2f46)",icon:'<path d="M5 4h4l1.5 4.5L8 10.5a13 13 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
+ transport:{name:"نقل وكراجات",soft:"#e3ecf7",color:"#2f6fb2",grad:"linear-gradient(135deg,#2f6fb2,#073B4C)",icon:'<path d="M4 16 6.5 7A2 2 0 0 1 8.4 5.5h7.2A2 2 0 0 1 17.5 7L20 16M4 16h16M4 16v4M20 16v4" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.6" fill="COLOR"/><circle cx="16.5" cy="18.5" r="1.6" fill="COLOR"/>'},
+ bakery:{name:"أفران حكومية",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<path d="M4 10a8 6 0 0 1 16 0c0 2-1 3-2 4v6H6v-6c-1-1-2-2-2-4Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/><path d="M9 8l2 2M13 8l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
+ events:{name:"فعاليات ومواعيد",soft:"#f3e8f7",color:"#8e44ad",grad:"linear-gradient(135deg,#8e44ad,#5b2a86)",icon:'<rect x="3" y="5" width="18" height="16" rx="3" stroke="COLOR" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="COLOR" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2.4" fill="COLOR"/>'},
  lost:{name:"ضاع ولقينا",soft:"#fdf0dc",color:"#b96a1b",grad:"linear-gradient(135deg,#e8a93d,#b96a1b)",icon:'<circle cx="11" cy="11" r="6.5" stroke="COLOR" stroke-width="2"/><path d="m20 20-4-4M11 8v3l2 2" stroke="COLOR" stroke-width="2" stroke-linecap="round"/>'},
  market:{name:"أسعار السوق",soft:"#e0f4ec",color:"#159a72",grad:"linear-gradient(135deg,#159a72,#0b6e8f)",icon:'<path d="M4 20V9M10 20V5M16 20v-8M22 20H2" stroke="COLOR" stroke-width="2.2" stroke-linecap="round"/>'},
  utilities:{name:"مي وكهربا",soft:"#dff2f5",color:"#0e8aa8",grad:"linear-gradient(135deg,#118AB2,#073B4C)",icon:'<path d="M13 2 5 13h5l-1 9 8-11h-5Z" stroke="COLOR" stroke-width="2" stroke-linejoin="round"/>'},
@@ -1208,12 +1216,20 @@ var CATS={
 };
 
 CATS.userplaces={name:"إضافات الناس",soft:"#f3e8ff",color:"#7c4dbd",grad:"linear-gradient(135deg,#7c4dbd,#118AB2)",icon:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="COLOR" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="COLOR"/>'};
+/* ===== التصنيف الموحد (2026-12-17.20): كل قسم بمجموعة واحدة فقط، بلا تكرار =====
+   صحي: صيدليات ومناوبة، مشافٍ وإسعاف، أرقام طوارئ
+   خدمي يومي: أفران، وقود، مي وكهربا، نقل وكراجات، ضاع ولقينا
+   طريق وطقس: بلاغ حادث وازدحام (إجراء)، بحر/طقس
+   مواعيد وفعاليات: رياضية، ثقافية، رسمية، عطل
+   إضافات الناس: محلات خاصة بدرجات توثيق
+   الأسعار الوطنية والأرقام المؤكدة قسمان ثابتان بالرئيسية. */
 var GROUPS=[
- {id:"all",name:"الكل",ic:"wave",desc:"حكومي وصحي وخدمي فقط",cats:["pharmacy","fuel","hospital","bakery","lost","utilities","events","emergency","transport","sea","userplaces"]},
- {id:"now",name:"هلق",ic:"bolt",desc:"عاجل واليوم",cats:["pharmacy","fuel","hospital","emergency"]},
- {id:"daily",name:"يومي",ic:"basket",desc:"خدمات كل يوم",cats:["bakery","utilities","lost","userplaces"]},
- {id:"road",name:"طريق وبحر",ic:"compass",desc:"تنقل وطقس",cats:["transport","sea"]},
- {id:"dates",name:"مواعيد",ic:"calendar",desc:"أحداث وعطل",cats:["events"]}];
+ {id:"all",name:"الكل",ic:"wave",desc:"كل الأقسام مرتبة",cats:["pharmacy","hospital","emergency","bakery","fuel","utilities","transport","lost","sea","events","userplaces"]},
+ {id:"health",name:"صحي",ic:"pill",desc:"مناوبة وصيدليات ومشافٍ وإسعاف",cats:["pharmacy","hospital","emergency"]},
+ {id:"daily",name:"خدمي يومي",ic:"basket",desc:"أفران ووقود ومي وكهربا ونقل",cats:["bakery","fuel","utilities","transport","lost"]},
+ {id:"road",name:"طريق وطقس",ic:"compass",desc:"حادث وازدحام وبحر وطقس",cats:["sea"]},
+ {id:"dates",name:"مواعيد",ic:"calendar",desc:"رياضية وثقافية ورسمية وعطل",cats:["events"]},
+ {id:"people",name:"إضافات الناس",ic:"pin",desc:"محلات خاصة بشارة متدرجة",cats:["userplaces"]}];
 function groupById(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].id===id)return GROUPS[i];return GROUPS[0];}
 
 /* ===== أيقونات موحدة الأسلوب 2026-12-16.13: خط واحد 2px، بلا إيموجي في الواجهة ===== */
@@ -1473,40 +1489,40 @@ var PROVINCES=[
  {id:"damascus",name:"دمشق",title:"بدمشق",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,main:true,ready:true,
   tag:"ياسمين وحجر شامي",slogan:"من الياسمين… خدمتك قريبة",c1:"#3f6349",c2:"#7ba05b",
   hero:"أقواس الشام القديمة وياسمينها: أذان ومواعيد وأماكن العاصمة بترتيب هادئ.",
-  order:["secPrayer","secEvents","secDuty","secPrices","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"rifdimashq",name:"ريف دمشق",title:"بريف دمشق",capital:"دوما",lat:33.5730,lon:36.4020,coast:false,main:true,ready:true,
   tag:"غوطة وبساتين ومشمش",slogan:"من الغوطة… خدمتك قريبة",c1:"#456b3a",c2:"#7fb35a",
   hero:"غوطة خضراء وبساتين مشمش وقاسيون من بعيد: مشافٍ وخدمات الريف بترتيب ريفي هادئ، وبياناته تُجمع موثقة تدريجياً.",
-  order:["secDuty","homeCatsWrap","secPrices","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"aleppo",name:"حلب",title:"بحلب",capital:"حلب",lat:36.2021,lon:37.1343,coast:false,main:true,ready:true,
   tag:"قلعة وحجر وأسواق",slogan:"من القلعة… خدمتك قريبة",c1:"#7a5327",c2:"#b07d3c",
   hero:"حجر القلعة وأسواقها العتيقة: مواعيد وأقسام المدينة أولاً، ثم الأسعار والمناوبة.",
-  order:["secEvents","homeCatsWrap","secPrices","secDuty","secPrayer","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"hama",name:"حماة",title:"بحماة",capital:"حماة",lat:35.1318,lon:36.7578,coast:false,main:true,ready:true,
   tag:"نواعير وعاصي",slogan:"على مهل العاصي… خدمتك قريبة",c1:"#35663f",c2:"#5da86b",
   hero:"نواعير تدور على مهل العاصي: أسعار ومناوبة وأقسام يومية بإيقاع النهر.",
-  order:["secPrices","secDuty","homeCatsWrap","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"homs",name:"حمص",title:"بحمص",capital:"حمص",lat:34.7324,lon:36.7137,coast:false,main:true,ready:true,
   tag:"ساعة وحجر أسود",slogan:"من قلب حمص… خدمتك قريبة",c1:"#544c40",c2:"#8a6d3b",
   hero:"ساعة حمص وحجرها الأسود: مناوبة وأقسام ومواعيد بترتيب واضح بلا ازدحام.",
-  order:["secDuty","homeCatsWrap","secEvents","secPrices","secPrayer","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"latakia",name:"اللاذقية",title:"باللادقية",capital:"اللاذقية",lat:35.5317,lon:35.7917,coast:true,main:true,ready:true,
   tag:"بحر وموج",slogan:"على مهل البحر… خدمتك قريبة",c1:"#0d5a73",c2:"#118AB2",
   hero:"بحر وموج وشاطئ: مناوبة الليلة وطقس البحر والأسعار أول ما بيوصلك.",
-  order:["secDuty","secPrices","secPrayer","secEvents","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"tartus",name:"طرطوس",title:"بطرطوس",capital:"طرطوس",lat:34.8950,lon:35.8860,coast:true,main:true,ready:true,
   tag:"ساحل وميناء وجزر",slogan:"من الميناء… خدمتك قريبة",c1:"#0a6b63",c2:"#12a594",
   hero:"ساحل وميناء وجزر قبالة الشاطئ: طقس البحر والمناوبة والأسعار بترتيب ساحلي.",
-  order:["secPrices","secDuty","secPrayer","homeCatsWrap","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]},
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]},
  {id:"idlib",name:"إدلب",title:"بإدلب",capital:"إدلب",lat:35.9306,lon:36.6339,coast:false,main:true,ready:true,
   tag:"زيتون وريف",slogan:"من الزيتون… خدمتك قريبة",c1:"#55652e",c2:"#8fa845",
   hero:"زيتون وريف أخضر: أقسام يومية ومناوبة وأسعار بترتيب ريفي هادئ.",
-  order:["homeCatsWrap","secDuty","secPrices","secPrayer","secEvents","secAccident","secEmerg","userPlacesWrap","secInfo"]}
+  order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]}
 ];
 var SYRIA={id:"syria",name:"سوريا",title:"بسوريا",capital:"دمشق",lat:33.5138,lon:36.2765,coast:false,national:true,
  tag:"المحافظات الرئيسية الثماني",slogan:"خدمتك قريبة… وين ما كنت",c1:"#073B4C",c2:"#118AB2",
  hero:"ثماني محافظات رئيسية، لكل وحدة طابعها. حدد موقعك أو اختر يدوياً وانتقل بانسياب.",
- order:["secPrices","secPrayer","secEvents","secDuty","homeCatsWrap","secAccident","secEmerg","userPlacesWrap","secInfo"]};
+ order:["secSearch","secPrayer","secDuty","secWeather","secPrices","homeCatsWrap","secEvents","secEmerg","userPlacesWrap","secInfo"]};
 /* رسومات SVG خفيفة خاصة بكل محافظة */
 function provArt(id){
  var w='rgba(255,255,255,.92)',s='rgba(255,255,255,.55)',a='rgba(255,255,255,.30)';
@@ -1712,14 +1728,18 @@ if(state.theme){document.documentElement.setAttribute("data-theme",state.theme);
 else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}
 
 function renderHome(){
- var defs=[GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]],html="";
+ var defs=GROUPS.slice(1),html="";
  defs.forEach(function(g){
   html+='<div class="cat-group"><div class="group-head"><span class="gh-ic">'+uiIcon(g.ic,18)+'</span><span><h3>'+g.name+'</h3><p>'+g.desc+'</p></span></div><div class="cats">';
   g.cats.forEach(function(c){
    var cnt=PLACES.filter(function(p){return p.cat===c;}).length;
-   var desc={pharmacy:"مناوبة الليلة ودواء",fuel:"حالة الوقود اليوم",hospital:"عام وخاص ومتخصص",emergency:"اتصال مباشر",bakery:"أفران حكومية",lost:"مفقودات ولقيات",utilities:"انقطاع وعودة",events:"رياضة وثقافة وعطل",transport:"كراجات وازدحام",sea:curProv().coast?"موج وسباحة":"طقس العاصمة",userplaces:"من الناس، بشارة متدرجة"}[c]||"خدمة يومية";
+   var desc={pharmacy:"مناوبة الليلة ودواء",fuel:"حالة الوقود اليوم",hospital:"عامة وخاصة ومتخصصة",emergency:"110 و112 و113 و115",bakery:"خبز حكومي موثق",lost:"مفقودات ولقيات",utilities:"انقطاع وعودة",events:"رياضة وثقافة وعطل",transport:"كراجات ونقل داخلي",sea:curProv().coast?"موج وسباحة وطقس":"طقس "+curProv().capital,userplaces:"من الناس، بشارة متدرجة"}[c]||"خدمة يومية";
    html+='<button class="cat" style="--c:'+CATS[c].color+';--soft:'+CATS[c].soft+'" onclick="openCat(\''+c+'\')" aria-label="'+CATS[c].name+'"><span class="cat-top"><span class="ic">'+catIcon(c,24,"#fff")+'</span><span class="cat-count">'+(cnt?cnt:(c==="emergency"?"وطني":(curProv().ready?"خدمة":"قيد الجمع")))+'</span></span><span class="cat-txt"><b>'+CATS[c].name+'</b><small>'+desc+'</small></span></button>';
   });
+  if(g.id==="road"){
+   html+='<button class="cat" style="--c:#d64541;--soft:#fbe4e3" onclick="go(\'accident\')" aria-label="بلّغ عن حادث طريق"><span class="cat-top"><span class="ic" style="background:linear-gradient(135deg,#EF6F6C,#c94f5e)">'+uiIcon("alert",24,"#fff")+'</span><span class="cat-count">إجراء</span></span><span class="cat-txt"><b>بلاغ حادث</b><small>ثبّت المكان بالدبوس</small></span></button>';
+   html+='<button class="cat" style="--c:#2f6fb2;--soft:#e3ecf7" onclick="openCatSub(\'transport\',\'road\')" aria-label="طريق وازدحام"><span class="cat-top"><span class="ic" style="background:linear-gradient(135deg,#2f6fb2,#073B4C)">'+uiIcon("car",24,"#fff")+'</span><span class="cat-count">طريق</span></span><span class="cat-txt"><b>ازدحام وطريق</b><small>بلاغات مرور مراجعة</small></span></button>';
+  }
   html+='</div></div>';
  });
  $("homeCats").innerHTML=html;
@@ -1735,10 +1755,10 @@ function renderHome(){
 
 /* ===== Subcategories: deeper classification for every section ===== */
 var SUBCATS={
- events:[["sport","رياضية · تشرين"],["culture","ثقافية"],["official","رسمية وعامة"],["holiday","عطل ومناسبات"],["gov","شارة حكومية"],["service","خدمي موثق"]],
+ events:[["sport","رياضية"],["culture","ثقافية"],["official","رسمية وعامة"],["holiday","عطل ومناسبات"],["gov","شارة حكومية"],["service","خدمي موثق"]],
  pharmacy:[["duty","مناوبة اليوم"],["verified","صحية موثقة"],["pending","بانتظار توثيق"]],
  hospital:[["public","مشافٍ عامة"],["private","مشافٍ خاصة"],["specialized","متخصصة"],["badge-public","شارة مشفى عام"],["badge-health","شارة صحية"],["pending","بانتظار توثيق"]],
- bakery:[["latakia","اللاذقية"],["jableh","جبلة"],["countryside","القرداحة والحفة والريف"],["gov","شارة حكومية"],["pending","حكومية بانتظار تحقق"]],
+ bakery:[["gov","حكومية موثقة"],["pending","بانتظار تحقق حديث"]],
  fuel:[["info","فيها معلومة اليوم"],["waiting","بانتظار بلاغ"],["verified","خدمي موثق"],["pending","بانتظار توثيق"]],
  utilities:[["water","مياه"],["electric","كهرباء"]],
  transport:[["transit","نقل وكراجات"],["road","طريق وازدحام"],["parking","مواقف"]],
@@ -1758,8 +1778,7 @@ function placeSubs(p){
    var hc=/قلب|توليد|أطفال|تخصصي/.test(t)?"specialized":(/عام موثق|وطني|جامعي/.test(t)?"public":"private");
    var hb=badgeType(p);return[hc,hb==="public"?"badge-public":(hb==="health"?"badge-health":"pending")];
   case "bakery":
-   var bc=/جبلة|بيت ياشوط/.test(p.area)?"jableh":(/قرداحة|حفة|بهلولية|مزيرعة|خربة/.test(p.area)?"countryside":"latakia");
-   return[bc,badgeType(p)==="gov"?"gov":"pending"];
+   return[badgeType(p)==="gov"?"gov":"pending"];
   case "fuel": return [/لا معلومة/.test(p.status||"")?"waiting":"info",isVerified(p)?"verified":"pending"];
   case "utilities": return["water","electric"];
   case "transport":
@@ -1785,6 +1804,10 @@ function renderChips(){
  cats.forEach(function(c){
   html+='<button class="chip'+(state.cat===c?" on":"")+'" onclick="setCat(\''+c+'\')">'+CATS[c].name+'</button>';
  });
+ if(state.group==="road"){
+  html+='<button class="chip" onclick="go(\'accident\')">بلاغ حادث</button>';
+  html+='<button class="chip" onclick="openCatSub(\'transport\',\'road\')">ازدحام وطريق</button>';
+ }
  $("chips").innerHTML=html;
  var sh="";
  if(state.cat!=="all"&&SUBCATS[state.cat]){
@@ -1805,6 +1828,7 @@ function setGroup(g){state.group=g;state.cat="all";state.sub="all";renderChips()
 function setSort(v){state.sort=v;renderResults();}
 function setCat(c){state.cat=c;state.sub="all";renderChips();renderResults();}
 function openCat(c){state.cat=c;state.sub="all";state.group="all";for(var i=1;i<GROUPS.length;i++){if(GROUPS[i].cats.indexOf(c)>-1){state.group=GROUPS[i].id;break;}}renderChips();renderResults();go("explore");}
+function openCatSub(c,s){openCat(c);state.sub=s;renderChips();renderResults();}
 function placeCard(p){
  return '<button class="place" onclick="openPlace(\''+p.id+'\')" aria-label="تفاصيل '+esc(p.name)+'">'
  +'<span class="ic" style="background:'+CATS[p.cat].soft+'">'+catIcon(p.cat,28)+'</span>'
@@ -2250,7 +2274,7 @@ function refreshWeinnaData(manual){
 /* INIT */
 $("quietFrom").value=state.quietFrom;
 $("quietTo").value=state.quietTo;
-loadUserPlaces();applyProvinceChrome();renderHome();renderUserPlacesHome();(function(){var bp=$("badgePreviewHome");if(bp)bp.innerHTML=["gov","public","health","user2"].map(function(k){return sealSvg(BADGES[k].color,24);}).join("");var bs=$("badgePreviewSummary");if(bs)bs.innerHTML=["gov","public","health"].map(function(k){return sealSvg(BADGES[k].color,22);}).join("");})();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);setInterval(function(){refreshWeinnaData(false);},900000);
+loadUserPlaces();applyProvinceChrome();renderHome();renderUserPlacesHome();(function(){var bp=$("badgePreviewHome");if(bp)bp.innerHTML=["gov","public","health","user2"].map(function(k){return sealSvg(BADGES[k].color,24);}).join("");var bs=$("badgePreviewSummary");if(bs)bs.innerHTML=["gov","public","health"].map(function(k){return sealSvg(BADGES[k].color,22);}).join("");})();renderChips();renderResults();renderAlerts();renderSaved();renderAccount();renderDutyToday(null);refreshWeinnaData(false);try{var __pv=new URLSearchParams(location.search);if(__pv.get("view")==="explore"){go("explore");if(__pv.get("group"))setGroup(__pv.get("group"));}}catch(e){}setInterval(function(){refreshWeinnaData(false);},900000);
 
 </script>
 <script>
