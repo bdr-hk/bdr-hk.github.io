@@ -1259,7 +1259,7 @@ html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{an
 <div class="set-row"><span class="grow"><b>مسح إضافاتي وطلباتي</b><p>منشآت أضفتها وطلبات إعلان تجريبية على هالجهاز.</p></span><button class="btn ghost" style="width:auto;padding:10px 16px" onclick="clearMine()">امسح</button></div>
 </div></section>
 <section class="block"><div class="card" style="padding:16px"><h3 style="font-size:15px;margin-bottom:7px">الخصوصية وشروط الإضافة والإعلان</h3><p class="hint" style="line-height:1.95;margin:0">الموقع لا يُطلب إلا بضغطك ولا يُحفظ. الإضافة مجانية بكل الاختصاصات وبمراجعة قبل الظهور العام، وبشارة توثيق متدرجة لا تساوي الحكومية. الإعلان عن خدمة أو منتج أو عرض مدفوع وموسوم صراحة «إعلان مدفوع»، لا يغيّر ترتيب النتائج الموثقة ولا يمنح شارة. المحتوى الحكومي والصحي والخدمي الرسمي لا يُباع ولا يتأثر بالإعلان.</p><button class="btn" style="margin-top:12px" onclick="go('advertise')">أعلن معنا وباقات الإعلان</button></div></section>
-<section class="block"><div class="card" style="padding:16px;text-align:center"><b>وينّا بسوريا؟</b><p class="hint" style="margin-top:6px">خدمات محافظتك الموثقة والحية بمكان واحد — ثماني محافظات رئيسية، لكل وحدة طابعها.</p><p class="hint" id="aboutVersion">إصدار المحتوى 2026-12-17.25 · نسخة ويب تجريبية</p></div></section>
+<section class="block"><div class="card" style="padding:16px;text-align:center"><b>وينّا بسوريا؟</b><p class="hint" style="margin-top:6px">خدمات محافظتك الموثقة والحية بمكان واحد — ثماني محافظات رئيسية، لكل وحدة طابعها.</p><p class="hint" id="aboutVersion">إصدار المحتوى 2026-12-17.27 · نسخة ويب تجريبية</p></div></section>
 </main>
 
 <!-- ACCIDENT REPORT -->
@@ -2488,6 +2488,7 @@ function renderLiveData(data){
  window.__weinnaData=data;
  var g=curProv();
  var note=$("autoUpdateNote");
+ var av=$("aboutVersion");if(av&&data.content_version)av.textContent="إصدار المحتوى "+data.content_version+" · نسخة ويب تجريبية";
  if(note)note.textContent="الأسعار وطنية حية، والطقس والأذان بإحداثيات "+g.capital+"، والأحداث المحلية تُحدّث أسبوعياً. آخر تحديث للبيانات: "+(data.updated_at?new Date(data.updated_at).toLocaleString("ar-SY-u-nu-latn",{dateStyle:"medium",timeStyle:"short",hour12:true}):"غير معروف")+".";
  function card(e,place){return '<div class="card" style="padding:13px 15px;margin-bottom:9px"><b>'+esc(e.title)+'</b><p class="hint">'+esc(e.date)+(e.time?' · '+esc(e.time):'')+'<br>'+esc(place||e.place||"")+'<br>المصدر: '+esc(e.source||"")+'</p></div>';}
  var holidays=(data.holidays||[]).map(function(e){return card(e,g.national?"عطلة رسمية وطنية":"محافظة "+g.name+" — عطلة رسمية وطنية");}).join("");
