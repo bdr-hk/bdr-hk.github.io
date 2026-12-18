@@ -2449,9 +2449,9 @@ function renderTransport(){
 }
 function syriaTodayKey(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Damascus",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}
 function reportDuty(){go('contribute');var t=$("repType");if(t)t.value="duty";var pl=$("repPlace");if(pl){pl.placeholder="اسم الصيدلية المناوبة والمنطقة";pl.focus();}toast("بلاغ مناوبة غير مؤكد","اكتب شو شفت بنفسك ومتى. بيضل موسوماً غير مؤكد وبمراجعة، وما بينعرض كنشرة رسمية.");}
-function dutyActions(src){
+function dutyActions(src,label){
  var h='<div style="display:grid;gap:8px;margin-top:10px;position:relative;z-index:1">';
- if(src)h+='<a class="duty-item" style="text-decoration:none" href="'+esc(src)+'" target="_blank" rel="noopener"><span style="flex:1"><b>افتح نشرة النقابة الرسمية ↗</b><small>المصدر الأصلي وتاريخ انتهائها</small></span></a>';
+ if(src)h+='<a class="duty-item" style="text-decoration:none" href="'+esc(src)+'" target="_blank" rel="noopener"><span style="flex:1"><b>'+esc(label||"افتح نشرة النقابة الرسمية")+' ↗</b><small>المصدر الأصلي وتاريخ انتهائها</small></span></a>';
  h+='<button class="duty-item" onclick="reportDuty()"><span style="flex:1"><b>شفت صيدلية مناوبة؟ بلّغنا</b><small>بلاغ مستخدم غير مؤكد — بمراجعة قبل أي عرض</small></span><span>‹</span></button></div>';
  return h;
 }
@@ -2470,8 +2470,12 @@ function renderDutyToday(data){
  if(curProv().national){note.textContent="المناوبة محلية بكل محافظة — حدد موقعك أو اختر محافظتك لتشوف مناوبتها وحالة نشرتها.";list.innerHTML="";return;}
  var provDuty=data&&data.pharmacy_duty_by_province?data.pharmacy_duty_by_province[state.gov]:null;
  var src=provDuty?(provDuty.bulletin_url||provDuty.official_page_url||provDuty.official_site):null;
- if(state.gov==="aleppo"&&provDuty){
+ var srcLabel=null;
+ if(state.gov==="aleppo"&&provDuty&&provDuty.status==="bulletin_found_names_pending_review"&&provDuty.valid_until&&provDuty.valid_until>=today){
   note.textContent="نشرة حلب الرسمية موجودة حتى "+(provDuty.valid_until||"")+"، بس جدولها مصوّر وقراءته الآلية مشوّشة، فما مننشر أسماء اليوم قبل مراجعة بشرية. افتح النشرة الرسمية، أو اتصل بصيدلية موثقة:";
+ }else if(state.gov==="aleppo"&&provDuty){
+  srcLabel="افتح صفحة نقابة الصيادلة فرع حلب الرسمية";
+  note.textContent="انتهت آخر نشرة مناوبة رسمية لحلب (حتى "+(provDuty.previous_valid_until||provDuty.valid_until||"")+")، وبانتظار نشرة جديدة من نقابة الصيادلة فرع حلب — لا أسماء مناوبة منشورة قبل وصولها. هذه صيدليات موثقة للاتصال، وليست إعلان مناوبة:";
  }else if(duty&&duty.status==="published"){
   note.textContent="نشرة اللاذقية الأسبوع 12 صالحة حتى "+(duty.valid_until||"")+"، بس أسماء اليوم الحالي لسا ما رُوجعت من الصورة. الصيدلية المركزية مفتوحة 24/24 على 2212304، وافتح النشرة الرسمية لباقي الأسماء:";
  }else{
@@ -2481,7 +2485,7 @@ function renderDutyToday(data){
  if(picks.length<3)picks=picks.concat(PLACES.filter(function(p){return p.gov===state.gov&&p.cat==="pharmacy"&&isVerified(p)&&picks.indexOf(p)===-1;}).slice(0,3-picks.length));
  list.innerHTML=picks.map(function(p){
   return '<button class="duty-item" onclick="openPlace(\''+p.id+'\')"><span class="duty-ic">'+catIcon('pharmacy',24)+'</span><span style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><small>'+esc(p.area)+(p.phone?' · <span dir="ltr">'+esc(p.phone)+'</span>':'')+'</small></span>'+goldBadge(p)+'<span>‹</span></button>';
- }).join("")+dutyActions(src);
+ }).join("")+dutyActions(src,srcLabel);
 }
 function renderLiveData(data){
  if(!data)return;
