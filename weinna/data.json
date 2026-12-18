@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-17T07:30:00+03:00",
- "content_version": "2026-12-17.27",
+ "updated_at": "2026-12-18T10:46:11+03:00",
+ "content_version": "2026-12-18.28",
  "auto_update": {
   "enabled": true,
   "note": "الأسعار وطنية حية، والطقس والأذان بإحداثيات عاصمة المحافظة المختارة (دمشق لصفحة سوريا)، والأحداث المحلية تُحدّث أسبوعياً من مصادر موثقة، ومناوبة اللاذقية من نشرة نقابتها الرسمية الأسبوع 12 (15–21 كانون الأول 2026)، وباقي المحافظات بانتظار نشرة رسمية قابلة للإدخال المراجع."
@@ -89,7 +89,7 @@
   "valid_from": "2026-12-15",
   "valid_until": "2026-12-21",
   "duty_hours": "9 مساءً حتى 1 صباحاً",
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-18",
   "source": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
   "source_name": "نقابة صيادلة سورية - فرع اللاذقية (فيسبوك الرسمي)",
   "items": [
@@ -307,14 +307,14 @@
    "last_checked": "2026-12-17"
   },
   "aleppo": {
-   "status": "bulletin_found_names_pending_review",
+   "status": "bulletin_expired_awaiting_new",
    "official_page": "نقابة الصيادلة فرع حلب",
    "official_page_url": "https://www.facebook.com/profile.php?id=100069320825143",
-   "bulletin_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid037XKBSjkYJjWgibDJ5r97qe5NV2wQw5teLNV64hLJ28MK4nHqVes5r99e3mLXeJcDl&id=100069320825143",
-   "valid_from": "2026-12-11",
-   "valid_until": "2026-12-17",
-   "note": "جدول أسبوعي مصوّر من 5 صور؛ OCR مشوّش ولا يمكن تأكيد أسماء اليوم الحالي منه، لذلك لا تُنشر أسماء قبل قراءة بشرية للصور الأصلية أو ملف PDF/Excel من الفرع.",
-   "last_checked": "2026-12-17"
+   "note": "انتهت نشرة 11–17 كانون الأول 2026، ولم تُرصد نشرة جديدة بعدها في فحص 18 كانون الأول 2026 لصفحة الفرع الرسمية؛ بانتظار النشرة الرسمية الجديدة، ولا تُنشر أسماء مناوبة قبل وصولها وقراءتها بمراجعة.",
+   "last_checked": "2026-12-18",
+   "previous_bulletin_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid037XKBSjkYJjWgibDJ5r97qe5NV2wQw5teLNV64hLJ28MK4nHqVes5r99e3mLXeJcDl&id=100069320825143",
+   "previous_valid_from": "2026-12-11",
+   "previous_valid_until": "2026-12-17"
   },
   "hama": {
    "status": "no_official_page_or_bulletin_found",
@@ -337,7 +337,7 @@
    "bulletin_url": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
    "valid_from": "2026-12-15",
    "valid_until": "2026-12-21",
-   "last_checked": "2026-12-17",
+   "last_checked": "2026-12-18",
    "today_items": [
     {
      "name": "صيدلية طيبة",
