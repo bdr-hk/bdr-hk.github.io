@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-18T10:46:11+03:00",
- "content_version": "2026-12-18.28",
+ "updated_at": "2026-12-19T10:52:00+03:00",
+ "content_version": "2026-12-19.29",
  "auto_update": {
   "enabled": true,
   "note": "الأسعار وطنية حية، والطقس والأذان بإحداثيات عاصمة المحافظة المختارة (دمشق لصفحة سوريا)، والأحداث المحلية تُحدّث أسبوعياً من مصادر موثقة، ومناوبة اللاذقية من نشرة نقابتها الرسمية الأسبوع 12 (15–21 كانون الأول 2026)، وباقي المحافظات بانتظار نشرة رسمية قابلة للإدخال المراجع."
@@ -75,8 +75,8 @@
    "id": "pharmacy-duty",
    "title": "الصيدليات المناوبة",
    "status": "published_latakia_bulletin_12",
-   "text": "نشرة نقابة صيادلة سورية - فرع اللاذقية، الأسبوع 12، من 15 إلى 21 كانون الأول 2026، من 9 مساءً حتى 1 صباحاً. الصيدلية المركزية مفتوحة 24/24، هاتف 2212304. باقي أسماء الجدول في صورة النشرة الرسمية على رابط المصدر، ولم تُدخل أسماء من الصورة قبل قراءة مراجعة دقيقة.",
-   "last_checked": "2026-12-17",
+   "text": "اللاذقية: نشرة الأسبوع 12 من 15 إلى 21 كانون الأول 2026، 9 مساءً حتى 1 صباحاً، والصيدلية المركزية 24/24 هاتف 2212304؛ أسماء اليوم الحالي تُعرض فقط بعد مراجعتها من صورة النشرة. حلب: نشرة رسمية من 18 إلى 24 كانون الأول 2026 بجدول مصوّر، والأسماء بانتظار قراءة مراجعة دقيقة. باقي المحافظات بانتظار نشرة رسمية قابلة للإدخال المراجع.",
+   "last_checked": "2026-12-19",
    "source": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
    "valid_until": "2026-12-21",
    "mechanism": "فحص أسبوعي لصفحة النقابة الرسمية، وإدخال مراجع من صورة/رابط النشرة مع تاريخ انتهاء؛ لا نسخ من أي منافس."
@@ -89,7 +89,7 @@
   "valid_from": "2026-12-15",
   "valid_until": "2026-12-21",
   "duty_hours": "9 مساءً حتى 1 صباحاً",
-  "last_checked": "2026-12-18",
+  "last_checked": "2026-12-19",
   "source": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
   "source_name": "نقابة صيادلة سورية - فرع اللاذقية (فيسبوك الرسمي)",
   "items": [
@@ -183,10 +183,10 @@
   },
   {
    "name": "صيدليات مناوبة",
-   "status": "اللاذقية: نشرة الأسبوع 12 الرسمية 15–21 كانون الأول 2026؛ باقي المحافظات بانتظار نشرة رسمية",
+   "status": "اللاذقية: نشرة الأسبوع 12 حتى 21 كانون الأول 2026؛ حلب: نشرة 18–24 كانون الأول والأسماء بانتظار مراجعة؛ باقي المحافظات بانتظار نشرة رسمية",
    "source": "صفحة نقابة صيادلة اللاذقية الرسمية على فيسبوك",
    "schedule": "فحص أسبوعي لصفحات النقابات الرسمية",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   {
    "name": "كازيات ووقود",
@@ -297,30 +297,33 @@
    "official_page_url": "https://www.facebook.com/Damas.Pharmacy",
    "official_site": "https://damaspharmacy.sy/",
    "latest_found": "ملفات مناوبات شهرية على الموقع الرسمي، أحدثها المفهرس شباط 2026",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   "rifdimashq": {
    "status": "no_current_province_bulletin",
    "official_page": "نقابة صيادلة سوريا فرع ريف دمشق",
    "official_page_url": "https://www.facebook.com/profile.php?id=100064569194006",
    "latest_found": "صفحة رسمية نشطة، لا نشرة مناوبة محافظة حديثة؛ جداول بلدات محلية غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   "aleppo": {
-   "status": "bulletin_expired_awaiting_new",
+   "status": "bulletin_found_names_pending_review",
    "official_page": "نقابة الصيادلة فرع حلب",
    "official_page_url": "https://www.facebook.com/profile.php?id=100069320825143",
-   "note": "انتهت نشرة 11–17 كانون الأول 2026، ولم تُرصد نشرة جديدة بعدها في فحص 18 كانون الأول 2026 لصفحة الفرع الرسمية؛ بانتظار النشرة الرسمية الجديدة، ولا تُنشر أسماء مناوبة قبل وصولها وقراءتها بمراجعة.",
-   "last_checked": "2026-12-18",
+   "note": "نشرت نقابة الصيادلة فرع حلب جدول مناوبات مدينة حلب من 18 إلى 24 كانون الأول 2026 (إغلاق 10:30 مساءً) في جدول مصوّر من 5 صور؛ القراءة الآلية مشوّشة، فلا تُنشر الأسماء قبل قراءة مراجعة دقيقة أو لقطة واضحة.",
+   "last_checked": "2026-12-19",
    "previous_bulletin_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid037XKBSjkYJjWgibDJ5r97qe5NV2wQw5teLNV64hLJ28MK4nHqVes5r99e3mLXeJcDl&id=100069320825143",
    "previous_valid_from": "2026-12-11",
-   "previous_valid_until": "2026-12-17"
+   "previous_valid_until": "2026-12-17",
+   "bulletin_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02M8oKZQ2VKMUSLYcNurCkT7dQKdY3DEEqJWbgCwwH8RTHJwRKecWGKiFjCmdzCWwel&id=100069320825143",
+   "valid_from": "2026-12-18",
+   "valid_until": "2026-12-24"
   },
   "hama": {
    "status": "no_official_page_or_bulletin_found",
    "official_page": null,
    "latest_found": "لم تُوجد صفحة رسمية لفرع حماة ولا نشرة حديثة في البحث؛ جداول أفراد ومجموعات غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   "homs": {
    "status": "no_current_bulletin",
@@ -328,7 +331,7 @@
    "official_page_url": "https://www.facebook.com/profile.php?id=61582569435944",
    "official_site": "https://pharmacist.sy/",
    "latest_found": "صفحة وموقع رسميان نشطان، لا جدول مناوبة حديث",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   "latakia": {
    "status": "published",
@@ -337,7 +340,7 @@
    "bulletin_url": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
    "valid_from": "2026-12-15",
    "valid_until": "2026-12-21",
-   "last_checked": "2026-12-18",
+   "last_checked": "2026-12-19",
    "today_items": [
     {
      "name": "صيدلية طيبة",
@@ -377,14 +380,14 @@
    "official_page": "نقابة صيادلة سوريا فرع طرطوس",
    "official_page_url": "https://www.facebook.com/PharmacistAssociationTartus",
    "latest_found": "صفحة رسمية نشطة، لا نشرة مناوبة حديثة",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   },
   "idlib": {
    "status": "no_current_bulletin",
    "official_page": "نقابة صيادلة ادلب",
    "official_page_url": "https://www.facebook.com/SyndicateofpharmacistsIdlib",
    "latest_found": "صفحة رسمية، آخر منشوراتها المفهرسة أيلول–تشرين الثاني 2026، لا نشرة مناوبة حديثة؛ قوائم محلية غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-19"
   }
  }
 }
