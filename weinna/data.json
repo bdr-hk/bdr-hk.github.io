@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T10:43:00+03:00",
+ "updated_at": "2026-12-22T10:56:00+03:00",
  "content_version": "2026-12-19.29",
  "auto_update": {
   "enabled": true,
@@ -90,88 +90,37 @@
   }
  ],
  "pharmacy_duty": {
-  "status": "published",
+  "status": "expired_awaiting_new",
   "province": "latakia",
   "bulletin": "الأسبوع 12",
   "valid_from": "2026-12-15",
   "valid_until": "2026-12-21",
   "duty_hours": "9 مساءً حتى 1 صباحاً",
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-22",
   "source": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
   "source_name": "نقابة صيادلة سورية - فرع اللاذقية (فيسبوك الرسمي)",
   "items": [
    {
-    "name": "صيدلية طيبة",
-    "area": "الريجي القديمة، مقابل باب الريجي، نزلة سرفيس الدعتور",
-    "time": "9 مساءً حتى 1 صباحاً"
-   },
-   {
-    "name": "حسام تركماني",
-    "area": "مشروع صليبة، قرب مشفى صوفي، مقابل ملحق هامبو",
-    "time": "9 مساءً حتى 1 صباحاً"
-   },
-   {
-    "name": "ميس عيسى",
-    "area": "المشروع السابع، شارع شعبة التجنيد",
-    "time": "9 مساءً حتى 1 صباحاً"
-   },
-   {
     "name": "الصيدلية المركزية لنقابة صيادلة اللاذقية",
     "area": "مارتقلا، بعد معجنات عمار، مقابل كنافة الشريقي — هاتف 2212304",
     "time": "مفتوحة 24/24"
-   },
-   {
-    "name": "صيدلية سالي",
-    "area": "شارع بور سعيد، جانب مطعم الست سها، مقابل بناء البجلة",
-    "time": "9 مساءً حتى 1 صباحاً"
-   },
-   {
-    "name": "صيدلية آيه",
-    "area": "سقوبين، مفرق شريقي",
-    "time": "9 مساءً حتى 1 صباحاً"
    }
   ],
-  "note": "أسماء الخميس 17 كانون الأول 2026 قُرئت بصرياً من صورة نشرة الأسبوع 12 الرسمية ورُوجعت على مكبّر؛ لا تُعرض أسماء يوم آخر من هذه القائمة. اتصل قبل الذهاب للتأكد.",
-  "days": {
-   "2026-12-17": [
-    {
-     "name": "صيدلية طيبة",
-     "area": "الريجي القديمة، مقابل باب الريجي، نزلة سرفيس الدعتور",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "حسام تركماني",
-     "area": "مشروع صليبة، قرب مشفى صوفي، مقابل ملحق هامبو",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "ميس عيسى",
-     "area": "المشروع السابع، شارع شعبة التجنيد",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "الصيدلية المركزية لنقابة صيادلة اللاذقية",
-     "area": "مارتقلا، بعد معجنات عمار، مقابل كنافة الشريقي — هاتف 2212304",
-     "time": "مفتوحة 24/24"
-    },
-    {
-     "name": "صيدلية سالي",
-     "area": "شارع بور سعيد، جانب مطعم الست سها، مقابل بناء البجلة",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "صيدلية آيه",
-     "area": "سقوبين، مفرق شريقي",
-     "time": "9 مساءً حتى 1 صباحاً"
-    }
-   ]
-  },
-  "extracted_for": "2026-12-17",
+  "note": "انتهت نشرة الأسبوع 12 (15–21 كانون الأول 2026) ولم تظهر نشرة جديدة في فحص 22 كانون الأول 2026؛ لا تُعرض أسماء منتهية كمناوبة اليوم. الصيدلية المركزية مفتوحة 24/24 على 2212304 كما ورد في منشور النقابة الرسمي. اتصل قبل الذهاب للتأكد.",
+  "days": {},
   "archive": {
    "source_post_id": "1587809826706279",
    "review": "visual-reviewed-2026-12-17",
    "ocr_test": "media OCR garbled; visual reading of enlarged Thursday rows confirmed"
-  }
+  },
+  "central_pharmacy": {
+   "name": "الصيدلية المركزية لنقابة صيادلة اللاذقية",
+   "area": "مارتقلا، بعد معجنات عمار، مقابل كنافة الشريقي — هاتف 2212304",
+   "time": "مفتوحة 24/24"
+  },
+  "previous_bulletin": "الأسبوع 12",
+  "previous_valid_from": "2026-12-15",
+  "previous_valid_until": "2026-12-21"
  },
  "sections": [
   {
@@ -304,21 +253,21 @@
    "official_page_url": "https://www.facebook.com/Damas.Pharmacy",
    "official_site": "https://damaspharmacy.sy/",
    "latest_found": "ملفات مناوبات شهرية على الموقع الرسمي، أحدثها المفهرس شباط 2026",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   },
   "rifdimashq": {
    "status": "no_current_province_bulletin",
    "official_page": "نقابة صيادلة سوريا فرع ريف دمشق",
    "official_page_url": "https://www.facebook.com/profile.php?id=100064569194006",
    "latest_found": "صفحة رسمية نشطة، لا نشرة مناوبة محافظة حديثة؛ جداول بلدات محلية غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   },
   "aleppo": {
    "status": "bulletin_found_names_pending_review",
    "official_page": "نقابة الصيادلة فرع حلب",
    "official_page_url": "https://www.facebook.com/profile.php?id=100069320825143",
    "note": "نشرت نقابة الصيادلة فرع حلب جدول مناوبات مدينة حلب من 18 إلى 24 كانون الأول 2026 (إغلاق 10:30 مساءً) في جدول مصوّر من 5 صور؛ القراءة الآلية مشوّشة، فلا تُنشر الأسماء قبل قراءة مراجعة دقيقة أو لقطة واضحة.",
-   "last_checked": "2026-12-19",
+   "last_checked": "2026-12-22",
    "previous_bulletin_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid037XKBSjkYJjWgibDJ5r97qe5NV2wQw5teLNV64hLJ28MK4nHqVes5r99e3mLXeJcDl&id=100069320825143",
    "previous_valid_from": "2026-12-11",
    "previous_valid_until": "2026-12-17",
@@ -330,7 +279,7 @@
    "status": "no_official_page_or_bulletin_found",
    "official_page": null,
    "latest_found": "لم تُوجد صفحة رسمية لفرع حماة ولا نشرة حديثة في البحث؛ جداول أفراد ومجموعات غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   },
   "homs": {
    "status": "no_current_bulletin",
@@ -338,63 +287,39 @@
    "official_page_url": "https://www.facebook.com/profile.php?id=61582569435944",
    "official_site": "https://pharmacist.sy/",
    "latest_found": "صفحة وموقع رسميان نشطان، لا جدول مناوبة حديث",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   },
   "latakia": {
-   "status": "published",
+   "status": "expired_awaiting_new",
    "official_page": "نقابة صيادلة سورية - فرع اللاذقية",
    "official_page_url": "https://www.facebook.com/sphlattakia",
    "bulletin_url": "https://www.facebook.com/sphlattakia/posts/pfbid02HRYYJztJ9BK4MU3V5c2u3LQ3BHpifLmmp6Gsxtdi1nHm7dVLVCiW6WDEjbsdL8MKl",
    "valid_from": "2026-12-15",
    "valid_until": "2026-12-21",
-   "last_checked": "2026-12-19",
+   "last_checked": "2026-12-22",
    "today_items": [
-    {
-     "name": "صيدلية طيبة",
-     "area": "الريجي القديمة، مقابل باب الريجي، نزلة سرفيس الدعتور",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "حسام تركماني",
-     "area": "مشروع صليبة، قرب مشفى صوفي، مقابل ملحق هامبو",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "ميس عيسى",
-     "area": "المشروع السابع، شارع شعبة التجنيد",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
     {
      "name": "الصيدلية المركزية لنقابة صيادلة اللاذقية",
      "area": "مارتقلا، بعد معجنات عمار، مقابل كنافة الشريقي — هاتف 2212304",
      "time": "مفتوحة 24/24"
-    },
-    {
-     "name": "صيدلية سالي",
-     "area": "شارع بور سعيد، جانب مطعم الست سها، مقابل بناء البجلة",
-     "time": "9 مساءً حتى 1 صباحاً"
-    },
-    {
-     "name": "صيدلية آيه",
-     "area": "سقوبين، مفرق شريقي",
-     "time": "9 مساءً حتى 1 صباحاً"
     }
    ],
-   "today_date": "2026-12-17"
+   "today_date": "2026-12-22",
+   "note": "انتهت نشرة الأسبوع 12 في 21 كانون الأول 2026 وبانتظار نشرة النقابة الجديدة؛ الصيدلية المركزية 24/24 هاتف 2212304."
   },
   "tartus": {
    "status": "no_current_bulletin",
    "official_page": "نقابة صيادلة سوريا فرع طرطوس",
    "official_page_url": "https://www.facebook.com/PharmacistAssociationTartus",
    "latest_found": "صفحة رسمية نشطة، لا نشرة مناوبة حديثة",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   },
   "idlib": {
    "status": "no_current_bulletin",
    "official_page": "نقابة صيادلة ادلب",
    "official_page_url": "https://www.facebook.com/SyndicateofpharmacistsIdlib",
    "latest_found": "صفحة رسمية، آخر منشوراتها المفهرسة أيلول–تشرين الثاني 2026، لا نشرة مناوبة حديثة؛ قوائم محلية غير رسمية لم تُعتمد",
-   "last_checked": "2026-12-19"
+   "last_checked": "2026-12-22"
   }
  }
 }
